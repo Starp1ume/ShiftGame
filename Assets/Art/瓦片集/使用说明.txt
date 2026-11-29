@@ -1,0 +1,1 @@
+﻿土壤 Soil、草地 Turf 和草丛 Herbs 按 32×32 像素切片。树木部件为独立透明 PNG，可在 Tiled 中加载 Oak.tsx。Root 放在地面；Trunk-A 和 Trunk-B 按画布中心纵向拼接，顶端接 Upper-Branches。Branch-L 和 Branch-R 用粗端接树干，再把叶簇放到枝梢。Unity 使用相同的 Pixels Per Unit，树木 PNG 设置为 Single。
