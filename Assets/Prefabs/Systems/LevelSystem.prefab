@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8157767174571251362}
   - component: {fileID: 7683509246805521856}
   m_Layer: 0
-  m_Name: LevelFlow
+  m_Name: LevelSystem
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
