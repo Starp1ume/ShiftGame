@@ -288,7 +288,7 @@ GameObject:
   - component: {fileID: 1678065120763933422}
   - component: {fileID: 602086976542368379}
   m_Layer: 0
-  m_Name: Exit
+  m_Name: LevelExit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
