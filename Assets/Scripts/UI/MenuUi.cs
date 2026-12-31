@@ -127,7 +127,8 @@ public class MenuUi
 
         ColorBlock colors = control.colors;
         colors.normalColor = new Color(0.16f, 0.2f, 0.21f);
-        colors.highlightedColor = colors.selectedColor = new Color(0.58f, 0.46f, 0.26f);
+        colors.highlightedColor = new Color(0.26f, 0.28f, 0.27f); // 鼠标停在上面只稍微变亮，不和选中的混在一起
+        colors.selectedColor = new Color(0.58f, 0.46f, 0.26f);
         colors.pressedColor = new Color(0.7f, 0.57f, 0.34f);
         colors.disabledColor = new Color(0.11f, 0.12f, 0.12f);
         control.colors = colors;
