@@ -72,7 +72,7 @@ public class V2Tests
         foreach (var u in ui) { u.renderMode = RenderMode.ScreenSpaceCamera; u.worldCamera = c; u.planeDistance = 1; u.sortingOrder += 100; }
         float scale = Time.timeScale; Time.timeScale = 0; var rt = new RenderTexture(w, h, 24); c.targetTexture = rt; yield return null; yield return null; yield return null;
         var old = RenderTexture.active; RenderTexture.active = rt; var t = new Texture2D(w, h, TextureFormat.RGB24, false); t.ReadPixels(new Rect(0, 0, w, h), 0, 0); t.Apply(); RenderTexture.active = old;
-        File.WriteAllBytes(Path.Combine(Out, name + ".jpg"), t.EncodeToJPG(85)); c.targetTexture = null; UnityEngine.Object.Destroy(t); rt.Release(); Time.timeScale = scale;
+        File.WriteAllBytes(Path.Combine(Out, name + ".jpg"), t.EncodeToJPG(85)); if (name.StartsWith("cut_V2_Truth_04")) File.WriteAllBytes(Path.Combine(Out, name + ".png"), t.EncodeToPNG()); // 无损的，用来分辨压缩噪点 c.targetTexture = null; UnityEngine.Object.Destroy(t); rt.Release(); Time.timeScale = scale;
         foreach (var u in ui) if (u) { u.renderMode = RenderMode.ScreenSpaceOverlay; u.sortingOrder -= 100; }
     }
     static string Lamps(float x) => string.Join(" ", R.All("UVLamp").Where(l => Mathf.Abs(l.transform.position.x - x) < 14).Select(l => { var b = (MeshRenderer)R.Get(l, "beamView"); return l.name + "@" + l.transform.position.x + " on=" + R.Get(l, "isOn") + " beam=" + b.enabled + " visible=" + b.isVisible + " size=" + b.bounds.size + " angle=" + R.Get(l, "angle") + ";"; }));
@@ -205,6 +205,11 @@ public class V2Tests
         foreach (var k in Keys) PlayerPrefs.DeleteKey(k); yield return Load("V2_Title"); yield return null; Press("开始游戏"); yield return null; yield return null; Assert.AreEqual("V2_Opening", SceneManager.GetActiveScene().name); yield return new WaitForSecondsRealtime(1f);
         var c = R.Find("CutscenePlayer"); var pause = R.Find("PauseMenu"); R.Call(pause, "SetPaused", true); yield return null; CollectionAssert.AreEqual(new[] { "继续", "跳过动画", "设置", "回到主菜单", "退出游戏" }, Buttons); float t = (float)R.Get(c, "played"); yield return new WaitForSecondsRealtime(.4f); Assert.AreEqual(t, (float)R.Get(c, "played")); Assert.IsFalse(((AudioSource)R.Get(c, "effects")).isPlaying); yield return Shot("cut_pause");
         Press("继续"); yield return new WaitForSecondsRealtime(.4f); Assert.Greater((float)R.Get(c, "played"), t); R.Call(pause, "SetPaused", true); yield return null; Press("跳过动画"); yield return new WaitForSecondsRealtime(1f); Assert.AreEqual("V2_1_1", SceneManager.GetActiveScene().name); Assert.AreEqual(1, Time.timeScale);
+        // 明亮画面上的菜单，以及真的长按 E
+        yield return Load("V2_Truth"); c = R.Find("CutscenePlayer"); R.Call(c, "Open", 4); yield return new WaitForSecondsRealtime(1.5f); pause = R.Find("PauseMenu"); R.Call(pause, "SetPaused", true); yield return null; yield return new WaitForSecondsRealtime(.3f); yield return Shot("cut_pause_bright"); Press("继续"); yield return null;
+        var keys = UnityEngine.InputSystem.Keyboard.current ?? UnityEngine.InputSystem.InputSystem.AddDevice<UnityEngine.InputSystem.Keyboard>(); UnityEngine.InputSystem.InputSystem.QueueStateEvent(keys, new UnityEngine.InputSystem.LowLevel.KeyboardState(UnityEngine.InputSystem.Key.E)); yield return null; yield return null;
+        bool down = UnityEngine.InputSystem.Keyboard.current.eKey.isPressed; yield return new WaitForSecondsRealtime(.5f); if (down) { Assert.AreEqual("V2_Truth", SceneManager.GetActiveScene().name); yield return Shot("cut_skip_hold"); yield return new WaitForSecondsRealtime(1.5f); } UnityEngine.InputSystem.InputSystem.QueueStateEvent(keys, new UnityEngine.InputSystem.LowLevel.KeyboardState()); yield return null;
+        if (!down) Assert.Inconclusive("批处理模式下键盘事件没有生效，长按 E 要手动试"); Assert.AreEqual("V2_5_3", SceneManager.GetActiveScene().name);
     }
 
     [UnityTest, Timeout(180000)]

@@ -704,9 +704,9 @@ MonoBehaviour:
   - name: "Truth_04"
     seconds: 8
     panFrom: {x: -0.3, y: 0}
-    panTo: {x: 0.6, y: 0}
+    panTo: {x: 0.6, y: -0.3}
     zoomFrom: 1
-    zoomTo: 1.2
+    zoomTo: 1.08
     shake: 0
     fadeIn: 0.2
     fadeOut: 0.3

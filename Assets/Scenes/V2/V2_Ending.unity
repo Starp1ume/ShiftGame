@@ -1023,8 +1023,8 @@ MonoBehaviour:
       loop: 1
       full: 0
       depth: 0.8
-      from: {x: -2.6, y: -3.3}
-      to: {x: -2.6, y: -3.3}
+      from: {x: -2.6, y: -3.6}
+      to: {x: -2.6, y: -3.6}
       scaleFrom: 2
       scaleTo: 2
       colorFrom: {r: 1, g: 1, b: 1, a: 1}
@@ -1057,8 +1057,8 @@ MonoBehaviour:
       loop: 0
       full: 0
       depth: 0.8
-      from: {x: -2.6, y: -3.3}
-      to: {x: -2.6, y: -3.3}
+      from: {x: -2.6, y: -3.6}
+      to: {x: -2.6, y: -3.6}
       scaleFrom: 2
       scaleTo: 2
       colorFrom: {r: 1, g: 1, b: 1, a: 1}
@@ -1151,8 +1151,8 @@ MonoBehaviour:
       loop: 1
       full: 0
       depth: 0.8
-      from: {x: 4, y: -3.3}
-      to: {x: 4, y: -3.3}
+      from: {x: 4, y: -3.6}
+      to: {x: 4, y: -3.6}
       scaleFrom: 2
       scaleTo: 2
       colorFrom: {r: 1, g: 1, b: 1, a: 1}
@@ -1185,8 +1185,8 @@ MonoBehaviour:
       loop: 0
       full: 0
       depth: 0.8
-      from: {x: 4, y: -3.3}
-      to: {x: 4, y: -3.3}
+      from: {x: 4, y: -3.6}
+      to: {x: 4, y: -3.6}
       scaleFrom: 2
       scaleTo: 2
       colorFrom: {r: 1, g: 1, b: 1, a: 1}

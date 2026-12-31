@@ -203,7 +203,7 @@ b4ec321da348893c8223d1417e0ee79cd3648ea4  Characters/Player/NoJacket/Idle.png
 8db1b2c6303b41002676d2fb8180c55c27c8b8c6  Characters/Player/NoJacket/LandSoft.png
 2ce0ccadd6e448822014af27c60ce3bbea1e4f35  Characters/Player/NoJacket/Rise.png
 543007ba51b27ebb752dbe80ebe7af53e5d7b850  Characters/Player/NoJacket/Run.png
-7cd70df5c38138e75deb816d48d4ec9a1053f889  Characters/Player/NoJacket/WakeUp.png
+1f8b80ad88554d358b4f6cb134bf5c2568758ec0  Characters/Player/NoJacket/WakeUp.png
 8c557b1036033f94fd07bacd9100f346987984b8  Characters/Player/Plunge.png
 32e2ec142b18926e1762ccd9f04b08496cd24edf  Characters/Player/PlungeSteer.png
 af918d6e1abb6e86f3a371c4e3654e2162908398  Characters/Player/Rise.png
@@ -221,7 +221,7 @@ e5a1cb9778eb04c8e0b111592d27bb5967816962  Characters/Player/Run_Human.png
 3dc65856b3d7feb4be0ea3a1cc6a16cff84a43d5  Characters/Player/Turn_Human.png
 eb8c16a1fbe5a6b7e710611f71875e9dfa6f1c20  Characters/Player/Turn_Mimic.png
 eb8c16a1fbe5a6b7e710611f71875e9dfa6f1c20  Characters/Player/Turn_Steady.png
-6cf3af548365671061ef7f5cdb541de838b8f21d  Characters/Player/WakeUp.png
+a5ce17eb31a16f0517d49162b552ede57a443c44  Characters/Player/WakeUp.png
 4076312b1e5677788e37ba8b10b5a0fd2669c1e9  Characters/Player/Walk_Human.png
 5023b52c5ade5229f2ed41df6d5fdf3a29594fcf  Characters/Player/Walk_Mimic.png
 59e5d921c196f5a0487fc553ed9d6764880e57ad  Characters/Player/Walk_Steady.png
@@ -325,7 +325,7 @@ c4bfe34de479329bb3645bf9f15a1f86b6f3eafe  Cutscenes/Ending_06/A/Back.png
 e9714ff3966c4be063d979f3d996c20db7d39c6f  Cutscenes/Ending_06/A/Light.png
 8da5e60a2ba3646a4d0f2096e686d04696c6eda5  Cutscenes/Ending_06/A/Mid.png
 b1c006500317ce8459d9b80e2796854d2f941468  Cutscenes/Ending_06/B/Back.png
-5755bd63e1f69ccf48076336e7fabfa5e74e56c1  Cutscenes/Ending_06/B/Front.png
+92a8dd3e9128cf2ff520e85f62c1f8fff225b6d3  Cutscenes/Ending_06/B/Front.png
 91a017deb3ec8639cb92f138e9e9a73233919588  Cutscenes/Ending_06/B/Light.png
 5f4e6bb26e52ac0563d00ba1f1a156af95540cc5  Cutscenes/Ending_06/B/Mid.png
 b1c006500317ce8459d9b80e2796854d2f941468  Cutscenes/Ending_06/C/Back.png
@@ -343,7 +343,7 @@ bc1fdde439b561e9c974d8471ad823023c49779b  Cutscenes/Ending_07/Light.png
 d702920b0ef5a237bddd6466cd3ee75baff2f9e7  Cutscenes/Ending_08/Back.png
 b3c7f1f9c6b4456bbbf2fe6df6987958237dd7f3  Cutscenes/Ending_08/Front.png
 57feba224f92f647e82de490c176ef4480bc9333  Cutscenes/Ending_08/Light.png
-d0cd15924cdeb62af72d296b1af8827678cda035  Cutscenes/Ending_08/Mid.png
+c3c3190e851aee343ba9b48deb74b666d5371923  Cutscenes/Ending_08/Mid.png
 a637a71a34b1ba2c7b6b1e948dd0feadb73e3b08  Cutscenes/Ending_09/Back.png
 e56d0388ccb3772f802f12c6f90c09dd2efb6bd9  Cutscenes/Ending_09/Front.png
 81aa795fd50c32c17c4e54de10f7f43f5f19be3f  Cutscenes/Ending_09/Mid.png
@@ -382,12 +382,12 @@ c94fc462cb976ec7272fbf5162a6f0f68568bcd6  Cutscenes/Truth_01/Actor.png
 3d280f6fad08eac50358044e9f6fcae413e882ae  Cutscenes/Truth_02/Back.png
 7283414e312a3dce6cf73075c8d1afaa19f575bf  Cutscenes/Truth_02/Front.png
 d116d0e53dca1b7f25ebd6e6292406659a523f1e  Cutscenes/Truth_02/Light.png
-5e1574ac5ab9c61c6f2d76256605c84ee32b84e4  Cutscenes/Truth_02/Mid.png
+46ab1b45aa45bb3f859b0f5cde3180b8a376f227  Cutscenes/Truth_02/Mid.png
 1212c76def5fe84a61ad5e4ea5a945d2ea70109f  Cutscenes/Truth_03/Back.png
 c2b6fd29de8c3973036d2c454ab4f4e281cff933  Cutscenes/Truth_03/Light.png
 2620e07a61b28d4ab7d146665a9581bad3f9ef7b  Cutscenes/Truth_04/Back.png
 0cf9dd042da4fe1a9b791d75841b09f9f5d1a280  Cutscenes/Truth_04/Front.png
-0603a3c6eef5f4b8a562467bf221632b2cdb38fa  Cutscenes/Truth_04/Light.png
+d4c78a22c93284fc191b3052e337d96364ba0bab  Cutscenes/Truth_04/Light.png
 f9322bb7e3c22bd955bbef551ae49580d8151454  Cutscenes/Truth_05/Actor.png
 67b122a0a477ba1b3c98be7189235d3df91cb4cf  Cutscenes/Truth_05/Back.png
 3d518cd55f5fa6f33ce3675b9e807aa41142bc13  Cutscenes/Truth_05/Front.png
