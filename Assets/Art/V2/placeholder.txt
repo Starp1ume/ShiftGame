@@ -382,7 +382,7 @@ c94fc462cb976ec7272fbf5162a6f0f68568bcd6  Cutscenes/Truth_01/Actor.png
 3d280f6fad08eac50358044e9f6fcae413e882ae  Cutscenes/Truth_02/Back.png
 7283414e312a3dce6cf73075c8d1afaa19f575bf  Cutscenes/Truth_02/Front.png
 d116d0e53dca1b7f25ebd6e6292406659a523f1e  Cutscenes/Truth_02/Light.png
-46ab1b45aa45bb3f859b0f5cde3180b8a376f227  Cutscenes/Truth_02/Mid.png
+cfc9b64a54e547d89650e1725236b4b02c4dc67b  Cutscenes/Truth_02/Mid.png
 1212c76def5fe84a61ad5e4ea5a945d2ea70109f  Cutscenes/Truth_03/Back.png
 c2b6fd29de8c3973036d2c454ab4f4e281cff933  Cutscenes/Truth_03/Light.png
 2620e07a61b28d4ab7d146665a9581bad3f9ef7b  Cutscenes/Truth_04/Back.png

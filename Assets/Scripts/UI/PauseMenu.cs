@@ -61,7 +61,7 @@ public class PauseMenu : MonoBehaviour
     {
         ui = new MenuUi(gameObject, font, selectSound, confirmSound, Order);
         shade = ui.Page("Shade").gameObject;
-        MenuUi.Stretch(ui.Image(shade.transform, null, new Color(0.03f, 0.04f, 0.05f, 0.9f)).rectTransform);
+        MenuUi.Stretch(ui.Image(shade.transform, null, new Color(0.03f, 0.04f, 0.05f, 0.95f)).rectTransform);
 
         RectTransform page = ui.Page("暂停");
         main = page.gameObject;

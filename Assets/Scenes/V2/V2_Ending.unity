@@ -1261,6 +1261,44 @@ MonoBehaviour:
       flip: 0
       showFrom: 5.5
       showTo: 0
+    - name: "Parts#Umbrella"
+      frames:
+      - {fileID: -8311966013803569891, guid: 072b77ef3a9bf603d5861ac5c409fb16, type: 3}
+      fps: 10
+      loop: 0
+      full: 0
+      depth: 0.8
+      from: {x: -1.72, y: -0.85}
+      to: {x: -0.9, y: -3.5}
+      scaleFrom: 2
+      scaleTo: 2
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 0}
+      begin: 5.6
+      end: 7.1
+      repeats: 1
+      flip: 0
+      showFrom: 5.6
+      showTo: 0
+    - name: "Parts#Umbrella"
+      frames:
+      - {fileID: -8311966013803569891, guid: 072b77ef3a9bf603d5861ac5c409fb16, type: 3}
+      fps: 10
+      loop: 0
+      full: 0
+      depth: 0.8
+      from: {x: 4.88, y: -0.85}
+      to: {x: 5.7, y: -3.5}
+      scaleFrom: 2
+      scaleTo: 2
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 0}
+      begin: 6
+      end: 7.5
+      repeats: 1
+      flip: 0
+      showFrom: 6
+      showTo: 0
     - name: "Front"
       frames:
       - {fileID: 21300000, guid: e22254aa972799005b8a5a0a332e8fa9, type: 3}
