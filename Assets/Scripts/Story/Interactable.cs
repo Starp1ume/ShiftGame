@@ -42,6 +42,7 @@ public class Interactable : MonoBehaviour
     private void Use()
     {
         if (player.TryGetComponent(out PlayerAnimatorV2 view)) view.PlayOnce(playerAction);
+        if (player.TryGetComponent(out PlayerAudio voice)) voice.PlayInteract();
         Used?.Invoke();
         if (!string.IsNullOrEmpty(clue))
         {

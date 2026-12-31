@@ -21,14 +21,18 @@ public class ChapterMenu : MonoBehaviour
     [SerializeField] private string firstScene;
     [SerializeField] private Entry[] entries;
     [SerializeField] private bool offerContinue = true;
+    [SerializeField] private AudioClip selectSound, confirmSound;
 
     private Text assistLabel;
+    private AudioSource speaker;
+    private GameObject selected;
     private float nextY;
 
     private const int Columns = 3;
 
     private void Start()
     {
+        speaker = Sound.Add(gameObject, null, false, 0.8f);
         var canvas = gameObject.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         var scaler = gameObject.AddComponent<CanvasScaler>();
@@ -75,6 +79,23 @@ public class ChapterMenu : MonoBehaviour
         nextY = top - rows * (height + gapY) - 16f;
     }
 
+    // 键盘换选项时响一声
+    private void Update()
+    {
+        GameObject now = EventSystem.current ? EventSystem.current.currentSelectedGameObject : null;
+        if (now && selected && now != selected) speaker.PlayOneShot(selectSound);
+        selected = now;
+    }
+
+    // 按下后马上换场景，所以这一声要留到新场景里播完
+    private void PlayConfirm()
+    {
+        AudioSource tail = Sound.Add(new GameObject("Confirm Sound"), confirmSound, false, 0.8f);
+        DontDestroyOnLoad(tail.gameObject);
+        tail.Play();
+        Destroy(tail.gameObject, 1f);
+    }
+
     private void ToggleAssist()
     {
         SaveData.Assist = !SaveData.Assist;
@@ -103,6 +124,7 @@ public class ChapterMenu : MonoBehaviour
         colors.highlightedColor = colors.selectedColor = new Color(0.42f, 0.36f, 0.25f);
         colors.pressedColor = new Color(0.55f, 0.46f, 0.3f);
         button.colors = colors;
+        button.onClick.AddListener(PlayConfirm);
         button.onClick.AddListener(action);
         MakeText(button.transform, label, fontSize, Vector2.zero, size - new Vector2(20f, 6f));
         return button;

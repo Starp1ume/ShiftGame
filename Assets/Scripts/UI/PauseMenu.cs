@@ -28,6 +28,7 @@ public class PauseMenu : MonoBehaviour
     // 同步切换暂停面板、游戏时间和玩家控制。
     private void SetPaused(bool paused)
     {
+        if (paused) GameManager.Current?.PlayPause();
         panel.SetActive(paused);
         Time.timeScale = paused ? 0f : 1f;
         if (player) player.enabled = !paused;

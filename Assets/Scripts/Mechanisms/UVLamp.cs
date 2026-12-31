@@ -17,6 +17,7 @@ public class UVLamp : MonoBehaviour
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private SpriteRenderer view;
     [SerializeField] private Sprite off, on;
+    [SerializeField] private AudioClip hum;
     [SerializeField] private Color beam = new Color(0.56f, 0.42f, 1f, 0.42f);
 
     private bool isOn;
@@ -24,15 +25,22 @@ public class UVLamp : MonoBehaviour
     private float angle;
     private GameManager manager;
     private Mesh mesh;
+    private AudioSource humSource;
     private MeshRenderer beamView;
     private readonly Vector3[] points = new Vector3[Rays + 2];
     private readonly Color[] colors = new Color[Rays + 2];
 
-    private void OnEnable() => All.Add(this);
+    private void OnEnable()
+    {
+        All.Add(this);
+        if (isOn && hum) humSource.Play(); // 切换世界后重新出声
+    }
+
     private void OnDisable() => All.Remove(this);
 
     private void Awake()
     {
+        humSource = Sound.Add(gameObject, hum, true, 0.7f, true);
         BuildBeam();
         ResetState();
     }
@@ -101,6 +109,8 @@ public class UVLamp : MonoBehaviour
     {
         isOn = value;
         view.sprite = value ? on : off;
+        if (!value) humSource.Stop();
+        else if (hum && isActiveAndEnabled) humSource.Play();
     }
 
     private void ResetState()

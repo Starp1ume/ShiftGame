@@ -7,6 +7,7 @@ public class Lift : MonoBehaviour
     [SerializeField] private float topY = 30f; // 台面最后停下的高度
     [SerializeField] private float speed = 1.5f;
     [SerializeField] private LayerMask groundLayer;
+    [SerializeField] private AudioClip moveSound;
 
     private Rigidbody2D body;
     private BoxCollider2D box;
@@ -37,7 +38,11 @@ public class Lift : MonoBehaviour
         if (manager.IsDead) return;
         Vector2 player = manager.Player.Body.position;
         bool riding = Mathf.Abs(player.x - body.position.x) < box.size.x * 0.5f + 0.35f && Mathf.Abs(player.y - body.position.y) < 0.12f;
-        if (riding) moving = true;
+        if (riding && !moving)
+        {
+            moving = true;
+            manager.PlayClip(moveSound);
+        }
         if (!moving) return;
 
         float y = Mathf.Min(topY, body.position.y + speed * Time.fixedDeltaTime);

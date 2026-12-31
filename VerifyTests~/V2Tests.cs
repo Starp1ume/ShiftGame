@@ -18,19 +18,20 @@ static class R
 [DefaultExecutionOrder(-100)]
 public class Pilot : MonoBehaviour
 {
-    public string path; public bool shaft; public int tick, lead, deaths; public StringBuilder log = new StringBuilder(); public MonoBehaviour pc, gm; public Rigidbody2D rb; bool was;
+    public string path; public float[] track; public float hold; public bool shaft; public bool jump; public int tick, lead, deaths; public StringBuilder log = new StringBuilder(); public MonoBehaviour pc, gm; public Rigidbody2D rb; bool was;
     void Awake() { pc = R.Find("PlayerController"); gm = R.Find("GameManager"); rb = pc.GetComponent<Rigidbody2D>(); }
     void FixedUpdate()
     {
         if (tick == 0 && !shaft) foreach (var m in R.All("Mimic")) R.Call(m, "ResetState"); // 场景加载耗时不定，从同一时刻开始才能和求解器对上
         bool dead = (bool)R.Get(gm, "IsDead"); if (dead && !was) { deaths++; log.AppendLine("DEATH " + R.Cause + " tick " + tick + " at " + rb.position + " " + R.Phase + " " + Mimics()); } was = dead;
         if ((bool)R.Get(pc, "ControlLocked")) return;
+        if (path == null && !shaft) { R.Set(pc, "moveInput", hold); if (jump) { jump = false; R.Set(pc, "jumpRequested", true); } }
         if (shaft || Route != null && rb.position.y < -.1f && rb.position.x > 137.5f) Shaft(); else if (path != null)
         {
-            int i = (tick + lead) / 5, a = i < path.Length ? path[i] - 'a' : 2; bool use = a == 12; R.Set(pc, "moveInput", use ? 0f : a % 3 - 1f); if (use) { if ((tick + lead) % 5 == 0) UseNearby(); a = 1; }
+            int i = (tick + lead) / 5, a = i < path.Length ? path[i] - 'a' : 2; bool use = a == 12; R.Set(pc, "moveInput", use ? 0f : a % 3 - 1f); if (use) { if ((tick + lead) % 5 == 0) UseNearby(); a = 1; } else if (track != null && (tick + lead) / 5 + 1 < track.Length) { float at = Mathf.Lerp(track[i], track[i + 1], (tick + lead) % 5 / 5f), off = at - rb.position.x; if (Mathf.Abs(off) > .012f && Mathf.Abs(off) < 1.5f) R.Set(pc, "moveInput", a % 3 - 1f + Mathf.Clamp(off / .1f, -.25f, .25f)); }
             if ((a / 3 & 1) == 1 && rb.linearVelocityY < 5f) R.Set(pc, "jumpRequested", true);
             if ((a / 6 & 1) == 1 && (tick + lead) % 5 == 0) R.Set(pc, "shiftRequested", true);
-            if (tick % 25 == 0) log.AppendLine(tick + " " + rb.position.ToString("F2") + " " + R.Phase + " " + (char)('a' + a) + " " + Mimics());
+            if (tick % 25 == 0) log.AppendLine(tick + " " + rb.position.ToString("F2") + " " + R.Phase + " " + (char)('a' + a) + (track != null && i < track.Length ? " want " + track[i].ToString("F2") : "") + " uv=" + ((float)R.Get(pc.GetComponent("UVExposure"), "time")).ToString("F2") + " " + Mimics());
         }
         tick++;
     }
@@ -43,7 +44,7 @@ public class Pilot : MonoBehaviour
         }
         log.AppendLine(tick + " USE nothing at " + rb.position);
     }
-    string Mimics() => string.Join(" ", R.All("Mimic").Where(m => Mathf.Abs(m.transform.position.x - rb.position.x) < 9).Select(m => m.name + ":" + R.Get(R.Get(m, "Memory"), "state") + "@" + m.transform.position.x.ToString("F1")));
+    string Mimics() => string.Join(" ", R.All("Mimic").Where(m => Mathf.Abs(m.transform.position.x - rb.position.x) < 9).Select(m => m.name + ":" + R.Get(R.Get(m, "Memory"), "state") + "@" + m.transform.position.x.ToString("F1") + "," + ((float)R.Get(R.Get(m, "Memory"), "y")).ToString("F1")));
     public static float[][] Route;
     void Shaft()
     {
@@ -57,7 +58,7 @@ public class Pilot : MonoBehaviour
 public class V2Tests
 {
     static readonly string[] Lines = File.ReadAllLines(Path.Combine(Application.dataPath, "VerifyTests/paths.txt")); // 求解器给出的操作，由 check_v2.py path 生成
-    static string[] PathsOf(string scene) => Lines.Where(l => l.StartsWith(scene + " ")).Select(l => l.Split(' ')[1]).ToArray();
+    static string[] PathsOf(string scene) => Lines.Where(l => l.StartsWith(scene + " ")).Select(l => l.Substring(scene.Length + 1)).ToArray();
     public static readonly string[] Levels = { "V2_1_1", "V2_1_2", "V2_2_1", "V2_2_2", "V2_2_3", "V2_3_1", "V2_3_2", "V2_3_3", "V2_4_1", "V2_4_2", "V2_4_3", "V2_5_1", "V2_5_2", "V2_5_3", "V2_5_4" };
     static string Out => Environment.GetEnvironmentVariable("SHIFT_VERIFY_OUT");
     static readonly string[] Keys = { "v2.scene", "v2.checkpoint", "v2.phase", "v2.assist" }; static readonly Dictionary<string, object> kept = new Dictionary<string, object>();
@@ -74,6 +75,7 @@ public class V2Tests
         File.WriteAllBytes(Path.Combine(Out, name + ".jpg"), t.EncodeToJPG(85)); c.targetTexture = null; UnityEngine.Object.Destroy(t); rt.Release(); Time.timeScale = scale;
         foreach (var u in ui) if (u) { u.renderMode = RenderMode.ScreenSpaceOverlay; u.sortingOrder -= 100; }
     }
+    static string Lamps(float x) => string.Join(" ", R.All("UVLamp").Where(l => Mathf.Abs(l.transform.position.x - x) < 14).Select(l => { var b = (MeshRenderer)R.Get(l, "beamView"); return l.name + "@" + l.transform.position.x + " on=" + R.Get(l, "isOn") + " beam=" + b.enabled + " visible=" + b.isVisible + " size=" + b.bounds.size + " angle=" + R.Get(l, "angle") + ";"; }));
     static float[][] Route(int phase) => Lines.First(l => l.StartsWith("SHAFT " + phase)).Split(' ').Skip(2).Select(p => p.Split(':').Select(v => float.Parse(v, System.Globalization.CultureInfo.InvariantCulture)).ToArray()).ToArray();
     static IEnumerator Load(string scene) { Time.timeScale = 1; SceneManager.LoadScene(scene); yield return null; yield return null; }
     static IEnumerator Ticks(int n) { for (int i = 0; i < n; i++) yield return new WaitForFixedUpdate(); }
@@ -86,8 +88,8 @@ public class V2Tests
         foreach (string path in paths) foreach (int lead in new[] { 0, 1, 2 })
         {
             if (won) break;
-            yield return Load(scene); var d = new GameObject("Pilot").AddComponent<Pilot>(); d.path = path; d.lead = lead; var log = d.log; int limit = path.Length * 5 + (Pilot.Route != null ? 3000 : 300), k = 0, every = path.Length * 5 / 12, deaths = 0; float until = Time.realtimeSinceStartup + 90; Time.timeScale = 3;
-            while (d && d.tick < limit && d.deaths == 0 && Time.realtimeSinceStartup < until) { deaths = d.deaths; if (run == 0 && d.tick > every * k + 40 && k < 12) { yield return Shot(scene + "_play" + k.ToString("00")); k++; } yield return null; }
+            yield return Load(scene); var d = new GameObject("Pilot").AddComponent<Pilot>(); var parts = path.Split(' '); d.path = parts[0]; d.track = parts[1].Split(',').Select(v => int.Parse(v) / 100f).ToArray(); d.lead = lead; var log = d.log; int limit = path.IndexOf(' ') * 5 + (Pilot.Route != null ? 3000 : 300), k = 0, every = path.IndexOf(' ') * 5 / 12, deaths = 0; float until = Time.realtimeSinceStartup + 90; Time.timeScale = 3;
+            while (d && d.tick < limit && d.deaths == 0 && Time.realtimeSinceStartup < until) { deaths = d.deaths; if (run == 0 && d.tick > every * k + 40 && k < 12) { log.AppendLine("SHOT " + k + " lamps " + Lamps(d.rb.position.x)); yield return Shot(scene + "_play" + k.ToString("00")); k++; } yield return null; }
             if (d) deaths = d.deaths; run++; Time.timeScale = 1; won = SceneManager.GetActiveScene().name == next && deaths == 0; all += "path " + Array.IndexOf(paths, path) + " lead " + lead + " won=" + won + " deaths=" + deaths + "\n" + log;
         }
         File.WriteAllText(Path.Combine(Out, scene + "_path.txt"), all); Assert.IsTrue(won, all.Length > 3000 ? all.Substring(all.Length - 3000) : all);
@@ -121,13 +123,13 @@ public class V2Tests
 
     // 每种新伪人各看一次：站在它的弱点之外，应该现形并抓到人。act：L 背对它，J 原地跳出声音，R 往右跑
     [UnityTest, Timeout(120000)]
-    public IEnumerator G_Gallery([Values("Mannequin|V2_2_2|第六个模特|55.9|0|L", "LongNeck|V2_2_3|抽烟的人|71.5|3|", "Bloater|V2_3_1|候诊的病人|44.6|0|", "Listener|V2_3_2|护士|16|0|J", "Echo|V2_4_1|走廊里的学生|12.9|0|E", "GroupPhoto|V2_4_2|拍合影的学生|56.4|0|", "Climber|V2_4_3|修灯的电工|44.6|0|", "WhiteCoat|V2_5_1|研究员|58.6|0|", "Zero|V2_3_3|零号|2.5|0|R")] string what)
+    public IEnumerator G_Gallery([Values("Mannequin|V2_2_2|第六个模特|55.9|0|L", "LongNeck|V2_2_3|抽烟的人|71.5|3|", "Bloater|V2_3_1|候诊的病人|44.6|0|", "Listener|V2_3_2|护士|16|0|J", "Echo|V2_4_1|走廊里的学生|12.9|0|E", "GroupPhoto|V2_4_2|拍合影的学生|56.4|0|", "Climber|V2_4_3|修灯的电工|43.2|0|", "WhiteCoat|V2_5_1|研究员|58.6|0|", "Zero|V2_3_3|零号|2.5|0|R")] string what)
     {
         var w = what.Split('|'); Pilot.Route = null; yield return Load(w[1]); var d = new GameObject("Pilot").AddComponent<Pilot>(); d.path = null; float F(string s) => float.Parse(s, System.Globalization.CultureInfo.InvariantCulture);
-        var m = R.All("Mimic").Where(o => o.name == w[2]).OrderBy(o => Mathf.Abs(o.transform.position.x - F(w[3]))).First(); Put(d, F(w[3]), F(w[4]) + .05f); var seen = new List<string>(); float start = Time.fixedTime; int shots = 0;
+        var m = R.All("Mimic").Where(o => o.name == w[2]).OrderBy(o => Mathf.Abs(o.transform.position.x - F(w[3]))).First(); Put(d, F(w[3]), F(w[4]) + .05f); var seen = new List<string>(); bool jumped = false; R.Call(R.Find("CameraFollow"), "Snap"); yield return Ticks(2); float start = Time.fixedTime; int shots = 0;
         while (d.deaths == 0 && Time.fixedTime < start + 14)
         {
-            float now = Time.fixedTime - start; R.Set(d.pc, "moveInput", w[5] == "L" ? (now < .1f ? -1f : 0f) : w[5] == "R" ? (now < 4 ? 1f : 0f) : w[5] == "E" ? (now > 1 && now < 2 ? 1f : 0f) : 0f); if (w[5] == "J" && now > .5f && now < .6f) R.Set(d.pc, "jumpRequested", true);
+            float now = Time.fixedTime - start; d.hold = w[5] == "L" ? (now < .1f ? -1f : 0f) : w[5] == "R" ? (now < 4 ? 1f : 0f) : w[5] == "E" ? (now > 1 && now < 2 ? 1f : 0f) : 0f; if (w[5] == "J" && now > .5f && !jumped) d.jump = jumped = true;
             string s = R.Get(R.Get(m, "Memory"), "state").ToString(); if (!seen.Contains(s)) { seen.Add(s); yield return Ticks(s == "Reveal" ? 20 : 8); if (d.deaths == 0 && shots++ < 6) yield return Shot("g_" + w[0] + "_" + seen.Count + s); } yield return new WaitForFixedUpdate();
         }
         File.WriteAllText(Path.Combine(Out, "g_" + w[0] + ".txt"), string.Join(",", seen) + " deaths " + d.deaths + "\n" + d.log); Assert.AreEqual(1, d.deaths, string.Join(",", seen)); Assert.AreEqual("Caught", R.Cause);
@@ -136,7 +138,7 @@ public class V2Tests
     [UnityTest, Timeout(180000)]
     public IEnumerator F_Epilogue()
     {
-        Pilot.Route = null; yield return Load("V2_Epilogue"); var d = new GameObject("Pilot").AddComponent<Pilot>(); d.path = "c"; Time.timeScale = 4; float until = Time.realtimeSinceStartup + 90; int k = 0; string phase = R.Phase; bool shifted = false;
+        Pilot.Route = null; yield return Load("V2_Epilogue"); var d = new GameObject("Pilot").AddComponent<Pilot>(); d.path = null; d.hold = 1; Time.timeScale = 4; float until = Time.realtimeSinceStartup + 90; int k = 0; string phase = R.Phase; bool shifted = false;
         while (d && Time.realtimeSinceStartup < until) { if (d.rb.position.x > 5 + 23 * k && k < 5) { yield return Shot("epilogue" + k); k++; } if (d && d.rb.position.x > 40 && !shifted) { shifted = true; R.Set(d.pc, "shiftRequested", true); yield return Ticks(3); Assert.AreEqual(phase, R.Phase); } yield return null; }
         Time.timeScale = 1; Assert.AreEqual("V2_End", SceneManager.GetActiveScene().name); yield return Ticks(5); yield return Shot("ui_end2");
     }

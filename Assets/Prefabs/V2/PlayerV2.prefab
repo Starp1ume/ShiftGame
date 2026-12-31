@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 4200000000000000003}
   - component: {fileID: 4200000000000000004}
   - component: {fileID: 4200000000000000005}
+  - component: {fileID: 4200000000000000006}
   m_Layer: 0
   m_Name: PlayerV2
   m_TagString: Untagged
@@ -775,6 +776,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UVExposure
   limit: 0
+  burnSound: {fileID: 8300000, guid: 77196fd12c924e54b7f354049f73d33e, type: 3}
   burning: {r: 1, g: 0.62, b: 0.5, a: 1}
 --- !u!114 &4200000000000000005
 MonoBehaviour:
@@ -788,3 +790,64 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e563a829f3d2d9cf08f4692508426225, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FuseCarrier
+--- !u!114 &4200000000000000006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 676352416311170730}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b535eedc309d0692055049c906379c45, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAudio
+  steps:
+  - clips:
+    - {fileID: 8300000, guid: 8261047b914e4b708bd5bfd873f32601, type: 3}
+    - {fileID: 8300000, guid: 3493f80c2598426884d3e25052619b5e, type: 3}
+    - {fileID: 8300000, guid: cba67176df63435186d6ceda6931e211, type: 3}
+    - {fileID: 8300000, guid: 70a0f2463fd741faac5d8502d7e8b564, type: 3}
+  - clips:
+    - {fileID: 8300000, guid: 504eab6a5cc647a7a558e6dc11c095c0, type: 3}
+    - {fileID: 8300000, guid: cd2f6f8aa01c47edbf1b0f168474880e, type: 3}
+    - {fileID: 8300000, guid: 2739327ec162460e918202c0c2eee795, type: 3}
+    - {fileID: 8300000, guid: 7c300bcf820e41a4941358d27c89a5aa, type: 3}
+  - clips:
+    - {fileID: 8300000, guid: 6a5ca495b07945459d04e8a3d5760727, type: 3}
+    - {fileID: 8300000, guid: 1adc2f9d6ce04d088d0d2c92d03fc021, type: 3}
+    - {fileID: 8300000, guid: 4458ca2626354617a280e2dfe0837309, type: 3}
+    - {fileID: 8300000, guid: fe97e8d5ec424d438e4baccd62ed927e, type: 3}
+  - clips:
+    - {fileID: 8300000, guid: 3358a771905f402399bfed62da108cd1, type: 3}
+    - {fileID: 8300000, guid: 990866baa86d4c34bbef3445b46d13f5, type: 3}
+    - {fileID: 8300000, guid: 86eee3d3919549309d4e57f064c6b232, type: 3}
+    - {fileID: 8300000, guid: 43481f74d9904b2885ba5b7bbc9764de, type: 3}
+  - clips:
+    - {fileID: 8300000, guid: f0bc17dbea044adbaffb0072db515e9d, type: 3}
+    - {fileID: 8300000, guid: 4608f0149fec4f559c2b5e07858a2b22, type: 3}
+    - {fileID: 8300000, guid: 43c104a092e04b4789ad052ddf4005a9, type: 3}
+    - {fileID: 8300000, guid: 1d0b109087c84409a275b4a9ee7f0198, type: 3}
+  jumps:
+  - {fileID: 8300000, guid: e28e5da556364e1c8d9584f736138815, type: 3}
+  - {fileID: 8300000, guid: 7b885ab764934c30aa5c99b8ebe9ddc8, type: 3}
+  softLandings:
+  - {fileID: 8300000, guid: fc71b65798db4552b6d3c10709431916, type: 3}
+  - {fileID: 8300000, guid: 2077cd1b717d42bd8897330cd1636721, type: 3}
+  - {fileID: 8300000, guid: 8d2f5e07e8a84ef49273232037b3a7f7, type: 3}
+  hardLandings:
+  - {fileID: 8300000, guid: 240d29f483d746e49b32b10eb0802ddc, type: 3}
+  - {fileID: 8300000, guid: f0c39af458954cae93fdf53bc584c040, type: 3}
+  toWarm: {fileID: 8300000, guid: a9147dd6036045479fc541e9b8dfa9a0, type: 3}
+  toCold: {fileID: 8300000, guid: a34d642f7d3f40ad9afdb53fb16f5bde, type: 3}
+  shiftFail: {fileID: 8300000, guid: b50f341ad1694df993551fb7cc23b3ca, type: 3}
+  interact: {fileID: 8300000, guid: 4dad4c0f4e734125a669cea00b0d64ab, type: 3}
+  caught: {fileID: 8300000, guid: 17879696ee0245c99fdf3674c2027a8f, type: 3}
+  spiked: {fileID: 8300000, guid: ead9f43984f4476aad8d9bdbd9d7d7ff, type: 3}
+  burned: {fileID: 8300000, guid: 55ea6a5c1756491ea6d962781dad26c9, type: 3}
+  breath: {fileID: 8300000, guid: f6b19e1941984181a23acc6f8125fc51, type: 3}
+  stride: 1.25
+  hardLandHeight: 3
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 256

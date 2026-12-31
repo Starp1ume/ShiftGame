@@ -7,11 +7,12 @@ using UnityEngine;
 public class UVExposure : MonoBehaviour
 {
     [SerializeField] private float limit;
+    [SerializeField] private AudioClip burnSound;
     [SerializeField] private Color burning = new Color(1f, 0.62f, 0.5f);
 
     private GameManager manager;
     private SpriteRenderer view;
-    private float time;
+    private float time, burnLeft;
 
     /// <summary>0 没事，1 烧死。</summary>
     public float Progress => limit > 0f ? time / limit : 0f;
@@ -32,7 +33,15 @@ public class UVExposure : MonoBehaviour
     {
         if (limit <= 0f || manager.IsDead) return;
         Vector2 center = manager.Player.Body.position + Vector2.up * (MimicBrain.PlayerHeight * 0.5f);
-        time = MechanismMath.Expose(time, UVLamp.AnyLights(center), Time.fixedDeltaTime);
+        bool lit = UVLamp.AnyLights(center);
+        // 一直照着时每 0.6 秒响一次，时长和音效相同
+        burnLeft -= Time.fixedDeltaTime;
+        if (lit && burnLeft <= 0f)
+        {
+            burnLeft = 0.6f;
+            manager.PlayClip(burnSound);
+        }
+        time = MechanismMath.Expose(time, lit, Time.fixedDeltaTime);
         if (time >= limit) manager.Kill(DeathCause.Burn);
     }
 

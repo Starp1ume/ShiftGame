@@ -11,6 +11,9 @@ public class WorldTiles : MonoBehaviour
     // 顺序与 Tileset_Warm / Tileset_Cold 的切片编号一致
     [SerializeField] private Sprite[] tiles;
     [SerializeField] private LayerMask groundLayer;
+    [SerializeField] private GroundSurface surface; // 新版主角的脚步声用
+
+    public GroundSurface Surface => surface;
 
     private readonly HashSet<Vector2Int> cells = new HashSet<Vector2Int>();
 

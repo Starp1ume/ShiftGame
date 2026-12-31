@@ -15,6 +15,7 @@ public class GameManager : MonoBehaviour
     [Header("新版关卡")]
     [SerializeField] private float respawnDelay; // 死亡到重生的秒数，旧关卡为 0
     [SerializeField] private bool restartAtCheckpoint; // R 回检查点，并自动存档
+    [SerializeField] private AudioClip pause;
     [Header("Sound effects")]
     [SerializeField] private AudioClip jump, land, shift, blocked, death, openDoor, levelClear;
 
@@ -152,6 +153,7 @@ public class GameManager : MonoBehaviour
     public void PlayJump() => Play(jump);
     public void PlayLand() => Play(land);
     public void PlayDoor() => Play(openDoor);
+    public void PlayPause() => Play(pause);
     public void PlayClip(AudioClip clip) => Play(clip);
     private void PlayShift(WorldPhase phase) => Play(shift);
     private void PlayBlocked() => Play(blocked);

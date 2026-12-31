@@ -280,3 +280,4 @@ MonoBehaviour:
   activeMark: {fileID: 433157134471140905}
   inactiveMark: {fileID: 614313925040815420}
   respawnPoint: {fileID: 988598769452398603}
+  lightSound: {fileID: 8300000, guid: 1a1c9651c93044caaa91515a674c29f4, type: 3}

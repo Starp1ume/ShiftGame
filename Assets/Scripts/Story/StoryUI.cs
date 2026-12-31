@@ -11,6 +11,7 @@ public class StoryUI : MonoBehaviour
     [SerializeField] private Font font;
     [SerializeField] private Sprite paper; // UI/Clue_Paper
     [SerializeField] private AudioSource voice;
+    [SerializeField] private AudioClip pageSound;
 
     private Text subtitle, prompt, hint, clueText;
     private GameObject cluePanel;
@@ -80,6 +81,7 @@ public class StoryUI : MonoBehaviour
     {
         clueText.text = text;
         cluePanel.SetActive(true);
+        if (pageSound) voice.PlayOneShot(pageSound);
     }
 
     public void HideClue() => cluePanel.SetActive(false);
