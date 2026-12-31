@@ -395,38 +395,55 @@ MonoBehaviour:
   entries:
   - label: "1-1 \u9192\u6765"
     scene: "V2_1_1"
+    chapter: 1
   - label: "1-2 \u7184\u706D\u7684\u8425\u5730"
     scene: "V2_1_2"
+    chapter: 1
   - label: "2-1 \u65AD\u6865"
     scene: "V2_2_1"
+    chapter: 2
   - label: "2-2 \u6A71\u7A97"
     scene: "V2_2_2"
+    chapter: 2
   - label: "2-3 \u5929\u53F0"
     scene: "V2_2_3"
+    chapter: 2
   - label: "3-1 \u6025\u8BCA\u5927\u5385"
     scene: "V2_3_1"
+    chapter: 3
   - label: "3-2 \u4F4F\u9662\u90E8"
     scene: "V2_3_2"
+    chapter: 3
   - label: "3-3 \u624B\u672F\u533A"
     scene: "V2_3_3"
+    chapter: 3
   - label: "4-1 \u7A7A\u6559\u5BA4"
     scene: "V2_4_1"
+    chapter: 4
   - label: "4-2 \u5B9E\u9A8C\u697C"
     scene: "V2_4_2"
+    chapter: 4
   - label: "4-3 \u9632\u7A7A\u6D1E"
     scene: "V2_4_3"
+    chapter: 4
   - label: "5-1 \u6D88\u6BD2\u901A\u9053"
     scene: "V2_5_1"
+    chapter: 5
   - label: "5-2 \u6837\u672C\u5E93"
     scene: "V2_5_2"
+    chapter: 5
   - label: "5-3 \u914D\u7535\u5C42"
     scene: "V2_5_3"
+    chapter: 5
   - label: "5-4 \u65E5\u6838\u7AD6\u4E95"
     scene: "V2_5_4"
+    chapter: 5
   - label: "\u5C3E\u58F0 \u65E5\u51FA"
     scene: "V2_Epilogue"
+    chapter: 0
   - label: "\u65E7\u7248 10 \u5173"
     scene: "Title"
+    chapter: 0
   allUnlocked: 1
   codex:
   - title: "\u88C2\u53E3"
@@ -520,16 +537,16 @@ MonoBehaviour:
     truth:
       parts:
       - sprite: {fileID: 7501077862715804363, guid: 7bc149fbe54631937bc855ea72904418, type: 3}
-        at: {x: 0, y: 2}
+        at: {x: 0, y: 1.88}
         turn: 0
       - sprite: {fileID: 7501077862715804363, guid: 7bc149fbe54631937bc855ea72904418, type: 3}
-        at: {x: 0, y: 3}
+        at: {x: 0, y: 2.88}
         turn: 0
       - sprite: {fileID: 7256948269546855755, guid: d873dddc9039e8f8d9f8825d77e442b8, type: 3}
         at: {x: 0, y: 0}
         turn: 0
       - sprite: {fileID: 4055482158855735389, guid: 7bc149fbe54631937bc855ea72904418, type: 3}
-        at: {x: 0, y: 3.7}
+        at: {x: 0, y: 3.58}
         turn: 0
       zoom: 130
   - title: "\u81A8\u80C0\u8005"

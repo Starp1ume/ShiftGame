@@ -132,13 +132,13 @@ e2cab7132f10173420e19b1763f91c3a8e4abc08  Characters/Listener/Idle.png
 efdcb9eaafef8723c0fff47ac114297f90c32f22  Characters/Listener/Parts.png
 f63153d45cb6d06f82de0712887556a954446559  Characters/Listener/Reveal.png
 8043a291dad887bf6c80ecf7a9699aec5aba6bbf  Characters/Listener/Tell.png
-2fa7057d191868770df075245d3c2d98c9f321af  Characters/LongNeck/Attack.png
-bdd90b8b8fba098b65461230bb8f7a59bc638133  Characters/LongNeck/Burn.png
-aa6bd150e93660eec66fccb20e6ba8fdd242f472  Characters/LongNeck/Disguise.png
+e625f872c0279335977008fd92965303ee6ede4d  Characters/LongNeck/Attack.png
+d776fc83824a8c006eae18445216cfe82864d152  Characters/LongNeck/Burn.png
+350234bb15ab12ba2c0811167e614e1b72accb1f  Characters/LongNeck/Disguise.png
 eecc40bbbfe4585e1d6be4a432ca3e06bb6a9fb8  Characters/LongNeck/Idle.png
-3da8e04f22ce1c0c6e73e6adaf754f2054833bdf  Characters/LongNeck/Move.png
+cd25c9ba4f9c99f387a69de08d0bf3050ab79446  Characters/LongNeck/Move.png
 94965b79264b49397149a573126e337035f95bab  Characters/LongNeck/Parts.png
-a3d1d07eccaba41ab7086efa1c2ac15a044cd195  Characters/LongNeck/Reveal.png
+b0d3dc33d94205fae4f10681d2416abea1a16d20  Characters/LongNeck/Reveal.png
 5c8d0193f3a4896a90bbfb007ba6febf9a6d41e1  Characters/LongNeck/Tell.png
 70caf09576e4048576434aabf5d994620d90c1d0  Characters/Mannequin/Attack_Clerk.png
 9ea724f6690e075ee0f7bf615c1e3eadb96ae5ab  Characters/Mannequin/Attack_Model.png
@@ -297,4 +297,4 @@ ad5428851f96ee113327eefd7be6b1bf9b6f0905  Mechanisms/Spikes_School.png
 47a6ed713203f733889af10d2a697ea3f5b37e3a  Mechanisms/UVLamp_Rotating.png
 b379030536bc64423a375ddb250290d2d7c91762  Mechanisms/UVLamp_Wall.png
 0ea4798db8a77adbc785ab427adafb074ce64036  UI/Clue_Paper.png
-75d4ea6c6f3c80df25c2bef81dbc488d42987cbf  UI/Codex_Page.png
+c21c0259d06a0167d2e0d8b109368ed18a0f0224  UI/Codex_Page.png

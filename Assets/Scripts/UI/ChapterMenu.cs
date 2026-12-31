@@ -13,6 +13,7 @@ public class ChapterMenu : MonoBehaviour
     {
         public string label;
         public string scene;
+        public int chapter; // 从 1 开始；0 放在最下面一行
     }
 
     [SerializeField] private Font font;
@@ -23,12 +24,10 @@ public class ChapterMenu : MonoBehaviour
     [Header("主菜单")]
     [SerializeField] private string firstScene;
     [SerializeField] private string[] chapters;
-    [SerializeField] private Entry[] entries; // 每章三关依次排列，多出来的放在最下面一行
+    [SerializeField] private Entry[] entries;
     [SerializeField] private bool allUnlocked = true; // 试玩版全部开放
     [SerializeField] private CodexEntry[] codex;
     [SerializeField] private Sprite codexPaper;
-
-    private const int PerChapter = 3;
 
     private MenuUi ui;
     private GameObject main, current, returnTo;
@@ -121,19 +120,21 @@ public class ChapterMenu : MonoBehaviour
         for (int i = 0; i < chapters.Length; i++) ui.Text(page, chapters[i], 32, new Vector2(Column(i), 250f), new Vector2(width, 50f)).color = MenuUi.Dim;
 
         first = null;
-        int grid = chapters.Length * PerChapter;
+        var filled = new int[chapters.Length + 1];
+        int extras = System.Array.FindAll(entries, entry => entry.chapter == 0).Length;
         for (int i = 0; i < entries.Length; i++)
         {
             string scene = entries[i].scene;
-            Vector2 position = i < grid
-                ? new Vector2(Column(i / PerChapter), 170f - i % PerChapter * (height + gapY))
-                : new Vector2((i - grid - (entries.Length - grid - 1) * 0.5f) * (width + gapX), -140f);
+            int chapter = entries[i].chapter, row = filled[chapter]++;
+            Vector2 position = chapter > 0
+                ? new Vector2(Column(chapter - 1), 170f - row * (height + gapY))
+                : new Vector2((row - (extras - 1) * 0.5f) * (width + gapX), -220f);
             bool open = allUnlocked || SaveData.HasVisited(scene);
             Button button = ui.Button(page, open ? entries[i].label : "未解锁", position, new Vector2(width, height), 28, () => SceneManager.LoadScene(scene));
             button.interactable = open;
             if (!first) first = button.gameObject;
         }
-        ui.Button(page, "返回", new Vector2(0f, -330f), new Vector2(400f, 64f), 30, Back);
+        ui.Button(page, "返回", new Vector2(0f, -350f), new Vector2(400f, 64f), 30, Back);
         return page.gameObject;
 
         float Column(int index) => (index - (chapters.Length - 1) * 0.5f) * (width + gapX);

@@ -145,7 +145,7 @@ public class V2Tests
     {
         Pilot.Route = null; foreach (var k in Keys) PlayerPrefs.DeleteKey(k); yield return Load("V2_Title"); yield return null;
         CollectionAssert.AreEqual(new[] { "开始游戏", "继续游戏(灰)", "选择关卡", "伪人图鉴", "退出游戏" }, Buttons); Assert.AreEqual("开始游戏", Focus); yield return Shot("menu_1_first");
-        Press("选择关卡"); yield return null; Assert.AreEqual(18, Buttons.Length, string.Join(",", Buttons)); yield return Shot("menu_2_levels"); Press("返回"); yield return null; Assert.AreEqual(5, Buttons.Length);
+        Press("选择关卡"); yield return null; Assert.AreEqual(18, Buttons.Length, string.Join(",", Buttons)); yield return new WaitForSecondsRealtime(.3f); yield return Shot("menu_2_levels"); Press("返回"); yield return null; Assert.AreEqual(5, Buttons.Length);
         Press("伪人图鉴"); yield return null; yield return null; Assert.AreEqual(11, Buttons.Count(b => b == "？？？"), string.Join(",", Buttons)); yield return Shot("menu_3_codex_locked");
 
         // 关卡里遇到裂口：图鉴解锁一页；平时没有呼吸声，它现形后才有，走远后停

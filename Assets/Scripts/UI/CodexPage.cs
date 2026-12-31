@@ -35,7 +35,7 @@ public class CodexPage : MonoBehaviour
 {
     private static readonly Color Ink = new Color(0.17f, 0.15f, 0.14f), Unknown = new Color(0.08f, 0.08f, 0.09f);
     private static readonly Vector2 PaperSize = new Vector2(1600f, 900f), Feet = new Vector2(-235f, -210f);
-    private const string Heading = "<color=#A81E32>{0}</color>  {1}\n";
+    private const string Heading = "<color=#A81E32>{0}</color>：{1}\n"; // 不能有空格，否则整句会被挪到下一行;
 
     private MenuUi ui;
     private CodexEntry[] entries;
@@ -69,10 +69,10 @@ public class CodexPage : MonoBehaviour
         figure = new GameObject("Figure", typeof(RectTransform)).GetComponent<RectTransform>();
         figure.SetParent(transform, false);
         figure.anchoredPosition = Feet;
-        number = Inked(ui.Text(transform, "", 40, new Vector2(330f, 290f), new Vector2(720f, 60f)));
+        number = Inked(ui.Text(transform, "", 40, new Vector2(410f, 290f), new Vector2(720f, 60f)));
         number.alignment = TextAnchor.MiddleLeft;
-        caption = Inked(ui.Text(transform, "", 28, new Vector2(-235f, -262f), new Vector2(460f, 40f)));
-        body = Inked(ui.Text(transform, "", 27, new Vector2(330f, -30f), new Vector2(720f, 560f)));
+        caption = Inked(ui.Text(transform, "", 28, new Vector2(-235f, -298f), new Vector2(460f, 40f)));
+        body = Inked(ui.Text(transform, "", 27, new Vector2(410f, -30f), new Vector2(720f, 560f)));
         body.alignment = TextAnchor.UpperLeft;
         body.lineSpacing = 1.25f;
         body.supportRichText = true;
