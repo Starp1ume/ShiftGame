@@ -1,0 +1,2526 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!29 &1
+OcclusionCullingSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_OcclusionBakeSettings:
+    smallestOccluder: 5
+    smallestHole: 0.25
+    backfaceThreshold: 100
+  m_SceneGUID: 00000000000000000000000000000000
+  m_OcclusionCullingData: {fileID: 0}
+--- !u!104 &2
+RenderSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 10
+  m_Fog: 0
+  m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  m_FogMode: 3
+  m_FogDensity: 0.01
+  m_LinearFogStart: 0
+  m_LinearFogEnd: 300
+  m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
+  m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
+  m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
+  m_AmbientIntensity: 1
+  m_AmbientMode: 3
+  m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
+  m_SkyboxMaterial: {fileID: 0}
+  m_HaloStrength: 0.5
+  m_FlareStrength: 1
+  m_FlareFadeSpeed: 3
+  m_HaloTexture: {fileID: 0}
+  m_SpotCookie: {fileID: 10001, guid: 0000000000000000e000000000000000, type: 0}
+  m_DefaultReflectionMode: 0
+  m_DefaultReflectionResolution: 128
+  m_ReflectionBounces: 1
+  m_ReflectionIntensity: 1
+  m_CustomReflection: {fileID: 0}
+  m_Sun: {fileID: 0}
+  m_UseRadianceAmbientProbe: 0
+--- !u!157 &3
+LightmapSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 13
+  m_BakeOnSceneLoad: 0
+  m_GISettings:
+    serializedVersion: 2
+    m_BounceScale: 1
+    m_IndirectOutputScale: 1
+    m_AlbedoBoost: 1
+    m_EnvironmentLightingMode: 0
+    m_EnableBakedLightmaps: 0
+    m_EnableRealtimeLightmaps: 0
+  m_LightmapEditorSettings:
+    serializedVersion: 12
+    m_Resolution: 2
+    m_BakeResolution: 40
+    m_AtlasSize: 1024
+    m_AO: 0
+    m_AOMaxDistance: 1
+    m_CompAOExponent: 1
+    m_CompAOExponentDirect: 0
+    m_ExtractAmbientOcclusion: 0
+    m_Padding: 2
+    m_LightmapParameters: {fileID: 0}
+    m_LightmapsBakeMode: 1
+    m_TextureCompression: 1
+    m_ReflectionCompression: 2
+    m_MixedBakeMode: 2
+    m_BakeBackend: 2
+    m_PVRSampling: 1
+    m_PVRDirectSampleCount: 32
+    m_PVRSampleCount: 512
+    m_PVRBounces: 2
+    m_PVREnvironmentSampleCount: 256
+    m_PVREnvironmentReferencePointCount: 2048
+    m_PVRFilteringMode: 1
+    m_PVRDenoiserTypeDirect: 2
+    m_PVRDenoiserTypeIndirect: 2
+    m_PVRDenoiserTypeAO: 2
+    m_PVRFilterTypeDirect: 0
+    m_PVRFilterTypeIndirect: 0
+    m_PVRFilterTypeAO: 0
+    m_PVREnvironmentMIS: 1
+    m_PVRCulling: 1
+    m_PVRFilteringGaussRadiusDirect: 1
+    m_PVRFilteringGaussRadiusIndirect: 1
+    m_PVRFilteringGaussRadiusAO: 1
+    m_PVRFilteringAtrousPositionSigmaDirect: 0.5
+    m_PVRFilteringAtrousPositionSigmaIndirect: 2
+    m_PVRFilteringAtrousPositionSigmaAO: 1
+    m_ExportTrainingData: 0
+    m_TrainingDataDestination: TrainingData
+    m_LightProbeSampleCountMultiplier: 4
+  m_LightingDataAsset: {fileID: 20201, guid: 0000000000000000f000000000000000, type: 0}
+  m_LightingSettings: {fileID: 0}
+--- !u!196 &4
+NavMeshSettings:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_BuildSettings:
+    serializedVersion: 3
+    agentTypeID: 0
+    agentRadius: 0.5
+    agentHeight: 2
+    agentSlope: 45
+    agentClimb: 0.4
+    ledgeDropHeight: 0
+    maxJumpAcrossDistance: 0
+    minRegionArea: 2
+    manualCellSize: 0
+    cellSize: 0.16666667
+    manualTileSize: 0
+    tileSize: 256
+    buildHeightMesh: 0
+    maxJobWorkers: 0
+    preserveTilesOutsideBounds: 0
+    debug:
+      m_Flags: 0
+  m_NavMeshData: {fileID: 0}
+--- !u!1 &100003
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 100004}
+  - component: {fileID: 100008}
+  m_Layer: 0
+  m_Name: Cutscene
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &100004
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100003}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 100006}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &100005
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 100006}
+  - component: {fileID: 100007}
+  m_Layer: 0
+  m_Name: Cover
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &100006
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100005}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 100004}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1705261631
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1705261634}
+  - component: {fileID: 1705261633}
+  - component: {fileID: 1705261632}
+  - component: {fileID: 1705261636}
+  m_Layer: 0
+  m_Name: Main Camera
+  m_TagString: MainCamera
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!81 &1705261632
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1705261631}
+  m_Enabled: 1
+--- !u!20 &1705261633
+Camera:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1705261631}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_ClearFlags: 2
+  m_BackGroundColor: {r: 0.055, g: 0.067, b: 0.078, a: 0}
+  m_projectionMatrixMode: 1
+  m_GateFitMode: 2
+  m_FOVAxisMode: 0
+  m_Iso: 200
+  m_ShutterSpeed: 0.005
+  m_Aperture: 16
+  m_FocusDistance: 10
+  m_FocalLength: 50
+  m_BladeCount: 5
+  m_Curvature: {x: 2, y: 11}
+  m_BarrelClipping: 0.25
+  m_Anamorphism: 0
+  m_SensorSize: {x: 36, y: 24}
+  m_LensShift: {x: 0, y: 0}
+  m_NormalizedViewPortRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+  near clip plane: 0.3
+  far clip plane: 1000
+  field of view: 60
+  orthographic: 1
+  orthographic size: 5
+  m_Depth: -1
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingPath: -1
+  m_TargetTexture: {fileID: 0}
+  m_TargetDisplay: 0
+  m_TargetEye: 3
+  m_HDR: 1
+  m_AllowMSAA: 1
+  m_AllowDynamicResolution: 0
+  m_ForceIntoRT: 0
+  m_OcclusionCulling: 1
+  m_StereoConvergence: 10
+  m_StereoSeparation: 0.022
+--- !u!4 &1705261634
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1705261631}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -10}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1705261636
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1705261631}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
+  m_RenderShadows: 1
+  m_RequiresDepthTextureOption: 2
+  m_RequiresOpaqueTextureOption: 2
+  m_CameraType: 0
+  m_Cameras: []
+  m_RendererIndex: -1
+  m_VolumeLayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  m_VolumeTrigger: {fileID: 0}
+  m_VolumeFrameworkUpdateModeOption: 2
+  m_RenderPostProcessing: 0
+  m_Antialiasing: 0
+  m_AntialiasingQuality: 2
+  m_StopNaN: 0
+  m_Dithering: 0
+  m_ClearDepth: 1
+  m_AllowXRRendering: 1
+  m_AllowHDROutput: 1
+  m_UseScreenCoordOverride: 0
+  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
+  m_RequiresDepthTexture: 0
+  m_RequiresColorTexture: 0
+  m_TaaSettings:
+    m_Quality: 3
+    m_FrameInfluence: 0.1
+    m_JitterScale: 1
+    m_MipBias: 0
+    m_VarianceClampScale: 0.9
+    m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
+--- !u!1001 &100001
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 802849237156675879, guid: f7d8d5cbf17f4d4799e48f9dcb06ef61, type: 3}
+      propertyPath: m_Name
+      value: StoryUI
+      objectReference: {fileID: 0}
+    - target: {fileID: 625162286197000713, guid: f7d8d5cbf17f4d4799e48f9dcb06ef61, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 625162286197000713, guid: f7d8d5cbf17f4d4799e48f9dcb06ef61, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 625162286197000713, guid: f7d8d5cbf17f4d4799e48f9dcb06ef61, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f7d8d5cbf17f4d4799e48f9dcb06ef61, type: 3}
+--- !u!1001 &100002
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5141791496295306136, guid: c36e3f6a2549e724cb6647264dae8bd3, type: 3}
+      propertyPath: m_Name
+      value: PauseMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 1113183681662171337, guid: c36e3f6a2549e724cb6647264dae8bd3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1113183681662171337, guid: c36e3f6a2549e724cb6647264dae8bd3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1113183681662171337, guid: c36e3f6a2549e724cb6647264dae8bd3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c36e3f6a2549e724cb6647264dae8bd3, type: 3}
+--- !u!212 &100007
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100005}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 100
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: 7fa80e513bf7a38072457b500a53dbe8, type: 3}
+  m_Color: {r: 0, g: 0, b: 0, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 2
+  m_Size: {x: 30, y: 18}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
+--- !u!114 &100008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100003}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a37508d2d5bc2c66af923a1c46a2751c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CutscenePlayer
+  shots:
+  - name: "Ending_01"
+    seconds: 5
+    panFrom: {x: -0.6, y: 0}
+    panTo: {x: 0.6, y: 0}
+    zoomFrom: 1
+    zoomTo: 1
+    shake: 0
+    fadeIn: 0.6
+    fadeOut: 0.2
+    fadeColor: {r: 0, g: 0, b: 0, a: 1}
+    pieces:
+    - name: "Back"
+      frames:
+      - {fileID: 21300000, guid: e8f835622232eaa2009a7031bc786eef, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.35
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    - name: "Mid"
+      frames:
+      - {fileID: 21300000, guid: f7eda3f573ccd7eff310386cbf65c244, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.6
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    - name: "WakeUp"
+      frames:
+      - {fileID: 1234944208343094989, guid: 062b7a6a9a4078edbc64e4f5b6be3345, type: 3}
+      - {fileID: -6214023624445631663, guid: 062b7a6a9a4078edbc64e4f5b6be3345, type: 3}
+      - {fileID: 4605525300810943918, guid: 062b7a6a9a4078edbc64e4f5b6be3345, type: 3}
+      - {fileID: -2273012112159179117, guid: 062b7a6a9a4078edbc64e4f5b6be3345, type: 3}
+      - {fileID: -6325802407734736325, guid: 062b7a6a9a4078edbc64e4f5b6be3345, type: 3}
+      - {fileID: -729822072476104675, guid: 062b7a6a9a4078edbc64e4f5b6be3345, type: 3}
+      - {fileID: 3610722211982457436, guid: 062b7a6a9a4078edbc64e4f5b6be3345, type: 3}
+      - {fileID: -3146797351238072217, guid: 062b7a6a9a4078edbc64e4f5b6be3345, type: 3}
+      - {fileID: 5072598991143874734, guid: 062b7a6a9a4078edbc64e4f5b6be3345, type: 3}
+      - {fileID: -5376326810076937409, guid: 062b7a6a9a4078edbc64e4f5b6be3345, type: 3}
+      - {fileID: -2476437030423157157, guid: 062b7a6a9a4078edbc64e4f5b6be3345, type: 3}
+      - {fileID: 3701859833876950085, guid: 062b7a6a9a4078edbc64e4f5b6be3345, type: 3}
+      - {fileID: -1475314749433068995, guid: 062b7a6a9a4078edbc64e4f5b6be3345, type: 3}
+      - {fileID: 4773988236397057861, guid: 062b7a6a9a4078edbc64e4f5b6be3345, type: 3}
+      - {fileID: -8269385048948645164, guid: 062b7a6a9a4078edbc64e4f5b6be3345, type: 3}
+      - {fileID: -8652111915266470742, guid: 062b7a6a9a4078edbc64e4f5b6be3345, type: 3}
+      - {fileID: -9039586979524703093, guid: 062b7a6a9a4078edbc64e4f5b6be3345, type: 3}
+      - {fileID: -6770361500149584121, guid: 062b7a6a9a4078edbc64e4f5b6be3345, type: 3}
+      - {fileID: 603703394667595150, guid: 062b7a6a9a4078edbc64e4f5b6be3345, type: 3}
+      - {fileID: -4312989069802742090, guid: 062b7a6a9a4078edbc64e4f5b6be3345, type: 3}
+      - {fileID: 4069113801335708945, guid: 062b7a6a9a4078edbc64e4f5b6be3345, type: 3}
+      - {fileID: 962882153465010906, guid: 062b7a6a9a4078edbc64e4f5b6be3345, type: 3}
+      - {fileID: 39536511467077507, guid: 062b7a6a9a4078edbc64e4f5b6be3345, type: 3}
+      - {fileID: 7744799678623249164, guid: 062b7a6a9a4078edbc64e4f5b6be3345, type: 3}
+      fps: 12
+      loop: 0
+      full: 0
+      depth: 0.8
+      from: {x: -3, y: -3.6}
+      to: {x: -3, y: -3.6}
+      scaleFrom: 2
+      scaleTo: 2
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 1.9
+    - name: "Run_Mimic"
+      frames:
+      - {fileID: -8291264060372713461, guid: 7bda2668709ae380a6c921bfefca7f1f, type: 3}
+      - {fileID: -172456278290360157, guid: 7bda2668709ae380a6c921bfefca7f1f, type: 3}
+      - {fileID: 4234610117545580219, guid: 7bda2668709ae380a6c921bfefca7f1f, type: 3}
+      - {fileID: 359604904518984869, guid: 7bda2668709ae380a6c921bfefca7f1f, type: 3}
+      - {fileID: -8299910012801498256, guid: 7bda2668709ae380a6c921bfefca7f1f, type: 3}
+      - {fileID: -8399958785978204430, guid: 7bda2668709ae380a6c921bfefca7f1f, type: 3}
+      - {fileID: -2267932840594976333, guid: 7bda2668709ae380a6c921bfefca7f1f, type: 3}
+      - {fileID: -3390966861223590390, guid: 7bda2668709ae380a6c921bfefca7f1f, type: 3}
+      - {fileID: -3571510414819609196, guid: 7bda2668709ae380a6c921bfefca7f1f, type: 3}
+      - {fileID: -2367545429225930907, guid: 7bda2668709ae380a6c921bfefca7f1f, type: 3}
+      - {fileID: -7948255381393040478, guid: 7bda2668709ae380a6c921bfefca7f1f, type: 3}
+      - {fileID: -1004125899422659252, guid: 7bda2668709ae380a6c921bfefca7f1f, type: 3}
+      fps: 24
+      loop: 1
+      full: 0
+      depth: 0.8
+      from: {x: -3, y: -3.6}
+      to: {x: 1.5, y: -3.6}
+      scaleFrom: 2
+      scaleTo: 2
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 1.9
+      end: 2.9
+      repeats: 1
+      flip: 0
+      showFrom: 1.9
+      showTo: 2.9
+    - name: "Interact"
+      frames:
+      - {fileID: -3302134603877669551, guid: 74f3eb08a2952511b40553b460b9d4d9, type: 3}
+      - {fileID: -8230269389732362484, guid: 74f3eb08a2952511b40553b460b9d4d9, type: 3}
+      - {fileID: -3808450080397570777, guid: 74f3eb08a2952511b40553b460b9d4d9, type: 3}
+      - {fileID: 1172363625830611160, guid: 74f3eb08a2952511b40553b460b9d4d9, type: 3}
+      - {fileID: -3115826062021215213, guid: 74f3eb08a2952511b40553b460b9d4d9, type: 3}
+      - {fileID: 1942522201813838659, guid: 74f3eb08a2952511b40553b460b9d4d9, type: 3}
+      - {fileID: -9086705301651890995, guid: 74f3eb08a2952511b40553b460b9d4d9, type: 3}
+      - {fileID: 1470520521038074718, guid: 74f3eb08a2952511b40553b460b9d4d9, type: 3}
+      - {fileID: -4413633580649213336, guid: 74f3eb08a2952511b40553b460b9d4d9, type: 3}
+      - {fileID: -5227831845120096726, guid: 74f3eb08a2952511b40553b460b9d4d9, type: 3}
+      fps: 9
+      loop: 0
+      full: 0
+      depth: 0.8
+      from: {x: 1.5, y: -3.6}
+      to: {x: 1.5, y: -3.6}
+      scaleFrom: 2
+      scaleTo: 2
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 2.9
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 2.9
+      showTo: 0
+    - name: "Front"
+      frames:
+      - {fileID: 21300000, guid: 3bccee1d2c6672ac211c8aef6d37479f, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 1
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    - name: "Light"
+      frames:
+      - {fileID: 21300000, guid: 93ee6dee921d5620a773ffc826e9dabe, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.5
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 0}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 3.4
+      end: 4.2
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    cues:
+    - clip: {fileID: 8300000, guid: 6d42f17ab444e19150be68eb7c77399f, type: 3}
+      at: 3.4
+      volume: 1
+      alone: 0
+    lines: []
+  - name: "Ending_02"
+    seconds: 8
+    panFrom: {x: 0, y: 0}
+    panTo: {x: 0, y: 0}
+    zoomFrom: 1.2
+    zoomTo: 1
+    shake: 0.2
+    fadeIn: 0.2
+    fadeOut: 1.4
+    fadeColor: {r: 1, g: 0.98, b: 0.9, a: 1}
+    pieces:
+    - name: "Back"
+      frames:
+      - {fileID: 21300000, guid: 70832fb0296b7d065f9af287b61ddd74, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.35
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    - name: "Light"
+      frames:
+      - {fileID: 21300000, guid: 8d51ee0ff85d1a5e0b5db6b035fe2e05, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.5
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 0}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 1
+      end: 7
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    - name: "Sun"
+      frames:
+      - {fileID: 21300000, guid: 999398562b2fd6f500ddffeaa800ecc6, type: 3}
+      fps: 10
+      loop: 0
+      full: 0
+      depth: 0.8
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 0.05
+      scaleTo: 1.6
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0.5
+      end: 8
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    - name: "Front"
+      frames:
+      - {fileID: 21300000, guid: f36bc5aab07b912c78271eb3257ea587, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    cues:
+    - clip: {fileID: 8300000, guid: d7350b01ba5dbb0c5b5e5c0814e29519, type: 3}
+      at: 0
+      volume: 1
+      alone: 0
+    lines: []
+  - name: "Ending_03"
+    seconds: 10
+    panFrom: {x: 0, y: -0.5}
+    panTo: {x: 0, y: 0.5}
+    zoomFrom: 1
+    zoomTo: 1
+    shake: 0.15
+    fadeIn: 1.2
+    fadeOut: 0.3
+    fadeColor: {r: 1, g: 0.98, b: 0.9, a: 1}
+    pieces:
+    - name: "Back"
+      frames:
+      - {fileID: 21300000, guid: 850918bf53dc33fcfc5b2dad95983f88, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.35
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    - name: "Light"
+      frames:
+      - {fileID: 21300000, guid: c9f82f9c83ab7eb78fa82beeab928d44, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.5
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 0}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 2
+      end: 8
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    - name: "Sun"
+      frames:
+      - {fileID: 21300000, guid: 999398562b2fd6f500ddffeaa800ecc6, type: 3}
+      fps: 10
+      loop: 0
+      full: 0
+      depth: 0.4
+      from: {x: 0, y: -5}
+      to: {x: 0, y: 2.4}
+      scaleFrom: 0.5
+      scaleTo: 0.75
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 2
+      end: 9
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    - name: "Mid"
+      frames:
+      - {fileID: 21300000, guid: e2cf97feae55330d7b7ca30551075cf5, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.6
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    - name: "Actor"
+      frames:
+      - {fileID: 21300000, guid: f3fd884211fb0e8d61049c48281a99cc, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.8
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 1
+    - name: "Front"
+      frames:
+      - {fileID: 21300000, guid: 04dc0151b0d747ea259c6e4c9c24d750, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 1
+      from: {x: 0, y: -0.2}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0.6
+      end: 1.2
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    cues:
+    - clip: {fileID: 8300000, guid: 66940cb7fc7f37862763adb36f74292b, type: 3}
+      at: 0.5
+      volume: 1
+      alone: 0
+    - clip: {fileID: 8300000, guid: d730722bf12c131798ca15a9b9f23cb7, type: 3}
+      at: 1.8
+      volume: 0.8
+      alone: 0
+    lines: []
+  - name: "Ending_04"
+    seconds: 10
+    panFrom: {x: -1, y: 0}
+    panTo: {x: 1, y: 0}
+    zoomFrom: 1
+    zoomTo: 1
+    shake: 0
+    fadeIn: 0.3
+    fadeOut: 0.3
+    fadeColor: {r: 0, g: 0, b: 0, a: 1}
+    pieces:
+    - name: "Back"
+      frames:
+      - {fileID: 21300000, guid: 01d4a79c4bce71dee6fdc0efc625ee0e, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.35
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    - name: "Light"
+      frames:
+      - {fileID: 21300000, guid: 1816499a04030932a9e715727cb5244e, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.5
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 0}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 4
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    - name: "Mid"
+      frames:
+      - {fileID: 21300000, guid: 93f66753538667fa2124a7d1bb32b95c, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.6
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    - name: "Idle_Passerby"
+      frames:
+      - {fileID: 462164033448331127, guid: 3a6148a76376e0d82f89a573607bb511, type: 3}
+      - {fileID: -2943209656928207530, guid: 3a6148a76376e0d82f89a573607bb511, type: 3}
+      - {fileID: 8182432649667955023, guid: 3a6148a76376e0d82f89a573607bb511, type: 3}
+      - {fileID: 1128784362991073668, guid: 3a6148a76376e0d82f89a573607bb511, type: 3}
+      - {fileID: -7878755996991536366, guid: 3a6148a76376e0d82f89a573607bb511, type: 3}
+      - {fileID: -3156372327779090204, guid: 3a6148a76376e0d82f89a573607bb511, type: 3}
+      - {fileID: -5004780272865671569, guid: 3a6148a76376e0d82f89a573607bb511, type: 3}
+      - {fileID: 6645007115821224415, guid: 3a6148a76376e0d82f89a573607bb511, type: 3}
+      - {fileID: -8742699416431441113, guid: 3a6148a76376e0d82f89a573607bb511, type: 3}
+      - {fileID: -6620211352677882697, guid: 3a6148a76376e0d82f89a573607bb511, type: 3}
+      - {fileID: -7393759292917871200, guid: 3a6148a76376e0d82f89a573607bb511, type: 3}
+      - {fileID: 6346072069985998550, guid: 3a6148a76376e0d82f89a573607bb511, type: 3}
+      fps: 10
+      loop: 1
+      full: 0
+      depth: 0.8
+      from: {x: -6.2, y: -3.6}
+      to: {x: -6.2, y: -3.6}
+      scaleFrom: 2.2
+      scaleTo: 2.2
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 5
+    - name: "Burn_Passerby"
+      frames:
+      - {fileID: 8005543226257368449, guid: 29b0609a6a5d51a731f71445e5dec9ba, type: 3}
+      - {fileID: -5132054922156307864, guid: 29b0609a6a5d51a731f71445e5dec9ba, type: 3}
+      - {fileID: -2151425929465467443, guid: 29b0609a6a5d51a731f71445e5dec9ba, type: 3}
+      - {fileID: 265778850662878760, guid: 29b0609a6a5d51a731f71445e5dec9ba, type: 3}
+      - {fileID: 3930860972956067872, guid: 29b0609a6a5d51a731f71445e5dec9ba, type: 3}
+      - {fileID: 571184191389651311, guid: 29b0609a6a5d51a731f71445e5dec9ba, type: 3}
+      - {fileID: 5500584110475442405, guid: 29b0609a6a5d51a731f71445e5dec9ba, type: 3}
+      - {fileID: 3371789972228735451, guid: 29b0609a6a5d51a731f71445e5dec9ba, type: 3}
+      - {fileID: 2118343906103439956, guid: 29b0609a6a5d51a731f71445e5dec9ba, type: 3}
+      - {fileID: 2400183838087522432, guid: 29b0609a6a5d51a731f71445e5dec9ba, type: 3}
+      - {fileID: 1551943778655043800, guid: 29b0609a6a5d51a731f71445e5dec9ba, type: 3}
+      - {fileID: 960808882008075207, guid: 29b0609a6a5d51a731f71445e5dec9ba, type: 3}
+      - {fileID: 2768623068754602981, guid: 29b0609a6a5d51a731f71445e5dec9ba, type: 3}
+      - {fileID: 5890925020630400907, guid: 29b0609a6a5d51a731f71445e5dec9ba, type: 3}
+      - {fileID: -7197745341310875089, guid: 29b0609a6a5d51a731f71445e5dec9ba, type: 3}
+      - {fileID: 4162390311559632736, guid: 29b0609a6a5d51a731f71445e5dec9ba, type: 3}
+      fps: 5
+      loop: 0
+      full: 0
+      depth: 0.8
+      from: {x: -6.2, y: -3.6}
+      to: {x: -6.2, y: -3.6}
+      scaleFrom: 2.2
+      scaleTo: 2.2
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 5
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 5
+      showTo: 0
+    - name: "Idle_A"
+      frames:
+      - {fileID: 1556571145651096280, guid: f669380e7092c89fc7b40aee6ff6b385, type: 3}
+      - {fileID: -1686033274481409398, guid: f669380e7092c89fc7b40aee6ff6b385, type: 3}
+      - {fileID: -7188577657516910221, guid: f669380e7092c89fc7b40aee6ff6b385, type: 3}
+      - {fileID: 2800158318810586281, guid: f669380e7092c89fc7b40aee6ff6b385, type: 3}
+      - {fileID: 60988546058462636, guid: f669380e7092c89fc7b40aee6ff6b385, type: 3}
+      - {fileID: -7652829327454874996, guid: f669380e7092c89fc7b40aee6ff6b385, type: 3}
+      - {fileID: 908694937064241494, guid: f669380e7092c89fc7b40aee6ff6b385, type: 3}
+      - {fileID: -4188747188497070736, guid: f669380e7092c89fc7b40aee6ff6b385, type: 3}
+      - {fileID: -8862361296853629419, guid: f669380e7092c89fc7b40aee6ff6b385, type: 3}
+      - {fileID: 5816801833047962419, guid: f669380e7092c89fc7b40aee6ff6b385, type: 3}
+      - {fileID: 6729412791166419084, guid: f669380e7092c89fc7b40aee6ff6b385, type: 3}
+      - {fileID: -2794299303602090810, guid: f669380e7092c89fc7b40aee6ff6b385, type: 3}
+      fps: 10
+      loop: 1
+      full: 0
+      depth: 0.8
+      from: {x: -2.6, y: -3.3}
+      to: {x: -2.6, y: -3.3}
+      scaleFrom: 2
+      scaleTo: 2
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 5.6
+    - name: "Burn_A"
+      frames:
+      - {fileID: 3339990544999255461, guid: 45ac91fe98ca67f4e7d080e619f9c74a, type: 3}
+      - {fileID: 3696386669558798562, guid: 45ac91fe98ca67f4e7d080e619f9c74a, type: 3}
+      - {fileID: 8209345909717046094, guid: 45ac91fe98ca67f4e7d080e619f9c74a, type: 3}
+      - {fileID: 7140669699340160887, guid: 45ac91fe98ca67f4e7d080e619f9c74a, type: 3}
+      - {fileID: -6409145570222574908, guid: 45ac91fe98ca67f4e7d080e619f9c74a, type: 3}
+      - {fileID: 4351076864736501310, guid: 45ac91fe98ca67f4e7d080e619f9c74a, type: 3}
+      - {fileID: -7299494558846514449, guid: 45ac91fe98ca67f4e7d080e619f9c74a, type: 3}
+      - {fileID: -1250373086644821378, guid: 45ac91fe98ca67f4e7d080e619f9c74a, type: 3}
+      - {fileID: 1683517955033000331, guid: 45ac91fe98ca67f4e7d080e619f9c74a, type: 3}
+      - {fileID: 4954243664348575627, guid: 45ac91fe98ca67f4e7d080e619f9c74a, type: 3}
+      - {fileID: 2279411150977654523, guid: 45ac91fe98ca67f4e7d080e619f9c74a, type: 3}
+      - {fileID: 209593510339038055, guid: 45ac91fe98ca67f4e7d080e619f9c74a, type: 3}
+      - {fileID: 6696121580353830475, guid: 45ac91fe98ca67f4e7d080e619f9c74a, type: 3}
+      - {fileID: 6410822163000975372, guid: 45ac91fe98ca67f4e7d080e619f9c74a, type: 3}
+      - {fileID: -6892058803010233598, guid: 45ac91fe98ca67f4e7d080e619f9c74a, type: 3}
+      - {fileID: 8085210523405653335, guid: 45ac91fe98ca67f4e7d080e619f9c74a, type: 3}
+      fps: 5
+      loop: 0
+      full: 0
+      depth: 0.8
+      from: {x: -2.6, y: -3.3}
+      to: {x: -2.6, y: -3.3}
+      scaleFrom: 2
+      scaleTo: 2
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 5.6
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 5.6
+      showTo: 0
+    - name: "Idle_Student"
+      frames:
+      - {fileID: -6960116112625814402, guid: 2908a92f5bf710541d00eebcab30340d, type: 3}
+      - {fileID: 180353208991512535, guid: 2908a92f5bf710541d00eebcab30340d, type: 3}
+      - {fileID: -7254715002091126724, guid: 2908a92f5bf710541d00eebcab30340d, type: 3}
+      - {fileID: -6037464173568484201, guid: 2908a92f5bf710541d00eebcab30340d, type: 3}
+      - {fileID: 8929688139989030266, guid: 2908a92f5bf710541d00eebcab30340d, type: 3}
+      - {fileID: 8722559767279695087, guid: 2908a92f5bf710541d00eebcab30340d, type: 3}
+      - {fileID: 4183327765049714150, guid: 2908a92f5bf710541d00eebcab30340d, type: 3}
+      - {fileID: -8969297090669419540, guid: 2908a92f5bf710541d00eebcab30340d, type: 3}
+      - {fileID: -5214554061316605678, guid: 2908a92f5bf710541d00eebcab30340d, type: 3}
+      - {fileID: -5912272293453568359, guid: 2908a92f5bf710541d00eebcab30340d, type: 3}
+      - {fileID: -1008545400211541040, guid: 2908a92f5bf710541d00eebcab30340d, type: 3}
+      - {fileID: 5370319436950633800, guid: 2908a92f5bf710541d00eebcab30340d, type: 3}
+      fps: 10
+      loop: 1
+      full: 0
+      depth: 0.8
+      from: {x: 0.8, y: -3.7}
+      to: {x: 0.8, y: -3.7}
+      scaleFrom: 2.3
+      scaleTo: 2.3
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 5.2
+    - name: "Burn_Student"
+      frames:
+      - {fileID: 1942727764387639120, guid: 6039a7cb3beb9941deabdd8d09acec8f, type: 3}
+      - {fileID: 5344237481469242127, guid: 6039a7cb3beb9941deabdd8d09acec8f, type: 3}
+      - {fileID: -2155110795618735573, guid: 6039a7cb3beb9941deabdd8d09acec8f, type: 3}
+      - {fileID: 3199814906575259399, guid: 6039a7cb3beb9941deabdd8d09acec8f, type: 3}
+      - {fileID: -1477257661832540425, guid: 6039a7cb3beb9941deabdd8d09acec8f, type: 3}
+      - {fileID: -5983102961565552171, guid: 6039a7cb3beb9941deabdd8d09acec8f, type: 3}
+      - {fileID: 1831012572815016805, guid: 6039a7cb3beb9941deabdd8d09acec8f, type: 3}
+      - {fileID: -7870094186913279760, guid: 6039a7cb3beb9941deabdd8d09acec8f, type: 3}
+      - {fileID: -4212209327383502212, guid: 6039a7cb3beb9941deabdd8d09acec8f, type: 3}
+      - {fileID: 2481135304951616905, guid: 6039a7cb3beb9941deabdd8d09acec8f, type: 3}
+      - {fileID: 8791735566153144156, guid: 6039a7cb3beb9941deabdd8d09acec8f, type: 3}
+      - {fileID: 15544392775541380, guid: 6039a7cb3beb9941deabdd8d09acec8f, type: 3}
+      - {fileID: 4542801867242946299, guid: 6039a7cb3beb9941deabdd8d09acec8f, type: 3}
+      - {fileID: 7892658116995422383, guid: 6039a7cb3beb9941deabdd8d09acec8f, type: 3}
+      - {fileID: 2333832769034924246, guid: 6039a7cb3beb9941deabdd8d09acec8f, type: 3}
+      - {fileID: 5419370919329923349, guid: 6039a7cb3beb9941deabdd8d09acec8f, type: 3}
+      fps: 5
+      loop: 0
+      full: 0
+      depth: 0.8
+      from: {x: 0.8, y: -3.7}
+      to: {x: 0.8, y: -3.7}
+      scaleFrom: 2.3
+      scaleTo: 2.3
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 5.2
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 5.2
+      showTo: 0
+    - name: "Idle_B"
+      frames:
+      - {fileID: 8529945914618525842, guid: 6474c5d1ec3f81298eaa9535e51d23ca, type: 3}
+      - {fileID: -2060778554241840787, guid: 6474c5d1ec3f81298eaa9535e51d23ca, type: 3}
+      - {fileID: 967540100469151773, guid: 6474c5d1ec3f81298eaa9535e51d23ca, type: 3}
+      - {fileID: -2405700876997458489, guid: 6474c5d1ec3f81298eaa9535e51d23ca, type: 3}
+      - {fileID: -1684421618522067985, guid: 6474c5d1ec3f81298eaa9535e51d23ca, type: 3}
+      - {fileID: -1916481726287797841, guid: 6474c5d1ec3f81298eaa9535e51d23ca, type: 3}
+      - {fileID: -8284373951860600341, guid: 6474c5d1ec3f81298eaa9535e51d23ca, type: 3}
+      - {fileID: 6241611111583633540, guid: 6474c5d1ec3f81298eaa9535e51d23ca, type: 3}
+      - {fileID: -8234175265954709794, guid: 6474c5d1ec3f81298eaa9535e51d23ca, type: 3}
+      - {fileID: -8557520104329690984, guid: 6474c5d1ec3f81298eaa9535e51d23ca, type: 3}
+      - {fileID: -7037585794516531103, guid: 6474c5d1ec3f81298eaa9535e51d23ca, type: 3}
+      - {fileID: -5173919503742040122, guid: 6474c5d1ec3f81298eaa9535e51d23ca, type: 3}
+      fps: 10
+      loop: 1
+      full: 0
+      depth: 0.8
+      from: {x: 4, y: -3.3}
+      to: {x: 4, y: -3.3}
+      scaleFrom: 2
+      scaleTo: 2
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 6
+    - name: "Burn_B"
+      frames:
+      - {fileID: -8105811209114625470, guid: 52a970fca14abf16fb602a253a60619c, type: 3}
+      - {fileID: 4223808068101241880, guid: 52a970fca14abf16fb602a253a60619c, type: 3}
+      - {fileID: 8122357413101382895, guid: 52a970fca14abf16fb602a253a60619c, type: 3}
+      - {fileID: 6979296879972350231, guid: 52a970fca14abf16fb602a253a60619c, type: 3}
+      - {fileID: -1335921337082079486, guid: 52a970fca14abf16fb602a253a60619c, type: 3}
+      - {fileID: 8025156650252521582, guid: 52a970fca14abf16fb602a253a60619c, type: 3}
+      - {fileID: 1021000091188550137, guid: 52a970fca14abf16fb602a253a60619c, type: 3}
+      - {fileID: -5134006048854014914, guid: 52a970fca14abf16fb602a253a60619c, type: 3}
+      - {fileID: 6897142207362922095, guid: 52a970fca14abf16fb602a253a60619c, type: 3}
+      - {fileID: -979290656142285911, guid: 52a970fca14abf16fb602a253a60619c, type: 3}
+      - {fileID: 2037963261849096481, guid: 52a970fca14abf16fb602a253a60619c, type: 3}
+      - {fileID: 2202338038851305466, guid: 52a970fca14abf16fb602a253a60619c, type: 3}
+      - {fileID: 3062057283146550641, guid: 52a970fca14abf16fb602a253a60619c, type: 3}
+      - {fileID: -6743154286801083712, guid: 52a970fca14abf16fb602a253a60619c, type: 3}
+      - {fileID: 8261236684335456596, guid: 52a970fca14abf16fb602a253a60619c, type: 3}
+      - {fileID: 3284083103729160190, guid: 52a970fca14abf16fb602a253a60619c, type: 3}
+      fps: 5
+      loop: 0
+      full: 0
+      depth: 0.8
+      from: {x: 4, y: -3.3}
+      to: {x: 4, y: -3.3}
+      scaleFrom: 2
+      scaleTo: 2
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 6
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 6
+      showTo: 0
+    - name: "Idle_Patient"
+      frames:
+      - {fileID: -7332801961309666550, guid: 0c4f011f387dd4e19dd8c7755b145742, type: 3}
+      - {fileID: 7335193792173912126, guid: 0c4f011f387dd4e19dd8c7755b145742, type: 3}
+      - {fileID: -7189220396697595412, guid: 0c4f011f387dd4e19dd8c7755b145742, type: 3}
+      - {fileID: 1472642100186343656, guid: 0c4f011f387dd4e19dd8c7755b145742, type: 3}
+      - {fileID: -5888892016685126996, guid: 0c4f011f387dd4e19dd8c7755b145742, type: 3}
+      - {fileID: 6126299083669016309, guid: 0c4f011f387dd4e19dd8c7755b145742, type: 3}
+      - {fileID: -5558283717223998613, guid: 0c4f011f387dd4e19dd8c7755b145742, type: 3}
+      - {fileID: 3108583827167519263, guid: 0c4f011f387dd4e19dd8c7755b145742, type: 3}
+      - {fileID: 2247541628299436695, guid: 0c4f011f387dd4e19dd8c7755b145742, type: 3}
+      - {fileID: 3053177076691492522, guid: 0c4f011f387dd4e19dd8c7755b145742, type: 3}
+      - {fileID: -6607770459198128270, guid: 0c4f011f387dd4e19dd8c7755b145742, type: 3}
+      - {fileID: 1353203204876678409, guid: 0c4f011f387dd4e19dd8c7755b145742, type: 3}
+      fps: 10
+      loop: 1
+      full: 0
+      depth: 0.8
+      from: {x: 7, y: -3.6}
+      to: {x: 7, y: -3.6}
+      scaleFrom: 2.2
+      scaleTo: 2.2
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 5.5
+    - name: "Burn_Patient"
+      frames:
+      - {fileID: 6230702765922974087, guid: 435c714188ebbc792f1575beea3e42a7, type: 3}
+      - {fileID: -3513235329478364247, guid: 435c714188ebbc792f1575beea3e42a7, type: 3}
+      - {fileID: 150701505358225554, guid: 435c714188ebbc792f1575beea3e42a7, type: 3}
+      - {fileID: -9002829545278759164, guid: 435c714188ebbc792f1575beea3e42a7, type: 3}
+      - {fileID: 1358936100717962240, guid: 435c714188ebbc792f1575beea3e42a7, type: 3}
+      - {fileID: 6185556976448916121, guid: 435c714188ebbc792f1575beea3e42a7, type: 3}
+      - {fileID: 6419287069552534327, guid: 435c714188ebbc792f1575beea3e42a7, type: 3}
+      - {fileID: 1434861757933053482, guid: 435c714188ebbc792f1575beea3e42a7, type: 3}
+      - {fileID: -6600202159603082821, guid: 435c714188ebbc792f1575beea3e42a7, type: 3}
+      - {fileID: 3087345710693725092, guid: 435c714188ebbc792f1575beea3e42a7, type: 3}
+      - {fileID: 2135905682393792405, guid: 435c714188ebbc792f1575beea3e42a7, type: 3}
+      - {fileID: -767494735015566647, guid: 435c714188ebbc792f1575beea3e42a7, type: 3}
+      - {fileID: -2477742546474650619, guid: 435c714188ebbc792f1575beea3e42a7, type: 3}
+      - {fileID: -2274016122079855964, guid: 435c714188ebbc792f1575beea3e42a7, type: 3}
+      - {fileID: -6467975090055253120, guid: 435c714188ebbc792f1575beea3e42a7, type: 3}
+      - {fileID: -1932677790527233181, guid: 435c714188ebbc792f1575beea3e42a7, type: 3}
+      fps: 5
+      loop: 0
+      full: 0
+      depth: 0.8
+      from: {x: 7, y: -3.6}
+      to: {x: 7, y: -3.6}
+      scaleFrom: 2.2
+      scaleTo: 2.2
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 5.5
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 5.5
+      showTo: 0
+    - name: "Front"
+      frames:
+      - {fileID: 21300000, guid: e22254aa972799005b8a5a0a332e8fa9, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 1
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    cues:
+    - clip: {fileID: 8300000, guid: 5057f176f12218f4dc65e30f7e2da972, type: 3}
+      at: 4.4
+      volume: 1
+      alone: 0
+    lines: []
+  - name: "Ending_05/A"
+    seconds: 3
+    panFrom: {x: -0.3, y: 0}
+    panTo: {x: 0.3, y: 0}
+    zoomFrom: 1
+    zoomTo: 1
+    shake: 0
+    fadeIn: 0.2
+    fadeOut: 0.2
+    fadeColor: {r: 0, g: 0, b: 0, a: 1}
+    pieces:
+    - name: "Back"
+      frames:
+      - {fileID: 21300000, guid: 4026c59e5ba89240eddef0074ad1d66b, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.35
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    - name: "Idle"
+      frames:
+      - {fileID: -3170995546079135281, guid: dec7072d7bf47d40edcad37baa7a1c59, type: 3}
+      - {fileID: -653589112579000927, guid: dec7072d7bf47d40edcad37baa7a1c59, type: 3}
+      - {fileID: -5805175905362785363, guid: dec7072d7bf47d40edcad37baa7a1c59, type: 3}
+      - {fileID: 8258302111987682295, guid: dec7072d7bf47d40edcad37baa7a1c59, type: 3}
+      - {fileID: -5869427986852905233, guid: dec7072d7bf47d40edcad37baa7a1c59, type: 3}
+      - {fileID: -6807337052319454659, guid: dec7072d7bf47d40edcad37baa7a1c59, type: 3}
+      - {fileID: -1304774870921992368, guid: dec7072d7bf47d40edcad37baa7a1c59, type: 3}
+      - {fileID: 6327581354902083830, guid: dec7072d7bf47d40edcad37baa7a1c59, type: 3}
+      - {fileID: 5167619114629529813, guid: dec7072d7bf47d40edcad37baa7a1c59, type: 3}
+      - {fileID: 8863953883909155983, guid: dec7072d7bf47d40edcad37baa7a1c59, type: 3}
+      - {fileID: 5632780407263425818, guid: dec7072d7bf47d40edcad37baa7a1c59, type: 3}
+      - {fileID: 3445506309036647633, guid: dec7072d7bf47d40edcad37baa7a1c59, type: 3}
+      fps: 10
+      loop: 1
+      full: 0
+      depth: 0.8
+      from: {x: -3.4, y: -3.8}
+      to: {x: -3.4, y: -3.8}
+      scaleFrom: 1.9
+      scaleTo: 1.9
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0.5
+    - name: "Burn"
+      frames:
+      - {fileID: -3809190302077688359, guid: 785d1e33ffe8d2465486356ead97e4ec, type: 3}
+      - {fileID: 3463691815736167042, guid: 785d1e33ffe8d2465486356ead97e4ec, type: 3}
+      - {fileID: 5936007871429452958, guid: 785d1e33ffe8d2465486356ead97e4ec, type: 3}
+      - {fileID: 273804650844489884, guid: 785d1e33ffe8d2465486356ead97e4ec, type: 3}
+      - {fileID: -1095076594310527453, guid: 785d1e33ffe8d2465486356ead97e4ec, type: 3}
+      - {fileID: -5963975055291635940, guid: 785d1e33ffe8d2465486356ead97e4ec, type: 3}
+      - {fileID: 976989938417556068, guid: 785d1e33ffe8d2465486356ead97e4ec, type: 3}
+      - {fileID: -7939367230330874964, guid: 785d1e33ffe8d2465486356ead97e4ec, type: 3}
+      - {fileID: 4659340762793279400, guid: 785d1e33ffe8d2465486356ead97e4ec, type: 3}
+      - {fileID: -1189513115966802757, guid: 785d1e33ffe8d2465486356ead97e4ec, type: 3}
+      - {fileID: -3320859077124097329, guid: 785d1e33ffe8d2465486356ead97e4ec, type: 3}
+      - {fileID: -6482925892114075787, guid: 785d1e33ffe8d2465486356ead97e4ec, type: 3}
+      - {fileID: 3180353362466605712, guid: 785d1e33ffe8d2465486356ead97e4ec, type: 3}
+      - {fileID: -5818010085200177810, guid: 785d1e33ffe8d2465486356ead97e4ec, type: 3}
+      - {fileID: 4510598831332028846, guid: 785d1e33ffe8d2465486356ead97e4ec, type: 3}
+      - {fileID: 889060632895828733, guid: 785d1e33ffe8d2465486356ead97e4ec, type: 3}
+      fps: 5
+      loop: 0
+      full: 0
+      depth: 0.8
+      from: {x: -3.4, y: -3.8}
+      to: {x: -3.4, y: -3.8}
+      scaleFrom: 1.9
+      scaleTo: 1.9
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0.5
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0.5
+      showTo: 0
+    - name: "Idle"
+      frames:
+      - {fileID: 1617306781469407516, guid: 59524816777ed7b2f8baf6e9d1bc4ca1, type: 3}
+      - {fileID: 7621799574068900864, guid: 59524816777ed7b2f8baf6e9d1bc4ca1, type: 3}
+      - {fileID: -2955756975905732614, guid: 59524816777ed7b2f8baf6e9d1bc4ca1, type: 3}
+      - {fileID: -5213440724359412108, guid: 59524816777ed7b2f8baf6e9d1bc4ca1, type: 3}
+      - {fileID: 2484840544174130163, guid: 59524816777ed7b2f8baf6e9d1bc4ca1, type: 3}
+      - {fileID: 8207083561250411677, guid: 59524816777ed7b2f8baf6e9d1bc4ca1, type: 3}
+      - {fileID: 7717798006761653836, guid: 59524816777ed7b2f8baf6e9d1bc4ca1, type: 3}
+      - {fileID: 1803841135670917449, guid: 59524816777ed7b2f8baf6e9d1bc4ca1, type: 3}
+      - {fileID: 4828025518249588781, guid: 59524816777ed7b2f8baf6e9d1bc4ca1, type: 3}
+      - {fileID: -4765172126896064623, guid: 59524816777ed7b2f8baf6e9d1bc4ca1, type: 3}
+      - {fileID: -2684588291393329847, guid: 59524816777ed7b2f8baf6e9d1bc4ca1, type: 3}
+      - {fileID: -7085427529620256615, guid: 59524816777ed7b2f8baf6e9d1bc4ca1, type: 3}
+      fps: 10
+      loop: 1
+      full: 0
+      depth: 0.8
+      from: {x: 4, y: -3.8}
+      to: {x: 4, y: -3.8}
+      scaleFrom: 2.1
+      scaleTo: 2.1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0.8
+    - name: "Burn"
+      frames:
+      - {fileID: 4780162349032930170, guid: f92313db375d9a71437033fbeca9b560, type: 3}
+      - {fileID: -5531317136718575820, guid: f92313db375d9a71437033fbeca9b560, type: 3}
+      - {fileID: -8183051335398580712, guid: f92313db375d9a71437033fbeca9b560, type: 3}
+      - {fileID: 4409612449243220013, guid: f92313db375d9a71437033fbeca9b560, type: 3}
+      - {fileID: -8349096956927806367, guid: f92313db375d9a71437033fbeca9b560, type: 3}
+      - {fileID: -5290888446549946469, guid: f92313db375d9a71437033fbeca9b560, type: 3}
+      - {fileID: 61267842509389514, guid: f92313db375d9a71437033fbeca9b560, type: 3}
+      - {fileID: -4466664426508781823, guid: f92313db375d9a71437033fbeca9b560, type: 3}
+      - {fileID: -3351750478130872265, guid: f92313db375d9a71437033fbeca9b560, type: 3}
+      - {fileID: -9100853581324367843, guid: f92313db375d9a71437033fbeca9b560, type: 3}
+      - {fileID: 7693476246019920528, guid: f92313db375d9a71437033fbeca9b560, type: 3}
+      - {fileID: 1007555190813857162, guid: f92313db375d9a71437033fbeca9b560, type: 3}
+      - {fileID: -2701021022913994877, guid: f92313db375d9a71437033fbeca9b560, type: 3}
+      - {fileID: -7939119479575573729, guid: f92313db375d9a71437033fbeca9b560, type: 3}
+      - {fileID: 3205599276226410858, guid: f92313db375d9a71437033fbeca9b560, type: 3}
+      - {fileID: -1374588184910884812, guid: f92313db375d9a71437033fbeca9b560, type: 3}
+      fps: 5
+      loop: 0
+      full: 0
+      depth: 0.8
+      from: {x: 4, y: -3.8}
+      to: {x: 4, y: -3.8}
+      scaleFrom: 2.1
+      scaleTo: 2.1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0.8
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0.8
+      showTo: 0
+    - name: "Light"
+      frames:
+      - {fileID: 21300000, guid: 8e4b1a23cd40b4df613f3f99680a44ca, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.5
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 0}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 2
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    - name: "Front"
+      frames:
+      - {fileID: 21300000, guid: d84b802ebb67505fab0e1a71eb2fdbd1, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 1
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    cues: []
+    lines: []
+  - name: "Ending_05/B"
+    seconds: 3
+    panFrom: {x: 0.3, y: 0}
+    panTo: {x: -0.3, y: 0}
+    zoomFrom: 1
+    zoomTo: 1
+    shake: 0
+    fadeIn: 0.2
+    fadeOut: 0.2
+    fadeColor: {r: 0, g: 0, b: 0, a: 1}
+    pieces:
+    - name: "Back"
+      frames:
+      - {fileID: 21300000, guid: b28ce71135624b0069354896ffee45a0, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.35
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    - name: "Idle"
+      frames:
+      - {fileID: -5161550510528591783, guid: cbe86bec7a01e715e14f9e8f29f83b34, type: 3}
+      - {fileID: -5992788333714563170, guid: cbe86bec7a01e715e14f9e8f29f83b34, type: 3}
+      - {fileID: 5532019162116936415, guid: cbe86bec7a01e715e14f9e8f29f83b34, type: 3}
+      - {fileID: -6634439912246257546, guid: cbe86bec7a01e715e14f9e8f29f83b34, type: 3}
+      - {fileID: -6262479891879525380, guid: cbe86bec7a01e715e14f9e8f29f83b34, type: 3}
+      - {fileID: 3023167143654410713, guid: cbe86bec7a01e715e14f9e8f29f83b34, type: 3}
+      - {fileID: -9191840557274572855, guid: cbe86bec7a01e715e14f9e8f29f83b34, type: 3}
+      - {fileID: -4591180988842738831, guid: cbe86bec7a01e715e14f9e8f29f83b34, type: 3}
+      - {fileID: -1927868350075613133, guid: cbe86bec7a01e715e14f9e8f29f83b34, type: 3}
+      - {fileID: 8329030372260235596, guid: cbe86bec7a01e715e14f9e8f29f83b34, type: 3}
+      - {fileID: 6753250141399702514, guid: cbe86bec7a01e715e14f9e8f29f83b34, type: 3}
+      - {fileID: 8327321115555051548, guid: cbe86bec7a01e715e14f9e8f29f83b34, type: 3}
+      fps: 10
+      loop: 1
+      full: 0
+      depth: 0.8
+      from: {x: -1.5, y: -3.8}
+      to: {x: -1.5, y: -3.8}
+      scaleFrom: 1.8
+      scaleTo: 1.8
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0.5
+    - name: "Burn"
+      frames:
+      - {fileID: 8560600814309863770, guid: b1a3d8251dbadf6cfefa7939f264340e, type: 3}
+      - {fileID: 4660111273440186155, guid: b1a3d8251dbadf6cfefa7939f264340e, type: 3}
+      - {fileID: -8249146635557475713, guid: b1a3d8251dbadf6cfefa7939f264340e, type: 3}
+      - {fileID: 6315737810062970054, guid: b1a3d8251dbadf6cfefa7939f264340e, type: 3}
+      - {fileID: -1136487859613025634, guid: b1a3d8251dbadf6cfefa7939f264340e, type: 3}
+      - {fileID: -5013243596793513479, guid: b1a3d8251dbadf6cfefa7939f264340e, type: 3}
+      - {fileID: -6554414989954463817, guid: b1a3d8251dbadf6cfefa7939f264340e, type: 3}
+      - {fileID: -786749835020438515, guid: b1a3d8251dbadf6cfefa7939f264340e, type: 3}
+      - {fileID: -6509304217882061154, guid: b1a3d8251dbadf6cfefa7939f264340e, type: 3}
+      - {fileID: -8760161246781555979, guid: b1a3d8251dbadf6cfefa7939f264340e, type: 3}
+      - {fileID: 2176703643132433699, guid: b1a3d8251dbadf6cfefa7939f264340e, type: 3}
+      - {fileID: 6253665039040632044, guid: b1a3d8251dbadf6cfefa7939f264340e, type: 3}
+      - {fileID: 3632018981741738623, guid: b1a3d8251dbadf6cfefa7939f264340e, type: 3}
+      - {fileID: -6489145853436869366, guid: b1a3d8251dbadf6cfefa7939f264340e, type: 3}
+      - {fileID: 6911806122429842087, guid: b1a3d8251dbadf6cfefa7939f264340e, type: 3}
+      - {fileID: 4194151840738828643, guid: b1a3d8251dbadf6cfefa7939f264340e, type: 3}
+      fps: 5
+      loop: 0
+      full: 0
+      depth: 0.8
+      from: {x: -1.5, y: -3.8}
+      to: {x: -1.5, y: -3.8}
+      scaleFrom: 1.8
+      scaleTo: 1.8
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0.5
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0.5
+      showTo: 0
+    - name: "Idle_Steady"
+      frames:
+      - {fileID: -5666705640889785919, guid: 3865df373b254bbce8e2c7e6dfe1e1b9, type: 3}
+      - {fileID: 4490235294323020778, guid: 3865df373b254bbce8e2c7e6dfe1e1b9, type: 3}
+      - {fileID: 1545172584896379039, guid: 3865df373b254bbce8e2c7e6dfe1e1b9, type: 3}
+      - {fileID: 1867959406338778869, guid: 3865df373b254bbce8e2c7e6dfe1e1b9, type: 3}
+      - {fileID: 7124407506643727766, guid: 3865df373b254bbce8e2c7e6dfe1e1b9, type: 3}
+      - {fileID: 7448738605936111098, guid: 3865df373b254bbce8e2c7e6dfe1e1b9, type: 3}
+      - {fileID: -5026996437803098648, guid: 3865df373b254bbce8e2c7e6dfe1e1b9, type: 3}
+      - {fileID: -5105065709189297580, guid: 3865df373b254bbce8e2c7e6dfe1e1b9, type: 3}
+      - {fileID: -5496550032483636592, guid: 3865df373b254bbce8e2c7e6dfe1e1b9, type: 3}
+      - {fileID: -6477968795181038824, guid: 3865df373b254bbce8e2c7e6dfe1e1b9, type: 3}
+      - {fileID: -6588406723240154218, guid: 3865df373b254bbce8e2c7e6dfe1e1b9, type: 3}
+      - {fileID: 3457810686650121343, guid: 3865df373b254bbce8e2c7e6dfe1e1b9, type: 3}
+      fps: 10
+      loop: 1
+      full: 0
+      depth: 0.8
+      from: {x: 6, y: -3.8}
+      to: {x: 6, y: -3.8}
+      scaleFrom: 2
+      scaleTo: 2
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0.8
+    - name: "Burn"
+      frames:
+      - {fileID: -1732362226412968475, guid: e36ffe75465f69869609ee9aeade4017, type: 3}
+      - {fileID: 382328035884145850, guid: e36ffe75465f69869609ee9aeade4017, type: 3}
+      - {fileID: -7231377501067266259, guid: e36ffe75465f69869609ee9aeade4017, type: 3}
+      - {fileID: 2288822752247894599, guid: e36ffe75465f69869609ee9aeade4017, type: 3}
+      - {fileID: -4720778295215797665, guid: e36ffe75465f69869609ee9aeade4017, type: 3}
+      - {fileID: -6997591233775896112, guid: e36ffe75465f69869609ee9aeade4017, type: 3}
+      - {fileID: 5408899632336293151, guid: e36ffe75465f69869609ee9aeade4017, type: 3}
+      - {fileID: -8696796831696432181, guid: e36ffe75465f69869609ee9aeade4017, type: 3}
+      - {fileID: -7655628726478691253, guid: e36ffe75465f69869609ee9aeade4017, type: 3}
+      - {fileID: -8265948210480028929, guid: e36ffe75465f69869609ee9aeade4017, type: 3}
+      - {fileID: -8143568771393050663, guid: e36ffe75465f69869609ee9aeade4017, type: 3}
+      - {fileID: -888976115211714209, guid: e36ffe75465f69869609ee9aeade4017, type: 3}
+      - {fileID: 3399963620901178861, guid: e36ffe75465f69869609ee9aeade4017, type: 3}
+      - {fileID: -7076425802622631620, guid: e36ffe75465f69869609ee9aeade4017, type: 3}
+      - {fileID: 8165946225048957309, guid: e36ffe75465f69869609ee9aeade4017, type: 3}
+      - {fileID: 6651440682344880657, guid: e36ffe75465f69869609ee9aeade4017, type: 3}
+      fps: 5
+      loop: 0
+      full: 0
+      depth: 0.8
+      from: {x: 6, y: -3.8}
+      to: {x: 6, y: -3.8}
+      scaleFrom: 2
+      scaleTo: 2
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0.8
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0.8
+      showTo: 0
+    - name: "Light"
+      frames:
+      - {fileID: 21300000, guid: 2979935657bdfc477369cfc1fb339068, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.5
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 0}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 2
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    - name: "Front"
+      frames:
+      - {fileID: 21300000, guid: 4ce6c0d0225f37eb5c98a840df488851, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 1
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    cues: []
+    lines: []
+  - name: "Ending_05/C"
+    seconds: 3
+    panFrom: {x: -0.3, y: 0}
+    panTo: {x: 0.3, y: 0}
+    zoomFrom: 1
+    zoomTo: 1
+    shake: 0
+    fadeIn: 0.2
+    fadeOut: 0.2
+    fadeColor: {r: 0, g: 0, b: 0, a: 1}
+    pieces:
+    - name: "Back"
+      frames:
+      - {fileID: 21300000, guid: 1449a186f74df33b9d488c1767f93b1f, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.35
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    - name: "Idle"
+      frames:
+      - {fileID: -8295370284412961971, guid: be425e1898fc0ac449296719926c4316, type: 3}
+      - {fileID: 3031119955871019462, guid: be425e1898fc0ac449296719926c4316, type: 3}
+      - {fileID: -8554185530039334394, guid: be425e1898fc0ac449296719926c4316, type: 3}
+      - {fileID: -7187042758521280655, guid: be425e1898fc0ac449296719926c4316, type: 3}
+      - {fileID: -4947718122746738103, guid: be425e1898fc0ac449296719926c4316, type: 3}
+      - {fileID: -8614548999417808403, guid: be425e1898fc0ac449296719926c4316, type: 3}
+      - {fileID: -8433440970791207487, guid: be425e1898fc0ac449296719926c4316, type: 3}
+      - {fileID: -1384567390366206396, guid: be425e1898fc0ac449296719926c4316, type: 3}
+      - {fileID: -2195054474027436495, guid: be425e1898fc0ac449296719926c4316, type: 3}
+      - {fileID: -7464189160704109147, guid: be425e1898fc0ac449296719926c4316, type: 3}
+      - {fileID: -3726503126554839202, guid: be425e1898fc0ac449296719926c4316, type: 3}
+      - {fileID: -1229274681596719503, guid: be425e1898fc0ac449296719926c4316, type: 3}
+      fps: 10
+      loop: 1
+      full: 0
+      depth: 0.8
+      from: {x: -3, y: -3.8}
+      to: {x: -3, y: -3.8}
+      scaleFrom: 2.1
+      scaleTo: 2.1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0.5
+    - name: "Burn"
+      frames:
+      - {fileID: -631500051433492703, guid: 3979f836d4ed4510d7f462ae31a9bbd0, type: 3}
+      - {fileID: 8936062378488629074, guid: 3979f836d4ed4510d7f462ae31a9bbd0, type: 3}
+      - {fileID: 7084353924182903418, guid: 3979f836d4ed4510d7f462ae31a9bbd0, type: 3}
+      - {fileID: -9167681275139076878, guid: 3979f836d4ed4510d7f462ae31a9bbd0, type: 3}
+      - {fileID: 5802897233623771673, guid: 3979f836d4ed4510d7f462ae31a9bbd0, type: 3}
+      - {fileID: -4443788592522631422, guid: 3979f836d4ed4510d7f462ae31a9bbd0, type: 3}
+      - {fileID: 92565274553679390, guid: 3979f836d4ed4510d7f462ae31a9bbd0, type: 3}
+      - {fileID: 6748964409036237366, guid: 3979f836d4ed4510d7f462ae31a9bbd0, type: 3}
+      - {fileID: -140670271426530033, guid: 3979f836d4ed4510d7f462ae31a9bbd0, type: 3}
+      - {fileID: 8914361191875202473, guid: 3979f836d4ed4510d7f462ae31a9bbd0, type: 3}
+      - {fileID: -6850215507243831905, guid: 3979f836d4ed4510d7f462ae31a9bbd0, type: 3}
+      - {fileID: -6143547809728237621, guid: 3979f836d4ed4510d7f462ae31a9bbd0, type: 3}
+      - {fileID: 2658932467929725304, guid: 3979f836d4ed4510d7f462ae31a9bbd0, type: 3}
+      - {fileID: 400594150674765918, guid: 3979f836d4ed4510d7f462ae31a9bbd0, type: 3}
+      - {fileID: 4598752949435808815, guid: 3979f836d4ed4510d7f462ae31a9bbd0, type: 3}
+      - {fileID: 7237384161545738067, guid: 3979f836d4ed4510d7f462ae31a9bbd0, type: 3}
+      fps: 5
+      loop: 0
+      full: 0
+      depth: 0.8
+      from: {x: -3, y: -3.8}
+      to: {x: -3, y: -3.8}
+      scaleFrom: 2.1
+      scaleTo: 2.1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0.5
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0.5
+      showTo: 0
+    - name: "Idle_Model"
+      frames:
+      - {fileID: -3054671426104534183, guid: c0fc8bf89e0e049b378d6b4fdd21b9e4, type: 3}
+      - {fileID: 4132533083360915010, guid: c0fc8bf89e0e049b378d6b4fdd21b9e4, type: 3}
+      - {fileID: 8930096368978482218, guid: c0fc8bf89e0e049b378d6b4fdd21b9e4, type: 3}
+      - {fileID: 4369153640257050009, guid: c0fc8bf89e0e049b378d6b4fdd21b9e4, type: 3}
+      - {fileID: 4396943953164701786, guid: c0fc8bf89e0e049b378d6b4fdd21b9e4, type: 3}
+      - {fileID: 6277594637964824979, guid: c0fc8bf89e0e049b378d6b4fdd21b9e4, type: 3}
+      - {fileID: 452072562938251427, guid: c0fc8bf89e0e049b378d6b4fdd21b9e4, type: 3}
+      - {fileID: -1777540823603979826, guid: c0fc8bf89e0e049b378d6b4fdd21b9e4, type: 3}
+      - {fileID: 4259412803571522763, guid: c0fc8bf89e0e049b378d6b4fdd21b9e4, type: 3}
+      - {fileID: -2822285749073019975, guid: c0fc8bf89e0e049b378d6b4fdd21b9e4, type: 3}
+      - {fileID: -5598773204027405473, guid: c0fc8bf89e0e049b378d6b4fdd21b9e4, type: 3}
+      - {fileID: -4723917009368383493, guid: c0fc8bf89e0e049b378d6b4fdd21b9e4, type: 3}
+      fps: 10
+      loop: 1
+      full: 0
+      depth: 0.8
+      from: {x: 3.4, y: -3.8}
+      to: {x: 3.4, y: -3.8}
+      scaleFrom: 2.1
+      scaleTo: 2.1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0.8
+    - name: "Burn_Model"
+      frames:
+      - {fileID: -5484540737626406851, guid: 7534c9538b655e4e4ab41fe7e53dccdb, type: 3}
+      - {fileID: 2996373121751941294, guid: 7534c9538b655e4e4ab41fe7e53dccdb, type: 3}
+      - {fileID: 3734959639806264982, guid: 7534c9538b655e4e4ab41fe7e53dccdb, type: 3}
+      - {fileID: 6615694820853522224, guid: 7534c9538b655e4e4ab41fe7e53dccdb, type: 3}
+      - {fileID: 576894534457242975, guid: 7534c9538b655e4e4ab41fe7e53dccdb, type: 3}
+      - {fileID: 1499080924896105364, guid: 7534c9538b655e4e4ab41fe7e53dccdb, type: 3}
+      - {fileID: 1387380337802835260, guid: 7534c9538b655e4e4ab41fe7e53dccdb, type: 3}
+      - {fileID: 9189189690047246608, guid: 7534c9538b655e4e4ab41fe7e53dccdb, type: 3}
+      - {fileID: -8023152811786071587, guid: 7534c9538b655e4e4ab41fe7e53dccdb, type: 3}
+      - {fileID: 2529142249915848062, guid: 7534c9538b655e4e4ab41fe7e53dccdb, type: 3}
+      - {fileID: -3053609842521480433, guid: 7534c9538b655e4e4ab41fe7e53dccdb, type: 3}
+      - {fileID: -2584745722542555460, guid: 7534c9538b655e4e4ab41fe7e53dccdb, type: 3}
+      - {fileID: -7961691949800528638, guid: 7534c9538b655e4e4ab41fe7e53dccdb, type: 3}
+      - {fileID: -795680834489954496, guid: 7534c9538b655e4e4ab41fe7e53dccdb, type: 3}
+      - {fileID: 1135114082620687731, guid: 7534c9538b655e4e4ab41fe7e53dccdb, type: 3}
+      - {fileID: -4381518886642718901, guid: 7534c9538b655e4e4ab41fe7e53dccdb, type: 3}
+      fps: 5
+      loop: 0
+      full: 0
+      depth: 0.8
+      from: {x: 3.4, y: -3.8}
+      to: {x: 3.4, y: -3.8}
+      scaleFrom: 2.1
+      scaleTo: 2.1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0.8
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0.8
+      showTo: 0
+    - name: "Light"
+      frames:
+      - {fileID: 21300000, guid: 0abc2fed23f05fbc3b694e63d44906b6, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.5
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 0}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 2
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    - name: "Front"
+      frames:
+      - {fileID: 21300000, guid: 8583b3e41343ccb9d2164b4aa14d2833, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 1
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    cues: []
+    lines: []
+  - name: "Ending_05/D"
+    seconds: 3
+    panFrom: {x: 0.3, y: 0}
+    panTo: {x: -0.3, y: 0}
+    zoomFrom: 1
+    zoomTo: 1
+    shake: 0
+    fadeIn: 0.2
+    fadeOut: 0.3
+    fadeColor: {r: 0, g: 0, b: 0, a: 1}
+    pieces:
+    - name: "Back"
+      frames:
+      - {fileID: 21300000, guid: 90b418c3e1bffaa57743b99df5ef1235, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.35
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    - name: "Idle_Camper"
+      frames:
+      - {fileID: 3860725658756795095, guid: 7e7aaba5b093e2e721a4559c74eacd11, type: 3}
+      - {fileID: -7865816077177736618, guid: 7e7aaba5b093e2e721a4559c74eacd11, type: 3}
+      - {fileID: -5369803995947829132, guid: 7e7aaba5b093e2e721a4559c74eacd11, type: 3}
+      - {fileID: -3233472858680824982, guid: 7e7aaba5b093e2e721a4559c74eacd11, type: 3}
+      - {fileID: -4174267568706913308, guid: 7e7aaba5b093e2e721a4559c74eacd11, type: 3}
+      - {fileID: 6067362387073339095, guid: 7e7aaba5b093e2e721a4559c74eacd11, type: 3}
+      - {fileID: -9029214053317232746, guid: 7e7aaba5b093e2e721a4559c74eacd11, type: 3}
+      - {fileID: 2385883411834355615, guid: 7e7aaba5b093e2e721a4559c74eacd11, type: 3}
+      - {fileID: 527902125392123013, guid: 7e7aaba5b093e2e721a4559c74eacd11, type: 3}
+      - {fileID: 4861603885639421502, guid: 7e7aaba5b093e2e721a4559c74eacd11, type: 3}
+      - {fileID: 1228536423032251996, guid: 7e7aaba5b093e2e721a4559c74eacd11, type: 3}
+      - {fileID: 2933533579954123693, guid: 7e7aaba5b093e2e721a4559c74eacd11, type: 3}
+      fps: 10
+      loop: 1
+      full: 0
+      depth: 0.8
+      from: {x: -2.6, y: -3.8}
+      to: {x: -2.6, y: -3.8}
+      scaleFrom: 2.1
+      scaleTo: 2.1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0.5
+    - name: "Burn_Camper"
+      frames:
+      - {fileID: 2609645505313149011, guid: c26ac9d5e3a6f7d73af3312cf47bcae6, type: 3}
+      - {fileID: 6653162111407368529, guid: c26ac9d5e3a6f7d73af3312cf47bcae6, type: 3}
+      - {fileID: -3160528664590473746, guid: c26ac9d5e3a6f7d73af3312cf47bcae6, type: 3}
+      - {fileID: -3900076940057020238, guid: c26ac9d5e3a6f7d73af3312cf47bcae6, type: 3}
+      - {fileID: 3441406804393284275, guid: c26ac9d5e3a6f7d73af3312cf47bcae6, type: 3}
+      - {fileID: -7825167516892437584, guid: c26ac9d5e3a6f7d73af3312cf47bcae6, type: 3}
+      - {fileID: -5869958479331110546, guid: c26ac9d5e3a6f7d73af3312cf47bcae6, type: 3}
+      - {fileID: 4125328392103332996, guid: c26ac9d5e3a6f7d73af3312cf47bcae6, type: 3}
+      - {fileID: -919432735830404151, guid: c26ac9d5e3a6f7d73af3312cf47bcae6, type: 3}
+      - {fileID: -1286281904589504870, guid: c26ac9d5e3a6f7d73af3312cf47bcae6, type: 3}
+      - {fileID: -6968017439844916834, guid: c26ac9d5e3a6f7d73af3312cf47bcae6, type: 3}
+      - {fileID: -2366114611967530430, guid: c26ac9d5e3a6f7d73af3312cf47bcae6, type: 3}
+      - {fileID: 5571891688243635301, guid: c26ac9d5e3a6f7d73af3312cf47bcae6, type: 3}
+      - {fileID: -7447313614425587170, guid: c26ac9d5e3a6f7d73af3312cf47bcae6, type: 3}
+      - {fileID: 5909552021855957874, guid: c26ac9d5e3a6f7d73af3312cf47bcae6, type: 3}
+      - {fileID: -3549433787992892184, guid: c26ac9d5e3a6f7d73af3312cf47bcae6, type: 3}
+      fps: 5
+      loop: 0
+      full: 0
+      depth: 0.8
+      from: {x: -2.6, y: -3.8}
+      to: {x: -2.6, y: -3.8}
+      scaleFrom: 2.1
+      scaleTo: 2.1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0.5
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0.5
+      showTo: 0
+    - name: "Idle"
+      frames:
+      - {fileID: -461545008375134272, guid: 7d6ef41228ebcb057271744b200cb534, type: 3}
+      - {fileID: -6887424394716491761, guid: 7d6ef41228ebcb057271744b200cb534, type: 3}
+      - {fileID: -4879181855697218090, guid: 7d6ef41228ebcb057271744b200cb534, type: 3}
+      - {fileID: 8963200661567864202, guid: 7d6ef41228ebcb057271744b200cb534, type: 3}
+      - {fileID: 7064115577932775458, guid: 7d6ef41228ebcb057271744b200cb534, type: 3}
+      - {fileID: -5135652547002400764, guid: 7d6ef41228ebcb057271744b200cb534, type: 3}
+      - {fileID: 7489077397075827472, guid: 7d6ef41228ebcb057271744b200cb534, type: 3}
+      - {fileID: 3053244506292873991, guid: 7d6ef41228ebcb057271744b200cb534, type: 3}
+      - {fileID: -660686498764935264, guid: 7d6ef41228ebcb057271744b200cb534, type: 3}
+      - {fileID: -3362714584841332483, guid: 7d6ef41228ebcb057271744b200cb534, type: 3}
+      - {fileID: 3687797426229067239, guid: 7d6ef41228ebcb057271744b200cb534, type: 3}
+      - {fileID: 123310783058290616, guid: 7d6ef41228ebcb057271744b200cb534, type: 3}
+      fps: 10
+      loop: 1
+      full: 0
+      depth: 0.8
+      from: {x: 4, y: -3.8}
+      to: {x: 4, y: -3.8}
+      scaleFrom: 1.5
+      scaleTo: 1.5
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0.8
+    - name: "Burn"
+      frames:
+      - {fileID: -6651434667585949665, guid: 4830f56540e3bb7aea1c51d96b8cdc29, type: 3}
+      - {fileID: -5483955965623341214, guid: 4830f56540e3bb7aea1c51d96b8cdc29, type: 3}
+      - {fileID: 7402951445404589339, guid: 4830f56540e3bb7aea1c51d96b8cdc29, type: 3}
+      - {fileID: -8651518526021563522, guid: 4830f56540e3bb7aea1c51d96b8cdc29, type: 3}
+      - {fileID: -2626988123770820815, guid: 4830f56540e3bb7aea1c51d96b8cdc29, type: 3}
+      - {fileID: 6581151814474511801, guid: 4830f56540e3bb7aea1c51d96b8cdc29, type: 3}
+      - {fileID: 3087252918067499464, guid: 4830f56540e3bb7aea1c51d96b8cdc29, type: 3}
+      - {fileID: 1573222446912448109, guid: 4830f56540e3bb7aea1c51d96b8cdc29, type: 3}
+      - {fileID: -1105111495089122788, guid: 4830f56540e3bb7aea1c51d96b8cdc29, type: 3}
+      - {fileID: 2934611859451544275, guid: 4830f56540e3bb7aea1c51d96b8cdc29, type: 3}
+      - {fileID: -7261010138174887258, guid: 4830f56540e3bb7aea1c51d96b8cdc29, type: 3}
+      - {fileID: 7919937933215252463, guid: 4830f56540e3bb7aea1c51d96b8cdc29, type: 3}
+      - {fileID: -7923292496844632561, guid: 4830f56540e3bb7aea1c51d96b8cdc29, type: 3}
+      - {fileID: -3316916038050822518, guid: 4830f56540e3bb7aea1c51d96b8cdc29, type: 3}
+      - {fileID: 4481129243141493169, guid: 4830f56540e3bb7aea1c51d96b8cdc29, type: 3}
+      - {fileID: -123349207705669409, guid: 4830f56540e3bb7aea1c51d96b8cdc29, type: 3}
+      fps: 5
+      loop: 0
+      full: 0
+      depth: 0.8
+      from: {x: 4, y: -3.8}
+      to: {x: 4, y: -3.8}
+      scaleFrom: 1.5
+      scaleTo: 1.5
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0.8
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0.8
+      showTo: 0
+    - name: "Light"
+      frames:
+      - {fileID: 21300000, guid: afb7495f2a5ff32341bfaddf39b749bc, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.5
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 0}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 2
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    - name: "Front"
+      frames:
+      - {fileID: 21300000, guid: 8ae72913d522d0b0bfd67bed6423e47c, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 1
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    cues: []
+    lines: []
+  - name: "Ending_06/A"
+    seconds: 5
+    panFrom: {x: 0, y: 0}
+    panTo: {x: 0, y: 0}
+    zoomFrom: 1.15
+    zoomTo: 1
+    shake: 0
+    fadeIn: 0.4
+    fadeOut: 0.2
+    fadeColor: {r: 0, g: 0, b: 0, a: 1}
+    pieces:
+    - name: "Back"
+      frames:
+      - {fileID: 21300000, guid: 3d8675de260fa528bb5c427174361550, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.1
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    - name: "Mid"
+      frames:
+      - {fileID: 21300000, guid: 403d48537b5f298bf3eb450b11aad63e, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.6
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    - name: "Light"
+      frames:
+      - {fileID: 21300000, guid: df2cc85ded71aa8bd63d7650acbefe5b, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.5
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 0}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 4.5
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    cues: []
+    lines: []
+  - name: "Ending_06/B"
+    seconds: 2.2
+    panFrom: {x: -0.5, y: 0}
+    panTo: {x: 0.5, y: 0}
+    zoomFrom: 1
+    zoomTo: 1
+    shake: 0
+    fadeIn: 0.2
+    fadeOut: 0.2
+    fadeColor: {r: 0, g: 0, b: 0, a: 1}
+    pieces:
+    - name: "Back"
+      frames:
+      - {fileID: 21300000, guid: a33ed961a48e37544d6badd227c5aca0, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.35
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    - name: "Light"
+      frames:
+      - {fileID: 21300000, guid: 18fd657015c73a22e3563655c8f06ec9, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.5
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 0}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 1.8
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    - name: "Mid"
+      frames:
+      - {fileID: 21300000, guid: b1be3be772b46f234678820e52386a45, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.6
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    - name: "Front"
+      frames:
+      - {fileID: 21300000, guid: cb6369d1d658336b75c5be850ddce283, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 1
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    cues: []
+    lines: []
+  - name: "Ending_06/C"
+    seconds: 2.2
+    panFrom: {x: 0.5, y: 0}
+    panTo: {x: -0.5, y: 0}
+    zoomFrom: 1
+    zoomTo: 1
+    shake: 0
+    fadeIn: 0.2
+    fadeOut: 0.2
+    fadeColor: {r: 0, g: 0, b: 0, a: 1}
+    pieces:
+    - name: "Back"
+      frames:
+      - {fileID: 21300000, guid: 4b71ed704a0a401b43f7baa6ef0e079a, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.35
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    - name: "Light"
+      frames:
+      - {fileID: 21300000, guid: d09eaa9db48672b5dd0c0ad3982ed07e, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.5
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 0}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 1.8
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    - name: "Mid"
+      frames:
+      - {fileID: 21300000, guid: 4859586958d052b66c51293615ffd7a5, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.6
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    - name: "Front"
+      frames:
+      - {fileID: 21300000, guid: f42ad0e260bed254d948bbca031bd793, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 1
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    cues: []
+    lines: []
+  - name: "Ending_06/D"
+    seconds: 3
+    panFrom: {x: 0, y: 0}
+    panTo: {x: 0, y: 0}
+    zoomFrom: 1
+    zoomTo: 1.25
+    shake: 0
+    fadeIn: 0.2
+    fadeOut: 0.4
+    fadeColor: {r: 0, g: 0, b: 0, a: 1}
+    pieces:
+    - name: "Back"
+      frames:
+      - {fileID: 21300000, guid: f1a5f563c1a6b394c24ed4896c519327, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.35
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    - name: "Light"
+      frames:
+      - {fileID: 21300000, guid: 07d8e0b239fa3388f36c548a1217fba4, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.5
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 0}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 1.2
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    - name: "Mid"
+      frames:
+      - {fileID: 21300000, guid: d3d71bb2c423574035da51ad71f00525, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.6
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 1.4
+    - name: "Actor"
+      frames:
+      - {fileID: 21300000, guid: f1dbde765dfc97dfb11dfbf000f97b1f, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.6
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 1.4
+      showTo: 0
+    cues: []
+    lines: []
+  - name: "Ending_07"
+    seconds: 8
+    panFrom: {x: 0, y: 0.4}
+    panTo: {x: 0, y: -0.4}
+    zoomFrom: 1
+    zoomTo: 1
+    shake: 0
+    fadeIn: 0.6
+    fadeOut: 1.6
+    fadeColor: {r: 0, g: 0, b: 0, a: 1}
+    pieces:
+    - name: "Back"
+      frames:
+      - {fileID: 21300000, guid: 0684bb3cc2dca455c576f224358eef0f, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.35
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    - name: "Mid"
+      frames:
+      - {fileID: 21300000, guid: c69dead194bf22b710c838f3ffeb5a51, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.6
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    - name: "Front"
+      frames:
+      - {fileID: 21300000, guid: 116d3b413d339f8214007899aa9d7551, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.8
+      from: {x: 0, y: 10.5}
+      to: {x: -0.6, y: -10.5}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 16
+      repeats: 2
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    - name: "Light"
+      frames:
+      - {fileID: 21300000, guid: 310292c04bd387cbbf6933f6fcf7e691, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.6
+      from: {x: 0, y: 1}
+      to: {x: -0.4, y: -1.2}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 1}
+      begin: 0
+      end: 8
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    cues:
+    - clip: {fileID: 8300000, guid: 5e76d28e4fd9b690bf1f715ec70b2901, type: 3}
+      at: 0
+      volume: 0.8
+      alone: 1
+    lines: []
+  nextScene: "V2_Epilogue"
+  saves: 1
+  wakesPlayer: 0
+  cover: {fileID: 100007}
+  music: {fileID: 8300000, guid: 5d12c5b586c34363bcb8743795fee3e0, type: 3}
+  musicVolume: 0.7
+  musicFrom: 2
+  musicTo: 12
+--- !u!1660057539 &9223372036854775807
+SceneRoots:
+  m_ObjectHideFlags: 0
+  m_Roots:
+  - {fileID: 1705261634}
+  - {fileID: 100001}
+  - {fileID: 100002}
+  - {fileID: 100004}

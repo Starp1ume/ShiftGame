@@ -3202,7 +3202,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 705c93485a54ad0469c597eb4014386e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelExit
-  nextScene: "V2_End"
+  nextScene: "V2_Final"
 --- !u!212 &100108
 SpriteRenderer:
   serializedVersion: 3

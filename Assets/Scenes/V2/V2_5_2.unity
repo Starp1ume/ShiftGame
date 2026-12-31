@@ -10275,17 +10275,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StoryTrigger
   lines:
-  - text: "\u5982\u679C\u4F60\u770B\u5230\u8FD9\u6BB5\uFF0C\u8BF4\u660E\u4F60\u56DE\u6765\u4E86\u3002"
+  - text: "\uFF08\u5C3D\u5934\u7684\u5C4F\u5E55\u4EAE\u7740\u3002\uFF09"
     seconds: 4
-    voice: {fileID: 0}
-  - text: "07 \u53F7\u611F\u67D3\u8FDB\u5EA6\uFF1A94%\u3002"
-    seconds: 4
-    voice: {fileID: 0}
-  - text: "\u90A3\u8FB9\u4E0D\u662F\u8FC7\u53BB\uFF0C\u662F\u5B83\u4EEC\u8BB0\u5F97\u7684\u8FC7\u53BB\u3002"
-    seconds: 4
-    voice: {fileID: 0}
-  - text: "\u53EA\u6709\u4F60\u80FD\u8D70\u8FDB\u53BB\uFF0C\u628A\u65AD\u6389\u7684\u7EBF\u63A5\u56DE\u6765\u3002\u5BF9\u4E0D\u8D77\u3002"
-    seconds: 5
     voice: {fileID: 0}
   asHint: 0
   world: 0
@@ -11187,7 +11178,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 705c93485a54ad0469c597eb4014386e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelExit
-  nextScene: "V2_5_3"
+  nextScene: "V2_Truth"
 --- !u!212 &100356
 SpriteRenderer:
   serializedVersion: 3

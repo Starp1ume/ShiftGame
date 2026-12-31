@@ -26,7 +26,7 @@ public class PauseMenu : MonoBehaviour
         if (paused) ui.Tick();
         var keyboard = Keyboard.current;
         if (keyboard == null) return;
-        if (keyboard.rKey.wasPressedThisFrame) RestartLevel();
+        if (keyboard.rKey.wasPressedThisFrame && !CutscenePlayer.Current) RestartLevel();
         else if (keyboard.escapeKey.wasPressedThisFrame)
         {
             if (paused && settings.activeSelf) CloseSettings();
@@ -75,7 +75,8 @@ public class PauseMenu : MonoBehaviour
             return item;
         }
         resume = Item("继续", () => SetPaused(false));
-        Item(atCheckpoint ? "回到检查点" : "重新开始本关", RestartLevel);
+        if (CutscenePlayer.Current) Item("跳过动画", SkipCutscene);
+        else Item(atCheckpoint ? "回到检查点" : "重新开始本关", RestartLevel);
         openSettings = Item("设置", OpenSettings);
         Item("回到主菜单", ReturnToMenu);
         if (Application.platform != RuntimePlatform.WebGLPlayer) Item("退出游戏", Application.Quit);
@@ -104,6 +105,12 @@ public class PauseMenu : MonoBehaviour
             GameManager.Current.Respawn();
         else
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    private void SkipCutscene()
+    {
+        SetPaused(false);
+        CutscenePlayer.Current.Skip();
     }
 
     // 每个检查点都已自动存档，回到主菜单后可以继续游戏。

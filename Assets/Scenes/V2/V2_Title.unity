@@ -383,9 +383,7 @@ MonoBehaviour:
   selectSound: {fileID: 8300000, guid: 277e19dea178450f830df808f60cfd81, type: 3}
   confirmSound: {fileID: 8300000, guid: 654957707aae45d29243b58dda9f3ebf, type: 3}
   title: "ShiftGame\uFF08\u6682\u5B9A\u540D\uFF09"
-  subtitle: 
-  menuScene: 
-  firstScene: "V2_1_1"
+  firstScene: "V2_Opening"
   chapters:
   - "\u7B2C\u4E00\u7AE0  \u68EE\u6797"
   - "\u7B2C\u4E8C\u7AE0  \u57CE\u5E02"
@@ -602,7 +600,7 @@ MonoBehaviour:
     habit: "\u4F1A\u4E00\u76F4\u8FFD\uFF0C\u8FD8\u4F1A\u5B66\u522B\u4EBA\u8BF4\u8BDD\u3002"
     counter: "\u4E0D\u8981\u505C\u3002\u6362\u5230\u6696\u8272\u4E16\u754C\uFF0C\u5B8C\u6574\u7684\u5899\u80FD\u62E6\u5B83\u4E00\u5C0F\u4F1A\u513F\u3002"
     extra: "\u5B83\u662F\u7B2C\u4E00\u4E2A\u3002\u5B83\u8FFD\u4E86\u8FD9\u4E48\u4E45\uFF0C\u53EA\u662F\u60F3\u8BA9\u4F60\u56DE\u6765\u3002"
-    extraScene: "V2_5_3"
+    extraScene: "V2_Truth"
     mask:
       parts: []
       zoom: 1
@@ -702,7 +700,7 @@ MonoBehaviour:
       zoom: 200
   - title: "7 \u53F7"
     kind: 0
-    hiddenUntil: "V2_End"
+    hiddenUntil: "V2_Final"
     disguise: "\u7B2C\u4E09\u4E2D\u5B66\u7684\u8001\u5E08\u3002"
     flaw: "\u53F3\u624B\u8155\u4E0A\u6709\u4E00\u6761\u8155\u5E26\uFF0C\u5199\u7740 07\u3002"
     trueForm: "\u8FD8\u6CA1\u6709\u5B8C\u5168\u9732\u51FA\u6765\u3002"
