@@ -61,7 +61,7 @@ public class V2Tests
     static string[] PathsOf(string scene) => Lines.Where(l => l.StartsWith(scene + " ")).Select(l => l.Substring(scene.Length + 1)).ToArray();
     public static readonly string[] Levels = { "V2_1_1", "V2_1_2", "V2_2_1", "V2_2_2", "V2_2_3", "V2_3_1", "V2_3_2", "V2_3_3", "V2_4_1", "V2_4_2", "V2_4_3", "V2_5_1", "V2_5_2", "V2_5_3", "V2_5_4" };
     static string Out => Environment.GetEnvironmentVariable("SHIFT_VERIFY_OUT");
-    static readonly string[] Keys = { "v2.scene", "v2.checkpoint", "v2.phase", "v2.assist", "v2.codex", "v2.music", "v2.effects", "v2.voice", "v2.vsync", "v2.lowQuality" }.Concat(Levels.Concat(new[] { "V2_Epilogue", "V2_End" }).Select(l => "v2.visited." + l)).ToArray(); static readonly Dictionary<string, object> kept = new Dictionary<string, object>();
+    static readonly string[] Keys = new[] { "v2.scene", "v2.checkpoint", "v2.phase", "v2.assist", "v2.codex", "v2.music", "v2.effects", "v2.voice", "v2.vsync", "v2.lowQuality" }.Concat(Levels.Concat(new[] { "V2_Epilogue", "V2_End" }).Select(l => "v2.visited." + l)).ToArray(); static readonly Dictionary<string, object> kept = new Dictionary<string, object>();
     [OneTimeSetUp] public void Keep() { foreach (var k in Keys) if (PlayerPrefs.HasKey(k)) kept[k] = k != "v2.scene" && k != "v2.checkpoint" ? (object)PlayerPrefs.GetInt(k) : PlayerPrefs.GetString(k); PlayerPrefs.DeleteKey("v2.assist"); }
     [OneTimeTearDown] public void Restore() { foreach (var k in Keys) PlayerPrefs.DeleteKey(k); foreach (var p in kept) if (p.Value is int i) PlayerPrefs.SetInt(p.Key, i); else PlayerPrefs.SetString(p.Key, (string)p.Value); PlayerPrefs.Save(); }
     [TearDown] public void Normal() => Time.timeScale = 1;
