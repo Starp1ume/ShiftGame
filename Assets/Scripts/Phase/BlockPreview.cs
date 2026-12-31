@@ -9,7 +9,7 @@ public class BlockPreview : MonoBehaviour
 
     [SerializeField] private Color displayColor = new Color(1f, 0.3f, 0.3f, 0.5f);
     [SerializeField] private float showDuration = 0.3f;
-    [SerializeField] private int sortingOrder = 10;
+    [SerializeField] private int sortingOrder = 4; // 在机关之上、主角之下
     private List<SpriteRenderer> previewRenderers = new List<SpriteRenderer>();
     private float leftTime;
 
@@ -76,14 +76,17 @@ public class BlockPreview : MonoBehaviour
             SpriteRenderer preview = previewRenderers[i];
 
             preview.sprite = source.sprite;
-            preview.drawMode = source.drawMode;
-            if (source.drawMode != SpriteDrawMode.Simple)
-            {
-                preview.size = source.size;
-            }
             preview.transform.position = source.transform.position;
             preview.transform.rotation = source.transform.rotation;
             preview.transform.localScale = source.transform.lossyScale;
+            if (source.drawMode != SpriteDrawMode.Simple)
+            {
+                // Ground 是拉伸的纯色块，轮廓直接缩放到同样大小
+                Vector2 unit = source.sprite.bounds.size;
+                preview.transform.localScale = Vector3.Scale(
+                    source.transform.lossyScale,
+                    new Vector3(source.size.x / unit.x, source.size.y / unit.y, 1f));
+            }
             preview.flipX = source.flipX;
             preview.flipY = source.flipY;
             preview.color = displayColor;

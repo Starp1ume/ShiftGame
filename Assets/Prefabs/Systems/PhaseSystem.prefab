@@ -96,7 +96,7 @@ MonoBehaviour:
   maskRadius: 1.5
   displayColor: {r: 1, g: 0.3, b: 0.3, a: 0.5}
   showDuration: 0.6
-  sortingOrder: 10
+  sortingOrder: 4
 --- !u!1 &4694778542966513823
 GameObject:
   m_ObjectHideFlags: 0
