@@ -349,8 +349,10 @@ public static class MimicBrain
         }
 
         float step = (p.x - m.x > 8f ? s.strikeSpeed : s.huntSpeed) * dt;
+        float ahead = s.halfWidth + step;
         if (m.reach > 0f) m.reach -= step;
-        else if (terrain.FreeDistance(m.x, m.y + 2.4f, 1, s.halfWidth + step) < s.halfWidth + step)
+        // Mono 会用双精度算浮点表达式，留一点余量，免得没有墙也判成撞墙。
+        else if (terrain.FreeDistance(m.x, m.y + 2.4f, 1, ahead) < ahead - 0.001f)
         {
             Enter(ref m, MimicState.Windup, 0f);
             return;

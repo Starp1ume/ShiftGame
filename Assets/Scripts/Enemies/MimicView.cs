@@ -10,7 +10,7 @@ public class MimicView : MonoBehaviour
     [SerializeField] private ActorAnimator body;
     [SerializeField] private float tellInterval = 4f; // 每隔几秒露一次破绽
 
-    private const int PoseCount = 8;
+    private const int PoseCount = 8, BodyOrder = 4, HiddenOrder = -1;
     private float tellLeft, shownY, lastX, stateTime, still;
     private MimicState lastState;
     private int pose;
@@ -42,6 +42,10 @@ public class MimicView : MonoBehaviour
         still = moved > 0.001f ? 0f : still + Time.deltaTime;
         transform.position = new Vector3(m.x, shownY, transform.position.z);
         body.Renderer.flipX = m.facing < 0;
+
+        // 伪装时它站的地方在另一个世界可能是墙，画到墙后面去。
+        bool behindWall = m.state == MimicState.Disguised && owner.InsideGround(new Vector2(m.x, m.y + 0.9f));
+        body.Renderer.sortingOrder = behindWall ? HiddenOrder : BodyOrder;
 
         switch (Kind)
         {

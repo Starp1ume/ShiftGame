@@ -107,6 +107,8 @@ public class Mimic : MonoBehaviour, IMimicTerrain
         if (MimicBrain.Catches(memory, active, player.x, player.y)) manager.Kill(DeathCause.Caught);
     }
 
+    public bool InsideGround(Vector2 point) => Physics2D.OverlapPoint(point, groundLayer);
+
     public void PlayTell() => Sound(tell);
 
     private void PlayStateSound(MimicState state)
