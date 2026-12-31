@@ -72,7 +72,7 @@ public class V2Tests
         foreach (var u in ui) { u.renderMode = RenderMode.ScreenSpaceCamera; u.worldCamera = c; u.planeDistance = 1; u.sortingOrder += 100; }
         float scale = Time.timeScale; Time.timeScale = 0; var rt = new RenderTexture(w, h, 24); c.targetTexture = rt; yield return null; yield return null; yield return null;
         var old = RenderTexture.active; RenderTexture.active = rt; var t = new Texture2D(w, h, TextureFormat.RGB24, false); t.ReadPixels(new Rect(0, 0, w, h), 0, 0); t.Apply(); RenderTexture.active = old;
-        File.WriteAllBytes(Path.Combine(Out, name + ".jpg"), t.EncodeToJPG(85)); if (name.StartsWith("cut_V2_Truth_04")) File.WriteAllBytes(Path.Combine(Out, name + ".png"), t.EncodeToPNG()); // 无损的，用来分辨压缩噪点 c.targetTexture = null; UnityEngine.Object.Destroy(t); rt.Release(); Time.timeScale = scale;
+        File.WriteAllBytes(Path.Combine(Out, name + ".jpg"), t.EncodeToJPG(85)); if (name.StartsWith("cut_V2_Truth_04")) File.WriteAllBytes(Path.Combine(Out, name + ".png"), t.EncodeToPNG()); c.targetTexture = null; UnityEngine.Object.Destroy(t); rt.Release(); Time.timeScale = scale;
         foreach (var u in ui) if (u) { u.renderMode = RenderMode.ScreenSpaceOverlay; u.sortingOrder -= 100; }
     }
     static string Lamps(float x) => string.Join(" ", R.All("UVLamp").Where(l => Mathf.Abs(l.transform.position.x - x) < 14).Select(l => { var b = (MeshRenderer)R.Get(l, "beamView"); return l.name + "@" + l.transform.position.x + " on=" + R.Get(l, "isOn") + " beam=" + b.enabled + " visible=" + b.isVisible + " size=" + b.bounds.size + " angle=" + R.Get(l, "angle") + ";"; }));
