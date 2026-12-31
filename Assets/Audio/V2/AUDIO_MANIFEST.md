@@ -1,21 +1,34 @@
-# 新版声音清单
+# ShiftGame · 第 0 批样音 B 版
 
-当前全部是占位文件：`SFX/` 和 `Ambience/` 是合成噪声，`Voice/` 是 0.1 秒静音，游戏里照常显示字幕。
+第一章「黎明的营地」｜Plume 已确认采用 B 版。旧版 [PR #19](https://github.com/Starp1ume/ShiftGame/pull/19) 已关闭。
 
-**替换方法：** 用同名 WAV 直接覆盖，保留原来的 `.meta`，场景会自动用上新声音。
+音乐从同一段木吉他演奏分出两个世界。暖色里，篝火旁的人吹了半句口哨，冷色里只剩弦的高次泛音、低弦共鸣与雾中风滴。按 72 BPM、4/4 拍、D 小调设计，36 小节。两轨从同一采样位置起播，切换时保持播放位置，建议用 350 ms 等功率交叉淡化。切换音效在按键时叠加一次。
 
-- `Ambience/Amb_Shaft.wav`
-- `SFX/SplitMouth_Attack.wav`
-- `SFX/SplitMouth_Disguise.wav`
-- `SFX/SplitMouth_Reveal.wav`
-- `SFX/SplitMouth_Tell.wav`
-- `SFX/Tendril_Attack.wav`
-- `SFX/Tendril_Disguise.wav`
-- `SFX/Tendril_Reveal.wav`
-- `SFX/Tendril_Tell.wav`
-- `Voice/BRO_01.wav`
-- `Voice/LIN_02.wav`
-- `Voice/LIN_03.wav`
-- `Voice/MIM_02.wav`
-- `Voice/REAL_01.wav`
-- `Voice/REAL_02.wav`
+## 最终 WAV
+
+48 kHz、16 位 PCM。音乐为立体声，音效为单声道。采样数按每声道计算。响度由 FFmpeg ebur128 测量，峰值为样本峰值。两条切换音短于 400 ms，以峰值验收。起音按首次超过 −60 dBFS 计算。
+
+| 文件 | 秒 | 采样数 | LUFS-I | 峰值 dBFS | 起音 ms | 循环 | 素材与处理 |
+| --- | ---: | ---: | ---: | ---: | ---: | :---: | --- |
+| `BGM/Ch1_Warm.wav` | 120.000 | 5,760,000 | −24.2 | −6.8 | 0 | 是 | 木吉他与远处口哨，收暗高频，短房间余响 |
+| `BGM/Ch1_Cold.wav` | 120.000 | 5,760,000 | −24.2 | −7.6 | 0 | 是 | 暖版同源演奏提取泛音与低弦，拉长余响，叠入林风和水滴 |
+| `SFX/Player_ShiftToWarm.wav` | 0.350 | 16,800 | — | −9.1 | 0.75 | 否 | 近距短吸气，叠衣领摩擦，后半段收紧 |
+| `SFX/Player_ShiftToCold.wav` | 0.350 | 16,800 | — | −9.4 | 0.50 | 否 | 同一人的呼气，衣料掠过，前强后弱 |
+| `SFX/SplitMouth_Tell.wav` | 0.410 | 19,680 | −33.4 | −11.2 | 0.67 | 否 | 两次轻齿碰，混入极轻气息和皮革细响 |
+| `SFX/SplitMouth_Reveal.wav` | 0.600 | 28,800 | −24.0 | −6.7 | 0.56 | 否 | 前 0.2 秒皮革绷紧，随后缝线撕开，末段加入湿润口腔与齿音 |
+| `SFX/SplitMouth_Attack.wav` | 0.590 | 28,320 | −22.4 | −6.6 | 0.92 | 否 | 前摇开始时触发，气息、皮革和冲锋衣前扑，约 0.400 秒咬合，余下为衰减 |
+| `SFX/SplitMouth_Disguise.wav` | 0.500 | 24,000 | −23.9 | −9.7 | 0.88 | 否 | 逆向皮革收拢、抿嘴、袖口擦拭，对应 12 帧动作 |
+
+全部素材由 OpenAI Sound 为本批原创生成，使用六组源音频（吉他与口哨、森林、呼吸、口腔与齿碰、皮革、衣料）。在本地完成选段、滤波、变速、分层、循环卷积和增益校准。未使用第三方素材、A 版音频或可辨识台词。
+
+## 验证与接入
+
+- Unity 6000.7.1f1 独立工程导入 8 个 AudioClip，逐项确认采样率、声道和采样数。音乐沿用 Afterglow 的 Vorbis 导入设置，音效沿用 V2 的 PCM 设置。四个裂口文件只替换 WAV，沿用原有 GUID。
+- 两轨均按三遍连续播放构造，试听每处接缝前后各 3 秒。检查 301 个位置的 350 ms 交叉淡化，含跨循环边界，混合无削波。实际关卡内的音量与切换调度仍需在接入后试听。
+- 未更改场景、预制体、脚本、项目设置或配音。第 1 批沿用本批两条世界切换音效。
+
+## 保留的占位文件
+
+- 环境声 `Ambience/Amb_Shaft.wav`。
+- 音效 `SFX/Tendril_Attack.wav`、`SFX/Tendril_Disguise.wav`、`SFX/Tendril_Reveal.wav`、`SFX/Tendril_Tell.wav`。
+- 配音 `Voice/BRO_01.wav`、`Voice/LIN_02.wav`、`Voice/LIN_03.wav`、`Voice/MIM_02.wav`、`Voice/REAL_01.wav`、`Voice/REAL_02.wav`。
