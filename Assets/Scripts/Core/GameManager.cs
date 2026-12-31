@@ -10,6 +10,10 @@ public class GameManager : MonoBehaviour
     [Header("Sound effects")]
     [SerializeField] private AudioClip jump, land, shift, blocked, death, openDoor, levelClear;
 
+    // 重开和切关会重新加载场景，记下进度让音乐接着放。
+    private static float musicTime;
+    private AudioSource music;
+
     private Rigidbody2D playerBody;
     private Vector2 spawn;
     private WorldPhase spawnPhase;
@@ -18,12 +22,19 @@ public class GameManager : MonoBehaviour
     private void Awake()
     {
         Current = this;
+        music = GetComponent<AudioSource>();
+        if (music && music.clip && musicTime < music.clip.length) music.time = musicTime;
         playerBody = FindAnyObjectByType<PlayerController>().GetComponent<Rigidbody2D>();
         Phase = FindAnyObjectByType<PhaseManager>();
         spawn = playerBody.position;
         spawnPhase = Phase.CurrentPhase;
         Phase.OnWorldSwitched += PlayShift;
         Phase.OnSwitchFailed += PlayBlocked;
+    }
+
+    private void Update()
+    {
+        if (music && music.isPlaying) musicTime = music.time;
     }
 
     private void FixedUpdate()

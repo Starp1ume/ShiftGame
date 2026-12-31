@@ -76,6 +76,11 @@ public class BlockPreview : MonoBehaviour
             SpriteRenderer preview = previewRenderers[i];
 
             preview.sprite = source.sprite;
+            preview.drawMode = source.drawMode;
+            if (source.drawMode != SpriteDrawMode.Simple)
+            {
+                preview.size = source.size;
+            }
             preview.transform.position = source.transform.position;
             preview.transform.rotation = source.transform.rotation;
             preview.transform.localScale = source.transform.lossyScale;
