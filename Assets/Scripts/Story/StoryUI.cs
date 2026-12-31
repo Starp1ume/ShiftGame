@@ -11,13 +11,15 @@ public class StoryUI : MonoBehaviour
     [SerializeField] private Font font;
     [SerializeField] private Sprite paper; // UI/Clue_Paper
     [SerializeField] private AudioSource voice;
+    [SerializeField] private AudioClip pageSound;
 
-    private Text subtitle, prompt, hint, clueText;
+    private Text subtitle, prompt, hint, note, clueText;
+    private Image promptBack;
     private GameObject cluePanel;
     private Image fade;
     private RectTransform canvasRect;
     private Transform promptTarget;
-    private float subtitleLeft, hintLeft;
+    private float subtitleLeft, hintLeft, noteLeft;
     private Color fadeGoal = Color.clear;
     private float fadeSpeed = 4f;
     private GameManager manager;
@@ -49,6 +51,9 @@ public class StoryUI : MonoBehaviour
         if (manager.Phase) manager.Phase.OnWorldSwitched -= OnShift;
     }
 
+    /// <summary>打开菜单时把字幕和提示都藏起来。</summary>
+    public void SetVisible(bool visible) => GetComponent<Canvas>().enabled = visible;
+
     /// <summary>显示一句字幕；有配音就同时播放。</summary>
     public void Say(string line, float seconds, AudioClip clip = null)
     {
@@ -56,6 +61,8 @@ public class StoryUI : MonoBehaviour
         subtitleLeft = seconds;
         if (!clip || !voice) return;
         voice.clip = clip;
+        voice.volume = GameSettings.Voice;
+        voice.ignoreListenerVolume = true; // 配音有自己的音量
         voice.Play();
     }
 
@@ -65,9 +72,17 @@ public class StoryUI : MonoBehaviour
         hintLeft = seconds;
     }
 
+    /// <summary>右上角的小提示，不打断操作提示。</summary>
+    public void ShowNote(string text, float seconds)
+    {
+        note.text = text;
+        noteLeft = seconds;
+    }
+
     public void ShowPrompt(string text, Transform target)
     {
         prompt.text = text;
+        promptBack.rectTransform.sizeDelta = new Vector2(prompt.preferredWidth + 48f, 56f);
         promptTarget = target;
     }
 
@@ -80,6 +95,7 @@ public class StoryUI : MonoBehaviour
     {
         clueText.text = text;
         cluePanel.SetActive(true);
+        if (manager) manager.PlayClip(pageSound);
     }
 
     public void HideClue() => cluePanel.SetActive(false);
@@ -93,6 +109,16 @@ public class StoryUI : MonoBehaviour
         fade.color = phase == WorldPhase.Warm ? new Color(1f, 0.85f, 0.6f, 0.35f) : new Color(0.55f, 0.68f, 0.75f, 0.35f);
         FadeTo(Color.clear, 1.5f);
     }
+
+    /// <summary>画面闪一下颜色再慢慢退去。</summary>
+    public void Flash(Color color, float fadeOutSpeed)
+    {
+        fade.color = color;
+        FadeTo(Color.clear, fadeOutSpeed);
+    }
+
+    /// <summary>慢慢盖上一层颜色，不再退去。</summary>
+    public void Cover(Color color, float speed) => FadeTo(color, speed);
 
     private void FadeTo(Color goal, float speed)
     {
@@ -112,14 +138,17 @@ public class StoryUI : MonoBehaviour
         hintLeft -= Time.deltaTime;
         subtitle.enabled = subtitleLeft > 0f;
         hint.enabled = hintLeft > 0f;
+        noteLeft -= Time.unscaledDeltaTime;
+        note.enabled = noteLeft > 0f;
     }
 
     private void LateUpdate()
     {
-        prompt.enabled = promptTarget && !ReadingClue;
+        prompt.enabled = promptBack.enabled = promptTarget && !ReadingClue;
         if (!prompt.enabled || !Camera.main) return;
         Vector2 view = Camera.main.WorldToViewportPoint(promptTarget.position + Vector3.up * 2.4f);
         prompt.rectTransform.anchorMin = prompt.rectTransform.anchorMax = view;
+        promptBack.rectTransform.anchorMin = promptBack.rectTransform.anchorMax = view;
     }
 
     private void Build()
@@ -138,6 +167,8 @@ public class StoryUI : MonoBehaviour
 
         subtitle = MakeText("Subtitle", canvasRect, 40, new Vector2(0.5f, 0f), new Vector2(0f, 110f), new Vector2(1500f, 120f));
         hint = MakeText("Hint", canvasRect, 38, new Vector2(0.5f, 1f), new Vector2(0f, -170f), new Vector2(1500f, 120f));
+        note = MakeText("Note", canvasRect, 28, new Vector2(1f, 1f), new Vector2(-190f, -60f), new Vector2(320f, 50f));
+        promptBack = MakeImage("PromptBack", canvasRect, new Color(0.05f, 0.05f, 0.06f, 0.72f)); // 浅色背景上也看得清
         prompt = MakeText("Prompt", canvasRect, 32, Vector2.zero, Vector2.zero, new Vector2(500f, 60f));
 
         Image panel = MakeImage("Clue", canvasRect, new Color(0.88f, 0.85f, 0.78f, 1f));

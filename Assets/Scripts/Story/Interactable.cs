@@ -42,6 +42,7 @@ public class Interactable : MonoBehaviour
     private void Use()
     {
         if (player.TryGetComponent(out PlayerAnimatorV2 view)) view.PlayOnce(playerAction);
+        if (player.TryGetComponent(out PlayerAudio voice)) voice.PlayInteract();
         Used?.Invoke();
         if (!string.IsNullOrEmpty(clue))
         {
@@ -56,6 +57,9 @@ public class Interactable : MonoBehaviour
             if (!reading) player = null;
         }
     }
+
+    /// <summary>重生后机关复原，可以再用一次。</summary>
+    public void ResetUse() => used = false;
 
     private void StopReading()
     {

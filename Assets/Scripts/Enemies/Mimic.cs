@@ -1,10 +1,12 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// 场景里的伪人：把 MimicBrain 的规则接到物理、动作和声音上。
+/// 场景里的伪人：把 MimicBrain 的规则接到物理、机关和声音上。画面在 MimicView 里。
 /// 不放进暖/冷世界，两个世界里是同一个。
 /// </summary>
+[DefaultExecutionOrder(20)] // 在主角和 PlayerTrace 之后
 public class Mimic : MonoBehaviour, IMimicTerrain
 {
     private static readonly List<Mimic> All = new List<Mimic>();
@@ -12,29 +14,48 @@ public class Mimic : MonoBehaviour, IMimicTerrain
     [SerializeField] private MimicSpec spec;
     [SerializeField] private float patrolLeft, patrolRight; // 相对出生点的活动范围
     [SerializeField] private bool faceLeft;
-    [SerializeField] private float tellInterval = 4f; // 每隔几秒露一次破绽
     [SerializeField] private LayerMask groundLayer;
 
-    [Header("表现")]
-    [SerializeField] private ActorAnimator body;
+    [Header("声音")]
     [SerializeField] private AudioSource speaker;
-    [SerializeField] private AudioClip tell, reveal, attack, disguise;
+    [SerializeField] private AudioClip tell, reveal, attack, disguise, burn;
 
     private MimicSpec active;
     private MimicMemory memory;
     private Vector2 home;
-    private float tellLeft, visualY;
     private GameManager manager;
 
     public MimicMemory Memory => memory;
     public MimicSpec Spec => spec;
+    public MimicSpec ActiveSpec => active;
+    public bool Patrols => active.walkSpeed > 0f && patrolRight > patrolLeft;
 
     /// <summary>主角附近有没有伪人，用来切换紧张待机。</summary>
     public static bool AnyWithin(Vector2 point, float distance)
     {
         foreach (Mimic mimic in All)
         {
-            if (Vector2.Distance(point, new Vector2(mimic.memory.x, mimic.memory.y)) <= distance) return true;
+            if (mimic.memory.state != MimicState.Burned && Vector2.Distance(point, new Vector2(mimic.memory.x, mimic.memory.y)) <= distance) return true;
+        }
+        return false;
+    }
+
+    /// <summary>主角附近有没有已经现形、会抓人的伪人。</summary>
+    public static bool AnyThreat(Vector2 point, float distance)
+    {
+        foreach (Mimic mimic in All)
+        {
+            if (mimic.spec.kind != MimicKind.Follower && mimic.memory.Exposed && Vector2.Distance(point, new Vector2(mimic.memory.x, mimic.memory.y)) <= distance) return true;
+        }
+        return false;
+    }
+
+    /// <summary>有没有伪人的脚踩在给定范围里。</summary>
+    public static bool AnyStanding(Func<Vector2, bool> area)
+    {
+        foreach (Mimic mimic in All)
+        {
+            if (mimic.memory.state != MimicState.Burned && area(new Vector2(mimic.memory.x, mimic.memory.y))) return true;
         }
         return false;
     }
@@ -63,8 +84,7 @@ public class Mimic : MonoBehaviour, IMimicTerrain
     {
         active = SaveData.Assist ? spec.WithAssist() : spec;
         memory = new MimicMemory { x = home.x, y = home.y, facing = faceLeft ? -1 : 1 };
-        tellLeft = tellInterval;
-        visualY = home.y;
+        if (TryGetComponent(out MimicView view)) view.Snap();
     }
 
     private void FixedUpdate()
@@ -72,50 +92,42 @@ public class Mimic : MonoBehaviour, IMimicTerrain
         if (manager.IsDead) return;
 
         Vector2 player = manager.Player.Body.position; // 主角轴心在脚底中点
-        if (Mathf.Abs(home.x - player.x) > MimicBrain.WakeDistance) return;
-        bool warm = manager.Phase.CurrentPhase == WorldPhase.Warm;
-        MimicState before = memory.state;
+        if (MimicBrain.Asleep(active, home.x, player.x)) return;
 
-        MimicBrain.Step(ref memory, active, home.x + patrolLeft, home.x + patrolRight,
-            player.x, player.y, warm, Time.fixedDeltaTime, this);
+        var senses = new MimicSenses
+        {
+            x = player.x, feet = player.y, facing = manager.Player.Facing,
+            warm = manager.Phase.CurrentPhase == WorldPhase.Warm,
+            noise = PlayerTrace.Current.Noise,
+            lit = memory.state != MimicState.Burned && active.kind < MimicKind.Zero
+                && UVLamp.AnyLights(new Vector2(memory.x, memory.y + Mathf.Min(0.9f, active.height * 0.5f)))
+        };
+        if (active.kind == MimicKind.Echo && PlayerTrace.Current.TryGetTrail(out Vector2 trail))
+        {
+            senses.hasTrail = true;
+            senses.trailX = trail.x;
+            senses.trailFeet = trail.y;
+        }
+
+        MimicState before = memory.state;
+        bool exposed = memory.Exposed;
+        MimicBrain.Step(ref memory, active, home.x + patrolLeft, home.x + patrolRight, senses, Time.fixedDeltaTime, this);
 
         if (memory.state != before) PlayStateSound(memory.state);
+        if (memory.Exposed && !exposed) Record();
+        if (MimicBrain.Slams(memory, active)) WeakWall.Shake(memory.x - active.strikeRange, memory.x + active.strikeRange);
         if (MimicBrain.Catches(memory, active, player.x, player.y)) manager.Kill(DeathCause.Caught);
     }
 
-    private void Update()
-    {
-        // 上下台阶时画面跟得慢一点，不跳动。
-        visualY = Mathf.MoveTowards(visualY, memory.y, 6f * Time.deltaTime);
-        transform.position = new Vector3(memory.x, visualY, transform.position.z);
-        body.Renderer.flipX = memory.facing < 0;
+    public bool InsideGround(Vector2 point) => Physics2D.OverlapPoint(point, groundLayer);
 
-        switch (memory.state)
-        {
-            case MimicState.Disguised: PlayDisguised(); break;
-            case MimicState.Reveal: body.Scrub("Reveal", memory.timer / active.revealTime); break;
-            case MimicState.Hunt: body.Play("Move"); break;
-            case MimicState.Windup: body.Scrub("Attack", 0.6f * memory.timer / active.windup); break;
-            case MimicState.Strike: body.Scrub("Attack", 0.8f); break;
-            case MimicState.Recover: body.Scrub("Attack", 0.95f); break;
-            case MimicState.Disguise:
-                // 动作播完后保持人形，等计时结束。
-                body.Play("Disguise");
-                break;
-        }
-    }
+    public void PlayTell() => Sound(tell);
 
-    private void PlayDisguised()
+    // 第一次看到它现形，图鉴就多一页。
+    private void Record()
     {
-        tellLeft -= Time.deltaTime;
-        if (tellLeft <= 0f)
-        {
-            tellLeft = tellInterval;
-            body.Play("Tell", true);
-            Sound(tell);
-        }
-        if (body.Current == "Tell" && !body.Finished) return;
-        body.Play(active.walkSpeed > 0f && patrolRight > patrolLeft ? "Walk" : "Idle");
+        MimicKind kind = spec.kind == MimicKind.ZeroClimb ? MimicKind.Zero : spec.kind;
+        if (kind != MimicKind.Follower && SaveData.Meet(kind) && StoryUI.Current) StoryUI.Current.ShowNote("图鉴已更新", 3f);
     }
 
     private void PlayStateSound(MimicState state)
@@ -125,6 +137,7 @@ public class Mimic : MonoBehaviour, IMimicTerrain
             case MimicState.Reveal: Sound(reveal); break;
             case MimicState.Windup: Sound(attack); break;
             case MimicState.Disguise: Sound(disguise); break;
+            case MimicState.Burned: Sound(burn); break;
         }
     }
 
