@@ -9320,6 +9320,7 @@ MonoBehaviour:
   off: {fileID: -8596834837565931447, guid: 94d62611be3a5cc96e00590eaac36f51, type: 3}
   on: {fileID: 6499118635817553791, guid: 94d62611be3a5cc96e00590eaac36f51, type: 3}
   beam: {r: 0.56, g: 0.42, b: 1, a: 0.42}
+  beamMaterial: {fileID: 2100000, guid: efd7d2f4c22911bd0779cadfc1d727ba, type: 2}
   hum: {fileID: 8300000, guid: 094fc2356e7b4f6fab3e333240795f95, type: 3}
 --- !u!212 &100274
 SpriteRenderer:
@@ -9406,6 +9407,7 @@ MonoBehaviour:
   off: {fileID: 8971374975196200993, guid: 97c53487a3f136c07c55d974b169a1bd, type: 3}
   on: {fileID: 8152804453757210994, guid: 97c53487a3f136c07c55d974b169a1bd, type: 3}
   beam: {r: 0.56, g: 0.42, b: 1, a: 0.42}
+  beamMaterial: {fileID: 2100000, guid: efd7d2f4c22911bd0779cadfc1d727ba, type: 2}
   hum: {fileID: 8300000, guid: 91767c597c2643349a42ab63c178c995, type: 3}
 --- !u!212 &100280
 SpriteRenderer:
@@ -9552,6 +9554,7 @@ MonoBehaviour:
   off: {fileID: -8596834837565931447, guid: 94d62611be3a5cc96e00590eaac36f51, type: 3}
   on: {fileID: 6499118635817553791, guid: 94d62611be3a5cc96e00590eaac36f51, type: 3}
   beam: {r: 0.56, g: 0.42, b: 1, a: 0.42}
+  beamMaterial: {fileID: 2100000, guid: efd7d2f4c22911bd0779cadfc1d727ba, type: 2}
   hum: {fileID: 8300000, guid: 094fc2356e7b4f6fab3e333240795f95, type: 3}
 --- !u!212 &100289
 SpriteRenderer:
@@ -9698,6 +9701,7 @@ MonoBehaviour:
   off: {fileID: -8596834837565931447, guid: 94d62611be3a5cc96e00590eaac36f51, type: 3}
   on: {fileID: 6499118635817553791, guid: 94d62611be3a5cc96e00590eaac36f51, type: 3}
   beam: {r: 0.56, g: 0.42, b: 1, a: 0.42}
+  beamMaterial: {fileID: 2100000, guid: efd7d2f4c22911bd0779cadfc1d727ba, type: 2}
   hum: {fileID: 8300000, guid: 094fc2356e7b4f6fab3e333240795f95, type: 3}
 --- !u!212 &100298
 SpriteRenderer:
@@ -9844,6 +9848,7 @@ MonoBehaviour:
   off: {fileID: -8596834837565931447, guid: 94d62611be3a5cc96e00590eaac36f51, type: 3}
   on: {fileID: 6499118635817553791, guid: 94d62611be3a5cc96e00590eaac36f51, type: 3}
   beam: {r: 0.56, g: 0.42, b: 1, a: 0.42}
+  beamMaterial: {fileID: 2100000, guid: efd7d2f4c22911bd0779cadfc1d727ba, type: 2}
   hum: {fileID: 8300000, guid: 094fc2356e7b4f6fab3e333240795f95, type: 3}
 --- !u!61 &100305
 BoxCollider2D:

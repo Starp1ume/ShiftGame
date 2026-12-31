@@ -14,6 +14,7 @@ public class StoryUI : MonoBehaviour
     [SerializeField] private AudioClip pageSound;
 
     private Text subtitle, prompt, hint, clueText;
+    private Image promptBack;
     private GameObject cluePanel;
     private Image fade;
     private RectTransform canvasRect;
@@ -69,6 +70,7 @@ public class StoryUI : MonoBehaviour
     public void ShowPrompt(string text, Transform target)
     {
         prompt.text = text;
+        promptBack.rectTransform.sizeDelta = new Vector2(prompt.preferredWidth + 48f, 56f);
         promptTarget = target;
     }
 
@@ -128,10 +130,11 @@ public class StoryUI : MonoBehaviour
 
     private void LateUpdate()
     {
-        prompt.enabled = promptTarget && !ReadingClue;
+        prompt.enabled = promptBack.enabled = promptTarget && !ReadingClue;
         if (!prompt.enabled || !Camera.main) return;
         Vector2 view = Camera.main.WorldToViewportPoint(promptTarget.position + Vector3.up * 2.4f);
         prompt.rectTransform.anchorMin = prompt.rectTransform.anchorMax = view;
+        promptBack.rectTransform.anchorMin = promptBack.rectTransform.anchorMax = view;
     }
 
     private void Build()
@@ -150,6 +153,7 @@ public class StoryUI : MonoBehaviour
 
         subtitle = MakeText("Subtitle", canvasRect, 40, new Vector2(0.5f, 0f), new Vector2(0f, 110f), new Vector2(1500f, 120f));
         hint = MakeText("Hint", canvasRect, 38, new Vector2(0.5f, 1f), new Vector2(0f, -170f), new Vector2(1500f, 120f));
+        promptBack = MakeImage("PromptBack", canvasRect, new Color(0.05f, 0.05f, 0.06f, 0.72f)); // 浅色背景上也看得清
         prompt = MakeText("Prompt", canvasRect, 32, Vector2.zero, Vector2.zero, new Vector2(500f, 60f));
 
         Image panel = MakeImage("Clue", canvasRect, new Color(0.88f, 0.85f, 0.78f, 1f));

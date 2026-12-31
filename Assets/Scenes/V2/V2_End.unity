@@ -383,7 +383,7 @@ MonoBehaviour:
   selectSound: {fileID: 8300000, guid: 277e19dea178450f830df808f60cfd81, type: 3}
   confirmSound: {fileID: 8300000, guid: 654957707aae45d29243b58dda9f3ebf, type: 3}
   title: "\u7070\u76D2\u5230\u8FD9\u91CC\u7ED3\u675F"
-  subtitle: "\u8C22\u8C22\u4F60\u8D70\u5B8C\u5168\u7A0B\u3002\u8FC7\u573A\u52A8\u753B\u3001\u6B63\u5F0F\u7F8E\u672F\u548C\u58F0\u97F3\u8FD8\u6CA1\u6709\u63A5\u5165\u3002"
+  subtitle: "\u8C22\u8C22\u4F60\u8D70\u5B8C\u5168\u7A0B\u3002\u8FC7\u573A\u52A8\u753B\u3001\u6B63\u5F0F\u7F8E\u672F\u548C\u540E\u9762\u51E0\u7AE0\u7684\u97F3\u4E50\u8FD8\u6CA1\u6709\u63A5\u5165\u3002"
   firstScene: "V2_1_1"
   entries:
   - label: "1-2 \u7184\u706D\u7684\u8425\u5730"

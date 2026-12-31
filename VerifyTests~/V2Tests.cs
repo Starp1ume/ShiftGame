@@ -130,7 +130,7 @@ public class V2Tests
         while (d.deaths == 0 && Time.fixedTime < start + 14)
         {
             float now = Time.fixedTime - start; d.hold = w[5] == "L" ? (now < .1f ? -1f : 0f) : w[5] == "R" ? (now < 4 ? 1f : 0f) : w[5] == "E" ? (now > 1 && now < 2 ? 1f : 0f) : 0f; if (w[5] == "J" && now > .5f && !jumped) d.jump = jumped = true;
-            string s = R.Get(R.Get(m, "Memory"), "state").ToString(); if (!seen.Contains(s)) { seen.Add(s); yield return Ticks(s == "Reveal" ? 20 : 8); if (d.deaths == 0 && shots++ < 6) yield return Shot("g_" + w[0] + "_" + seen.Count + s); } yield return new WaitForFixedUpdate();
+            string s = R.Get(R.Get(m, "Memory"), "state").ToString(); if (!seen.Contains(s)) { seen.Add(s); yield return Ticks(s != "Reveal" ? 8 : w[0] == "Echo" ? 6 : 20); if (d.deaths == 0 && shots++ < 6) yield return Shot("g_" + w[0] + "_" + seen.Count + s); } yield return new WaitForFixedUpdate();
         }
         File.WriteAllText(Path.Combine(Out, "g_" + w[0] + ".txt"), string.Join(",", seen) + " deaths " + d.deaths + "\n" + d.log); Assert.AreEqual(1, d.deaths, string.Join(",", seen)); Assert.AreEqual("Caught", R.Cause);
     }

@@ -18,6 +18,7 @@ public class UVLamp : MonoBehaviour
     [SerializeField] private SpriteRenderer view;
     [SerializeField] private Sprite off, on;
     [SerializeField] private AudioClip hum;
+    [SerializeField] private Material beamMaterial;
     [SerializeField] private Color beam = new Color(0.56f, 0.42f, 1f, 0.42f);
 
     private bool isOn;
@@ -140,7 +141,7 @@ public class UVLamp : MonoBehaviour
         beamObject.transform.SetParent(transform, false);
         beamObject.GetComponent<MeshFilter>().sharedMesh = mesh;
         beamView = beamObject.GetComponent<MeshRenderer>();
-        beamView.sharedMaterial = view.sharedMaterial;
+        beamView.sharedMaterial = beamMaterial;
         beamView.sortingOrder = 5;
     }
 }
