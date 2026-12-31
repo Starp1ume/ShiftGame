@@ -117,6 +117,16 @@ public class PhaseManager : MonoBehaviour
         ApplyWorldPhase();
     }
 
+    /// <summary>
+    /// 剧情强制切换：不检查重叠，照常触发切换事件
+    /// </summary>
+    public void ForceWorld(WorldPhase targetPhase)
+    {
+        if (currentPhase == targetPhase) return;
+        SetWorld(targetPhase);
+        OnWorldSwitched?.Invoke(currentPhase);
+    }
+
     public void AddSwitchLock()
     {
         lockCount++;

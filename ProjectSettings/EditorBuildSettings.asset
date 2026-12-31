@@ -6,6 +6,24 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/V2/V2_Title.unity
+    guid: e0464a735aa6a69838350c8579ee3921
+  - enabled: 1
+    path: Assets/Scenes/V2/V2_1_1.unity
+    guid: b8397028b71f1267fc2ddca5a00fd7c8
+  - enabled: 1
+    path: Assets/Scenes/V2/V2_1_2.unity
+    guid: d510c74870586d7c598fc7063726a61d
+  - enabled: 1
+    path: Assets/Scenes/V2/V2_2_1.unity
+    guid: 7b10a85867eb384dae8c77ad0e509649
+  - enabled: 1
+    path: Assets/Scenes/V2/V2_5_4.unity
+    guid: 0b3f69acbad8703badbf564c9ff8b3e6
+  - enabled: 1
+    path: Assets/Scenes/V2/V2_End.unity
+    guid: 4c51db4e16563c4d3c5cb418e949ce25
+  - enabled: 1
     path: Assets/Scenes/UI/Title.unity
     guid: 645f1cf266de1f94e92f5bac4ea40a91
   - enabled: 1

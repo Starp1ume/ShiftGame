@@ -1,12 +1,20 @@
 using UnityEngine;
 
+public enum DeathCause { Spike, Caught, Burn }
+
 public class GameManager : MonoBehaviour
 {
     public static GameManager Current { get; private set; }
     public PhaseManager Phase { get; private set; }
+    public PlayerController Player { get; private set; }
+    public bool IsDead { get; private set; }
+    public bool RestartAtCheckpoint => restartAtCheckpoint;
 
     [SerializeField] private float fallY = -14f;
     [SerializeField] private AudioSource speaker;
+    [Header("新版关卡")]
+    [SerializeField] private float respawnDelay; // 死亡到重生的秒数，旧关卡为 0
+    [SerializeField] private bool restartAtCheckpoint; // R 回检查点，并自动存档
     [Header("Sound effects")]
     [SerializeField] private AudioClip jump, land, shift, blocked, death, openDoor, levelClear;
 
@@ -19,20 +27,42 @@ public class GameManager : MonoBehaviour
     private WorldPhase spawnPhase;
     private Checkpoint checkpoint;
     private float lastDeathTime = -1f;
+    private float respawnLeft;
 
+    public DeathCause LastCause { get; private set; }
     public event System.Action<Vector2> OnPlayerDied; // 死亡位置
+    public event System.Action OnPlayerRespawned; // 敌人和机关在这时复位
 
     private void Awake()
     {
         Current = this;
         music = GetComponent<AudioSource>();
         if (music && music.clip && musicTime < music.clip.length) music.time = musicTime;
-        playerBody = FindAnyObjectByType<PlayerController>().GetComponent<Rigidbody2D>();
+        Player = FindAnyObjectByType<PlayerController>();
+        playerBody = Player.GetComponent<Rigidbody2D>();
         Phase = FindAnyObjectByType<PhaseManager>();
         spawn = playerBody.position;
         spawnPhase = Phase.CurrentPhase;
         Phase.OnWorldSwitched += PlayShift;
         Phase.OnSwitchFailed += PlayBlocked;
+    }
+
+    private void Start()
+    {
+        if (!restartAtCheckpoint) return;
+
+        // “继续游戏”从存档的检查点开始。
+        SaveData.Enter(gameObject.scene.name);
+        string wanted = SaveData.TakePendingCheckpoint(out WorldPhase phase);
+        if (string.IsNullOrEmpty(wanted)) return;
+        foreach (Checkpoint point in FindObjectsByType<Checkpoint>(FindObjectsSortMode.None))
+        {
+            if (point.name != wanted) continue;
+            Phase.SetWorld(phase);
+            SaveCheckpoint(point);
+            MoveToSpawn();
+            break;
+        }
     }
 
     private void Update()
@@ -42,7 +72,15 @@ public class GameManager : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (playerBody.position.y < fallY) Respawn();
+        if (IsDead)
+        {
+            respawnLeft -= Time.fixedDeltaTime;
+            if (respawnLeft <= 0f) FinishRespawn();
+        }
+        else if (playerBody.position.y < fallY)
+        {
+            Respawn();
+        }
     }
 
     private void OnDestroy()
@@ -63,20 +101,47 @@ public class GameManager : MonoBehaviour
         checkpoint.ShowActive(true);
         spawn = next.RespawnPosition;
         spawnPhase = Phase.CurrentPhase;
+        if (restartAtCheckpoint) SaveData.Store(gameObject.scene.name, next.name, spawnPhase);
     }
 
+    public void Respawn() => Kill(DeathCause.Spike);
+
     // 恢复落点和世界，并清除死亡前的速度。
-    public void Respawn()
+    public void Kill(DeathCause cause)
     {
         // 同一物理帧可能碰到多个尖刺，只算一次死亡。
-        if (Time.fixedTime == lastDeathTime) return;
+        if (IsDead || Time.fixedTime == lastDeathTime) return;
         lastDeathTime = Time.fixedTime;
+        LastCause = cause;
         OnPlayerDied?.Invoke(playerBody.position);
-
-        playerBody.position = spawn;
-        playerBody.linearVelocity = Vector2.zero;
-        Phase.SetWorld(spawnPhase);
         Play(death);
+
+        if (respawnDelay <= 0f)
+        {
+            FinishRespawn();
+            return;
+        }
+        IsDead = true;
+        respawnLeft = respawnDelay;
+        playerBody.linearVelocity = Vector2.zero;
+        playerBody.simulated = false;
+    }
+
+    private void FinishRespawn()
+    {
+        IsDead = false;
+        playerBody.simulated = true;
+        MoveToSpawn();
+        Phase.SetWorld(spawnPhase);
+        OnPlayerRespawned?.Invoke();
+    }
+
+    private void MoveToSpawn()
+    {
+        playerBody.position = spawn;
+        playerBody.transform.position = spawn;
+        playerBody.linearVelocity = Vector2.zero;
+        Player.ResetMotion(spawn);
     }
 
     private void Play(AudioClip clip)
@@ -87,6 +152,7 @@ public class GameManager : MonoBehaviour
     public void PlayJump() => Play(jump);
     public void PlayLand() => Play(land);
     public void PlayDoor() => Play(openDoor);
+    public void PlayClip(AudioClip clip) => Play(clip);
     private void PlayShift(WorldPhase phase) => Play(shift);
     private void PlayBlocked() => Play(blocked);
 

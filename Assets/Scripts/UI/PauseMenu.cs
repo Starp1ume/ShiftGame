@@ -44,7 +44,10 @@ public class PauseMenu : MonoBehaviour
     public void RestartLevel()
     {
         SetPaused(false);
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        if (GameManager.Current && GameManager.Current.RestartAtCheckpoint)
+            GameManager.Current.Respawn();
+        else
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     public void SetVolume(float value) => AudioListener.volume = value;
