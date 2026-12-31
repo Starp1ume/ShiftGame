@@ -17,7 +17,6 @@ public class MenuUi
 
     public MenuUi(GameObject host, Font font, AudioClip selectSound, AudioClip confirmSound, int order)
     {
-        root = host.transform;
         this.font = font;
         this.selectSound = selectSound;
         this.confirmSound = confirmSound;
@@ -32,6 +31,7 @@ public class MenuUi
         scaler.referenceResolution = new Vector2(1920f, 1080f);
         scaler.matchWidthOrHeight = 1f;
         GetOrAdd<GraphicRaycaster>(host);
+        root = host.transform; // 加画布时 Transform 会被换成 RectTransform，所以最后再取
     }
 
     /// <summary>铺满屏幕的一页，先隐藏。</summary>
@@ -127,8 +127,8 @@ public class MenuUi
 
         ColorBlock colors = control.colors;
         colors.normalColor = new Color(0.16f, 0.2f, 0.21f);
-        colors.highlightedColor = colors.selectedColor = new Color(0.42f, 0.36f, 0.25f);
-        colors.pressedColor = new Color(0.55f, 0.46f, 0.3f);
+        colors.highlightedColor = colors.selectedColor = new Color(0.58f, 0.46f, 0.26f);
+        colors.pressedColor = new Color(0.7f, 0.57f, 0.34f);
         colors.disabledColor = new Color(0.11f, 0.12f, 0.12f);
         control.colors = colors;
         return control;

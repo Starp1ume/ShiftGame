@@ -53,6 +53,7 @@ public class PauseMenu : MonoBehaviour
         }
         Time.timeScale = value ? 0f : 1f;
         if (player) player.enabled = !value;
+        if (StoryUI.Current) StoryUI.Current.SetVisible(!value);
         if (value) ui.Select(resume);
     }
 
@@ -60,7 +61,7 @@ public class PauseMenu : MonoBehaviour
     {
         ui = new MenuUi(gameObject, font, selectSound, confirmSound, Order);
         shade = ui.Page("Shade").gameObject;
-        MenuUi.Stretch(ui.Image(shade.transform, null, new Color(0.03f, 0.04f, 0.05f, 0.82f)).rectTransform);
+        MenuUi.Stretch(ui.Image(shade.transform, null, new Color(0.03f, 0.04f, 0.05f, 0.9f)).rectTransform);
 
         RectTransform page = ui.Page("暂停");
         main = page.gameObject;

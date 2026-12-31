@@ -135,7 +135,7 @@ public class V2Tests
         File.WriteAllText(Path.Combine(Out, "g_" + w[0] + ".txt"), string.Join(",", seen) + " deaths " + d.deaths + "\n" + d.log); Assert.AreEqual(1, d.deaths, string.Join(",", seen)); Assert.AreEqual("Caught", R.Cause);
     }
 
-    static void Press(string name) { var g = GameObject.Find(name); Assert.IsTrue(g, "no button " + name); g.GetComponent<UnityEngine.UI.Button>().onClick.Invoke(); }
+    static void Press(string name) { var g = GameObject.Find(name); Assert.IsTrue(g, "no button " + name); Assert.IsTrue(g.GetComponentInParent<Canvas>(), name + " is not on a canvas"); g.GetComponent<UnityEngine.UI.Button>().onClick.Invoke(); }
     static string Focus => UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject.name;
     static string[] Buttons => UnityEngine.Object.FindObjectsByType<UnityEngine.UI.Selectable>(FindObjectsSortMode.None).OrderByDescending(b => b.transform.position.y).Select(b => b.name + (b.interactable ? "" : "(灰)")).ToArray();
 
@@ -154,7 +154,7 @@ public class V2Tests
         Put(d, 3f, .05f); yield return Ticks(110); Assert.IsFalse(breath.isPlaying, "still breathing");
 
         // ESC 菜单
-        var pause = R.Find("PauseMenu"); R.Call(pause, "SetPaused", true); yield return null; CollectionAssert.AreEqual(new[] { "继续", "回到检查点", "设置", "回到主菜单", "退出游戏" }, Buttons); Assert.AreEqual("继续", Focus); Assert.AreEqual(0, Time.timeScale); yield return Shot("menu_5_pause");
+        var pause = R.Find("PauseMenu"); R.Call(pause, "SetPaused", true); yield return null; CollectionAssert.AreEqual(new[] { "继续", "回到检查点", "设置", "回到主菜单", "退出游戏" }, Buttons); Assert.AreEqual("继续", Focus); Assert.AreEqual(0, Time.timeScale); yield return new WaitForSecondsRealtime(.3f); yield return Shot("menu_5_pause");
         Press("设置"); yield return null; Assert.AreEqual(9, Buttons.Length); yield return Shot("menu_6_settings");
         var row = GameObject.Find("音乐音量"); var move = new UnityEngine.EventSystems.AxisEventData(UnityEngine.EventSystems.EventSystem.current) { moveDir = UnityEngine.EventSystems.MoveDirection.Left }; for (int i = 0; i < 5; i++) row.GetComponent<UnityEngine.UI.Selectable>().OnMove(move); Assert.AreEqual(5, PlayerPrefs.GetInt("v2.music")); StringAssert.Contains("50%", row.GetComponentInChildren<UnityEngine.UI.Text>().text);
         yield return null; yield return null; var music = (AudioSource[])R.Get(R.Find("WorldAudio"), "cold"); Assert.AreEqual(.35f, music[0].volume, .02f); Assert.AreEqual(.8f, music[1].volume, .02f); PlayerPrefs.SetInt("v2.music", 10);

@@ -51,6 +51,9 @@ public class StoryUI : MonoBehaviour
         if (manager.Phase) manager.Phase.OnWorldSwitched -= OnShift;
     }
 
+    /// <summary>打开菜单时把字幕和提示都藏起来。</summary>
+    public void SetVisible(bool visible) => GetComponent<Canvas>().enabled = visible;
+
     /// <summary>显示一句字幕；有配音就同时播放。</summary>
     public void Say(string line, float seconds, AudioClip clip = null)
     {
