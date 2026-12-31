@@ -5,6 +5,7 @@ public class DoorSwitch : MonoBehaviour
 {
     [SerializeField] private Door door;
     [SerializeField] private GameObject pressedMark;
+    [SerializeField] private GameObject releasedMark;
     [SerializeField] private UnityEvent onPressed = new UnityEvent();
     private bool pressed;
 
@@ -14,6 +15,7 @@ public class DoorSwitch : MonoBehaviour
         if (pressed || !other.TryGetComponent<PlayerController>(out _)) return;
         pressed = true;
         if (pressedMark) pressedMark.SetActive(true);
+        if (releasedMark) releasedMark.SetActive(false);
         if (door) door.OpenDoor();
         GameManager.Current?.PlayDoor();
         onPressed.Invoke();

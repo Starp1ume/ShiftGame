@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 4251713286266533515}
   - component: {fileID: 9009645567885156847}
   - component: {fileID: 1923308426002306785}
+  - component: {fileID: 4100000000000000002}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -82,9 +83,9 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Sprite: {fileID: 5884276063753087722, guid: d109237bee41e3dad00111ca81f2de4f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -187,3 +188,46 @@ MonoBehaviour:
   moveSpeed: 5
   jumpSpeed: 12
   maxFallSpeed: 12
+--- !u!114 &4100000000000000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 676352416311170730}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6835a5ed60b515735aece73a61335b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimator
+  idle:
+  - {fileID: 5884276063753087722, guid: d109237bee41e3dad00111ca81f2de4f, type: 3}
+  - {fileID: -7337009447160834056, guid: d109237bee41e3dad00111ca81f2de4f, type: 3}
+  - {fileID: -6891233276071841718, guid: d109237bee41e3dad00111ca81f2de4f, type: 3}
+  - {fileID: -3370575642702918575, guid: d109237bee41e3dad00111ca81f2de4f, type: 3}
+  run:
+  - {fileID: -2998297115773263257, guid: 3b1429e7125053ff0ee1fec673b19963, type: 3}
+  - {fileID: -3714088175252597065, guid: 3b1429e7125053ff0ee1fec673b19963, type: 3}
+  - {fileID: 9222463181237786490, guid: 3b1429e7125053ff0ee1fec673b19963, type: 3}
+  - {fileID: 7044047261993810429, guid: 3b1429e7125053ff0ee1fec673b19963, type: 3}
+  - {fileID: -1721272627753238299, guid: 3b1429e7125053ff0ee1fec673b19963, type: 3}
+  - {fileID: -2224021883406956021, guid: 3b1429e7125053ff0ee1fec673b19963, type: 3}
+  jump:
+  - {fileID: -4711373856831660157, guid: 238b6b65851acd4b4fc92441ee740a75, type: 3}
+  - {fileID: -2744806141435538252, guid: 238b6b65851acd4b4fc92441ee740a75, type: 3}
+  - {fileID: 5653354663587031533, guid: 238b6b65851acd4b4fc92441ee740a75, type: 3}
+  shift:
+  - {fileID: -6972594981313449830, guid: fbb1b9c31e476d4c20bf98e2b253115f, type: 3}
+  - {fileID: 5266012548233404608, guid: fbb1b9c31e476d4c20bf98e2b253115f, type: 3}
+  - {fileID: 3841444648553852297, guid: fbb1b9c31e476d4c20bf98e2b253115f, type: 3}
+  - {fileID: 3362267091473384734, guid: fbb1b9c31e476d4c20bf98e2b253115f, type: 3}
+  death:
+  - {fileID: 4582065510778214109, guid: b5ecf5d5fcbd96e7f8444110e5e25004, type: 3}
+  - {fileID: -8876449658622231928, guid: b5ecf5d5fcbd96e7f8444110e5e25004, type: 3}
+  - {fileID: 6374828403308813994, guid: b5ecf5d5fcbd96e7f8444110e5e25004, type: 3}
+  - {fileID: -7228104759945983896, guid: b5ecf5d5fcbd96e7f8444110e5e25004, type: 3}
+  - {fileID: -1800531712245105442, guid: b5ecf5d5fcbd96e7f8444110e5e25004, type: 3}
+  idleFps: 6
+  runFps: 12
+  shiftFps: 16
+  deathFps: 10

@@ -3,6 +3,7 @@ using UnityEngine;
 public class Checkpoint : MonoBehaviour
 {
     [SerializeField] private GameObject activeMark;
+    [SerializeField] private GameObject inactiveMark;
     [SerializeField] private Transform respawnPoint;
 
     public Vector2 RespawnPosition => respawnPoint ? respawnPoint.position : transform.position;
@@ -13,5 +14,9 @@ public class Checkpoint : MonoBehaviour
             GameManager.Current.SaveCheckpoint(this);
     }
 
-    public void ShowActive(bool active) => activeMark.SetActive(active);
+    public void ShowActive(bool active)
+    {
+        activeMark.SetActive(active);
+        if (inactiveMark) inactiveMark.SetActive(!active);
+    }
 }

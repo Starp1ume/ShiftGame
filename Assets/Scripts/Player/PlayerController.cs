@@ -19,6 +19,10 @@ public class PlayerController : MonoBehaviour
     private bool shiftRequested;
     private bool wasGrounded = true;
 
+    /* 供动画读取 */
+    public float MoveInput => moveInput;
+    public bool IsOnGround => wasGrounded;
+
     private void Awake()
     {
         if (groundLayer == default)
