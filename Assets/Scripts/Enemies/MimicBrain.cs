@@ -83,6 +83,7 @@ public interface IMimicTerrain
 public static class MimicBrain
 {
     public const float PlayerHalfWidth = 0.4f, PlayerHeight = 1.8f;
+    public const float WakeDistance = 30f; // 主角离出生点这么近才开始走动，每次来到面前的节奏大致相同
     private const float RevealHeight = 3.2f, StrikeHeight = 1.2f, SightHeight = 3.5f;
 
     public static void Step(ref MimicMemory m, in MimicSpec s, float minX, float maxX,

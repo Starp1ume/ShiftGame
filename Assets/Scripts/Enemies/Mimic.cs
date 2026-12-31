@@ -72,6 +72,7 @@ public class Mimic : MonoBehaviour, IMimicTerrain
         if (manager.IsDead) return;
 
         Vector2 player = manager.Player.Body.position; // 主角轴心在脚底中点
+        if (Mathf.Abs(home.x - player.x) > MimicBrain.WakeDistance) return;
         bool warm = manager.Phase.CurrentPhase == WorldPhase.Warm;
         MimicState before = memory.state;
 
