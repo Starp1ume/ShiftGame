@@ -593,7 +593,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 28635cf046189014daa78e300dfb30c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TitleMenu
-  firstScene: Prototype
+  firstScene: Level01
 --- !u!224 &2012037682
 RectTransform:
   m_ObjectHideFlags: 0

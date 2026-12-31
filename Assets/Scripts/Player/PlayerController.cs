@@ -14,8 +14,10 @@ public class PlayerController : MonoBehaviour
     private float moveInput;
 
     [SerializeField] private float jumpSpeed = 8f;
+    [SerializeField] private float maxFallSpeed = 12f; // 下落限速，保证长距离下坠时来得及反应
     private bool jumpRequested;
     private bool shiftRequested;
+    private bool wasGrounded = true;
 
     private void Awake()
     {
@@ -68,14 +70,27 @@ public class PlayerController : MonoBehaviour
     {
         playerBody.linearVelocityX = moveInput * moveSpeed;
 
+        bool grounded = IsGrounded();
+        if (grounded && !wasGrounded && playerBody.linearVelocityY <= 0.01f)
+        {
+            GameManager.Current?.PlayLand();
+        }
+        wasGrounded = grounded;
+
         if (jumpRequested)
         {
             jumpRequested = false;
 
-            if (IsGrounded())
+            if (grounded)
             {
                 playerBody.linearVelocityY = jumpSpeed;
+                GameManager.Current?.PlayJump();
             }
+        }
+
+        if (playerBody.linearVelocityY < -maxFallSpeed)
+        {
+            playerBody.linearVelocityY = -maxFallSpeed;
         }
 
         if (shiftRequested)
