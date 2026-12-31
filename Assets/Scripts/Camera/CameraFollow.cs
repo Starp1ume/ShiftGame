@@ -12,9 +12,17 @@ public class CameraFollow : MonoBehaviour
     private Camera cam;
     private Vector3 currentVelocity;
 
+    /* 定格画面和竖井用的临时视野 */
+    private float defaultSize;
+    private float targetSize;
+    private Vector2 extraOffset, targetExtraOffset;
+    private bool lockVertical; // 竖井里紧跟主角，不能有滞后
+    private float? fixedX;
+
     private void Awake()
     {
         cam = GetComponent<Camera>();
+        defaultSize = targetSize = cam.orthographicSize;
         if (target == null)
         {
             Debug.LogError("摄像机未绑定玩家！", this);
@@ -28,6 +36,10 @@ public class CameraFollow : MonoBehaviour
         {
             transform.position = GetTargetPosition();
         }
+        if (GameManager.Current && GameManager.Current.RestartAtCheckpoint)
+        {
+            GameManager.Current.OnPlayerRespawned += Snap;
+        }
     }
 
     private void LateUpdate()
@@ -37,18 +49,45 @@ public class CameraFollow : MonoBehaviour
             return;
         }
 
-        transform.position = Vector3.SmoothDamp(
-            transform.position,
-            GetTargetPosition(),
-            ref currentVelocity,
-            smoothTime
-            );
+        float blend = 1f - Mathf.Exp(-3f * Time.deltaTime);
+        cam.orthographicSize = Mathf.Lerp(cam.orthographicSize, targetSize, blend);
+        extraOffset = Vector2.Lerp(extraOffset, targetExtraOffset, blend);
+
+        Vector3 goal = GetTargetPosition();
+        Vector3 next = Vector3.SmoothDamp(transform.position, goal, ref currentVelocity, smoothTime);
+        if (lockVertical) next.y = goal.y;
+        transform.position = next;
+    }
+
+    /// <summary>平滑改变画面高度的一半，并附加偏移。</summary>
+    public void SetView(float size, Vector2 offsetToAdd)
+    {
+        targetSize = size;
+        targetExtraOffset = offsetToAdd;
+    }
+
+    public void ResetView() => SetView(defaultSize, Vector2.zero);
+
+    public void SetShaftMode(bool on, float centerX)
+    {
+        lockVertical = on;
+        fixedX = on ? centerX : (float?)null;
+        if (!on) ResetView();
+    }
+
+    /// <summary>重生时直接切到主角身边。</summary>
+    public void Snap()
+    {
+        cam.orthographicSize = targetSize;
+        extraOffset = targetExtraOffset;
+        currentVelocity = Vector3.zero;
+        transform.position = GetTargetPosition();
     }
 
     private Vector3 GetTargetPosition()
     {
-        float x = target.position.x + offset.x;
-        float y = target.position.y + offset.y;
+        float x = fixedX ?? target.position.x + offset.x + extraOffset.x;
+        float y = target.position.y + offset.y + extraOffset.y;
 
         if (useBounds)
         {

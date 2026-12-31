@@ -18,10 +18,26 @@ public class PlayerController : MonoBehaviour
     private bool jumpRequested;
     private bool shiftRequested;
     private bool wasGrounded = true;
+    private float airTopY; // 本次离地后到过的最高点
+    private float defaultGravity;
 
     /* 供动画读取 */
     public float MoveInput => moveInput;
     public bool IsOnGround => wasGrounded;
+    public event System.Action<float> OnLanded; // 落地（返回下落高度）
+    public event System.Action OnJumped;
+
+    public Rigidbody2D Body => playerBody;
+
+    /// <summary>剧情和死亡时锁住操作，重力照常。</summary>
+    public bool ControlLocked { get; set; }
+
+    /// <summary>1-1 学会切换之前为 false。</summary>
+    public bool ShiftEnabled { get; set; } = true;
+
+    /// <summary>竖井坠落：大于 0 时按这个速度匀速下坠，不能跳跃。</summary>
+    public float PlungeSpeed { get; private set; }
+    private float plungeSteer;
 
     private void Awake()
     {
@@ -36,13 +52,30 @@ public class PlayerController : MonoBehaviour
 
         playerBody = GetComponent<Rigidbody2D>();
         playerCollider = GetComponent<Collider2D>();
+        defaultGravity = playerBody.gravityScale;
+        airTopY = playerBody.position.y;
+    }
+
+    public void SetPlunge(float speed, float steer)
+    {
+        PlungeSpeed = speed;
+        plungeSteer = steer;
+        playerBody.gravityScale = speed > 0f ? 0f : defaultGravity;
+    }
+
+    /// <summary>重生后清掉死亡前的按键和下落记录。</summary>
+    public void ResetMotion(Vector2 position)
+    {
+        jumpRequested = shiftRequested = false;
+        wasGrounded = true;
+        airTopY = position.y;
     }
 
     private void Update()
     {
         moveInput = 0f;
 
-        if (Keyboard.current == null)
+        if (Keyboard.current == null || ControlLocked)
         {
             return;
         }
@@ -72,13 +105,23 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (GameManager.Current && GameManager.Current.IsDead) return;
+
+        if (PlungeSpeed > 0f)
+        {
+            Plunge();
+            return;
+        }
+
         playerBody.linearVelocityX = moveInput * moveSpeed;
 
         bool grounded = IsGrounded();
         if (grounded && !wasGrounded && playerBody.linearVelocityY <= 0.01f)
         {
             GameManager.Current?.PlayLand();
+            OnLanded?.Invoke(airTopY - playerBody.position.y);
         }
+        airTopY = grounded ? playerBody.position.y : Mathf.Max(airTopY, playerBody.position.y);
         wasGrounded = grounded;
 
         if (jumpRequested)
@@ -89,6 +132,7 @@ public class PlayerController : MonoBehaviour
             {
                 playerBody.linearVelocityY = jumpSpeed;
                 GameManager.Current?.PlayJump();
+                OnJumped?.Invoke();
             }
         }
 
@@ -97,11 +141,22 @@ public class PlayerController : MonoBehaviour
             playerBody.linearVelocityY = -maxFallSpeed;
         }
 
-        if (shiftRequested)
-        {
-            shiftRequested = false;
-            phaseManager.TrySwitchWorld(playerCollider);
-        }
+        TryShift();
+    }
+
+    private void Plunge()
+    {
+        wasGrounded = false;
+        jumpRequested = false;
+        playerBody.linearVelocity = new Vector2(moveInput * plungeSteer, -PlungeSpeed);
+        TryShift();
+    }
+
+    private void TryShift()
+    {
+        if (!shiftRequested) return;
+        shiftRequested = false;
+        if (ShiftEnabled) phaseManager.TrySwitchWorld(playerCollider);
     }
 
     private bool IsGrounded()
