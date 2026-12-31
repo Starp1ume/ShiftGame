@@ -24,6 +24,7 @@ public class PlayerController : MonoBehaviour
     /* 供动画读取 */
     public float MoveInput => moveInput;
     public bool IsOnGround => wasGrounded;
+    public int Facing { get; private set; } = 1; // 1 朝右，-1 朝左
     public event System.Action<float> OnLanded; // 落地（返回下落高度）
     public event System.Action OnJumped;
 
@@ -34,6 +35,10 @@ public class PlayerController : MonoBehaviour
 
     /// <summary>1-1 学会切换之前为 false。</summary>
     public bool ShiftEnabled { get; set; } = true;
+
+    /// <summary>尾声里只能慢慢向前走。</summary>
+    public float SpeedScale { get; set; } = 1f;
+    public bool JumpEnabled { get; set; } = true;
 
     /// <summary>竖井坠落：大于 0 时按这个速度匀速下坠，不能跳跃。</summary>
     public float PlungeSpeed { get; private set; }
@@ -68,6 +73,7 @@ public class PlayerController : MonoBehaviour
     {
         jumpRequested = shiftRequested = false;
         wasGrounded = true;
+        Facing = 1;
         airTopY = position.y;
     }
 
@@ -113,7 +119,8 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        playerBody.linearVelocityX = moveInput * moveSpeed;
+        playerBody.linearVelocityX = moveInput * moveSpeed * SpeedScale;
+        if (moveInput != 0f) Facing = moveInput > 0f ? 1 : -1;
 
         bool grounded = IsGrounded();
         if (grounded && !wasGrounded && playerBody.linearVelocityY <= 0.01f)
@@ -128,7 +135,7 @@ public class PlayerController : MonoBehaviour
         {
             jumpRequested = false;
 
-            if (grounded)
+            if (grounded && JumpEnabled)
             {
                 playerBody.linearVelocityY = jumpSpeed;
                 GameManager.Current?.PlayJump();

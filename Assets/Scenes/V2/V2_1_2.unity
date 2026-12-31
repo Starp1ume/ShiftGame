@@ -7387,6 +7387,10 @@ PrefabInstance:
       propertyPath: spec.walkSpeed
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 264076353590043568, guid: 9b692e6d7157ba4f6409b001dd74a2e3, type: 3}
+      propertyPath: spec.revealCold
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7433,6 +7437,10 @@ PrefabInstance:
       propertyPath: faceLeft
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 264076353590043568, guid: 9b692e6d7157ba4f6409b001dd74a2e3, type: 3}
+      propertyPath: spec.revealCold
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7478,6 +7486,10 @@ PrefabInstance:
     - target: {fileID: 264076353590043568, guid: 9b692e6d7157ba4f6409b001dd74a2e3, type: 3}
       propertyPath: faceLeft
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 264076353590043568, guid: 9b692e6d7157ba4f6409b001dd74a2e3, type: 3}
+      propertyPath: spec.revealCold
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

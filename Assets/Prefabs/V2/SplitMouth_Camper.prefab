@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 772741021125429355}
   - component: {fileID: 117868818294383019}
   - component: {fileID: 264076353590043568}
+  - component: {fileID: 1051501715888390947}
   m_Layer: 0
   m_Name: SplitMouth_Camper
   m_TagString: Untagged
@@ -250,6 +251,26 @@ MonoBehaviour:
     - {fileID: -3458259820162462184, guid: 9718bcf70d5d592a7e9ce06d03c5b96b, type: 3}
     fps: 24
     loop: 0
+  - name: "Burn"
+    frames:
+    - {fileID: 2609645505313149011, guid: c26ac9d5e3a6f7d73af3312cf47bcae6, type: 3}
+    - {fileID: 6653162111407368529, guid: c26ac9d5e3a6f7d73af3312cf47bcae6, type: 3}
+    - {fileID: -3160528664590473746, guid: c26ac9d5e3a6f7d73af3312cf47bcae6, type: 3}
+    - {fileID: -3900076940057020238, guid: c26ac9d5e3a6f7d73af3312cf47bcae6, type: 3}
+    - {fileID: 3441406804393284275, guid: c26ac9d5e3a6f7d73af3312cf47bcae6, type: 3}
+    - {fileID: -7825167516892437584, guid: c26ac9d5e3a6f7d73af3312cf47bcae6, type: 3}
+    - {fileID: -5869958479331110546, guid: c26ac9d5e3a6f7d73af3312cf47bcae6, type: 3}
+    - {fileID: 4125328392103332996, guid: c26ac9d5e3a6f7d73af3312cf47bcae6, type: 3}
+    - {fileID: -919432735830404151, guid: c26ac9d5e3a6f7d73af3312cf47bcae6, type: 3}
+    - {fileID: -1286281904589504870, guid: c26ac9d5e3a6f7d73af3312cf47bcae6, type: 3}
+    - {fileID: -6968017439844916834, guid: c26ac9d5e3a6f7d73af3312cf47bcae6, type: 3}
+    - {fileID: -2366114611967530430, guid: c26ac9d5e3a6f7d73af3312cf47bcae6, type: 3}
+    - {fileID: 5571891688243635301, guid: c26ac9d5e3a6f7d73af3312cf47bcae6, type: 3}
+    - {fileID: -7447313614425587170, guid: c26ac9d5e3a6f7d73af3312cf47bcae6, type: 3}
+    - {fileID: 5909552021855957874, guid: c26ac9d5e3a6f7d73af3312cf47bcae6, type: 3}
+    - {fileID: -3549433787992892184, guid: c26ac9d5e3a6f7d73af3312cf47bcae6, type: 3}
+    fps: 18
+    loop: 0
   playOnStart: "Idle"
 --- !u!82 &117868818294383019
 AudioSource:
@@ -362,7 +383,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Mimic
   spec:
     kind: 0
-    revealCold: 3
+    revealCold: 0
     revealTime: 0.6
     walkSpeed: 1.5
     huntSpeed: 4.2
@@ -371,16 +392,32 @@ MonoBehaviour:
     strikeRange: 2
     strikeHold: 0
     recover: 0.6
+    halfWidth: 0.3
+    height: 1.5
   patrolLeft: 0
   patrolRight: 0
   faceLeft: 1
-  tellInterval: 4
   groundLayer:
     serializedVersion: 2
     m_Bits: 256
-  body: {fileID: 173795487075822546}
   speaker: {fileID: 117868818294383019}
   tell: {fileID: 8300000, guid: 58c26eedd3c32e60932d8ef0ef6f65dc, type: 3}
   reveal: {fileID: 8300000, guid: fa00d06320181c82bde1d83cf80a38f1, type: 3}
   attack: {fileID: 8300000, guid: 743f59df9d12a75ac2d6708063554d0e, type: 3}
   disguise: {fileID: 8300000, guid: 4b7539746939ba370793023a9d06adad, type: 3}
+  burn: {fileID: 8300000, guid: 2bad5a300c6663c5f35cfed9476eab04, type: 3}
+--- !u!114 &1051501715888390947
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 198011603032414132}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a300a45e89e5639d3a99ccec69f8c26f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MimicView
+  owner: {fileID: 264076353590043568}
+  body: {fileID: 173795487075822546}
+  tellInterval: 4

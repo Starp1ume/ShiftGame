@@ -94,6 +94,16 @@ public class StoryUI : MonoBehaviour
         FadeTo(Color.clear, 1.5f);
     }
 
+    /// <summary>画面闪一下颜色再慢慢退去。</summary>
+    public void Flash(Color color, float fadeOutSpeed)
+    {
+        fade.color = color;
+        FadeTo(Color.clear, fadeOutSpeed);
+    }
+
+    /// <summary>慢慢盖上一层颜色，不再退去。</summary>
+    public void Cover(Color color, float speed) => FadeTo(color, speed);
+
     private void FadeTo(Color goal, float speed)
     {
         if (goal.a == 0f) goal = new Color(fade.color.r, fade.color.g, fade.color.b, 0f);

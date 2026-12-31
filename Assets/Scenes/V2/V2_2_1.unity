@@ -7069,6 +7069,10 @@ PrefabInstance:
       propertyPath: faceLeft
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 772749004585801048, guid: 3c9c288cf6c05500d9e5a3e17ea0ea29, type: 3}
+      propertyPath: spec.revealCold
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7114,6 +7118,10 @@ PrefabInstance:
     - target: {fileID: 884960815290990942, guid: 35e9400bebf41966bbf88b13c74ce5a9, type: 3}
       propertyPath: faceLeft
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 884960815290990942, guid: 35e9400bebf41966bbf88b13c74ce5a9, type: 3}
+      propertyPath: spec.revealCold
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7881,7 +7889,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 705c93485a54ad0469c597eb4014386e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelExit
-  nextScene: "V2_5_4"
+  nextScene: "V2_2_2"
 --- !u!212 &100277
 SpriteRenderer:
   serializedVersion: 3

@@ -19,11 +19,15 @@ public class PlayerAnimatorV2 : MonoBehaviour
     private bool cancelOnMove;
     private float lastMove, idleTime;
     private bool facingLeft;
+    private FuseCarrier carrier;
+
+    private bool Carrying => carrier && carrier.IsCarrying;
 
     private void Awake()
     {
         actor = GetComponent<ActorAnimator>();
         player = GetComponent<PlayerController>();
+        carrier = GetComponent<FuseCarrier>();
     }
 
     private void Start()
@@ -60,7 +64,7 @@ public class PlayerAnimatorV2 : MonoBehaviour
         if (move != 0f && move < 0f != facingLeft)
         {
             facingLeft = move < 0f;
-            if (lastMove != 0f && player.IsOnGround) Begin("Turn" + variant, false);
+            if (lastMove != 0f && player.IsOnGround && !Carrying) Begin("Turn" + variant, false);
         }
         actor.Renderer.flipX = facingLeft;
 
@@ -68,6 +72,7 @@ public class PlayerAnimatorV2 : MonoBehaviour
 
         if (player.PlungeSpeed > 0f) UpdatePlunge(move);
         else if (!player.IsOnGround) UpdateAir();
+        else if (Carrying && oneShot == null) Show(move != 0f ? "FuseRun" : "FuseIdle");
         else if (move != 0f) UpdateRun();
         else UpdateIdle();
         lastMove = move;
@@ -90,7 +95,7 @@ public class PlayerAnimatorV2 : MonoBehaviour
     {
         idleTime = 0f;
         if (lastMove == 0f && oneShot == null) Begin("RunStart" + variant, false);
-        if (oneShot == null) Show("Run" + variant);
+        if (oneShot == null) Show((player.SpeedScale < 0.7f ? "Walk" : "Run") + variant);
     }
 
     private void UpdateIdle()
@@ -152,7 +157,12 @@ public class PlayerAnimatorV2 : MonoBehaviour
 
     private void OnDied(Vector2 position)
     {
-        ActorAnimator.Clip clip = actor.GetClip(manager.LastCause == DeathCause.Caught ? "DeathCaught" : "DeathSpike");
+        ActorAnimator.Clip clip = actor.GetClip(manager.LastCause switch
+        {
+            DeathCause.Caught => "DeathCaught",
+            DeathCause.Burn => "DeathBurn",
+            _ => "DeathSpike"
+        });
         actor.Renderer.enabled = false;
         if (clip.frames == null) return;
 

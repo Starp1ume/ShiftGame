@@ -25,6 +25,8 @@ public class ChapterMenu : MonoBehaviour
     private Text assistLabel;
     private float nextY;
 
+    private const int Columns = 3;
+
     private void Start()
     {
         var canvas = gameObject.AddComponent<Canvas>();
@@ -38,7 +40,7 @@ public class ChapterMenu : MonoBehaviour
         MakeText(transform, title, 88, new Vector2(0f, 380f), new Vector2(1600f, 130f));
         MakeText(transform, subtitle, 30, new Vector2(0f, 270f), new Vector2(1500f, 100f)).color = new Color(0.7f, 0.72f, 0.72f);
 
-        nextY = 160f;
+        nextY = 180f;
         Button first = null;
         if (offerContinue && SaveData.HasSave && Application.CanStreamedLevelBeLoaded(SaveData.Scene))
         {
@@ -49,16 +51,28 @@ public class ChapterMenu : MonoBehaviour
             });
         }
         Button start = MakeButton("从头开始", () => SceneManager.LoadScene(firstScene));
-        foreach (Entry entry in entries)
-        {
-            string scene = entry.scene;
-            MakeButton(entry.label, () => SceneManager.LoadScene(scene));
-        }
+        MakeChapterGrid();
         assistLabel = MakeButton("", ToggleAssist).GetComponentInChildren<Text>();
         ShowAssist();
         if (offerContinue && !Application.isEditor && Application.platform != RuntimePlatform.WebGLPlayer) MakeButton("退出游戏", Application.Quit);
 
         EventSystem.current.SetSelectedGameObject((first ? first : start).gameObject);
+    }
+
+    // 关卡按从左到右、从上到下的顺序排成几列
+    private void MakeChapterGrid()
+    {
+        const float width = 480f, height = 54f, gapX = 20f, gapY = 10f;
+        float top = nextY - 6f;
+        for (int i = 0; i < entries.Length; i++)
+        {
+            string scene = entries[i].scene;
+            float x = (i % Columns - (Columns - 1) * 0.5f) * (width + gapX);
+            float y = top - i / Columns * (height + gapY);
+            MakeButton(entries[i].label, () => SceneManager.LoadScene(scene), new Vector2(x, y), new Vector2(width, height), 26);
+        }
+        int rows = (entries.Length + Columns - 1) / Columns;
+        nextY = top - rows * (height + gapY) - 16f;
     }
 
     private void ToggleAssist()
@@ -71,12 +85,18 @@ public class ChapterMenu : MonoBehaviour
 
     private Button MakeButton(string label, UnityEngine.Events.UnityAction action)
     {
+        Button button = MakeButton(label, action, new Vector2(0f, nextY), new Vector2(640f, 60f), 32);
+        nextY -= 70f;
+        return button;
+    }
+
+    private Button MakeButton(string label, UnityEngine.Events.UnityAction action, Vector2 position, Vector2 size, int fontSize)
+    {
         var button = new GameObject(label, typeof(Image), typeof(Button)).GetComponent<Button>();
         button.transform.SetParent(transform, false);
         var rect = (RectTransform)button.transform;
-        rect.anchoredPosition = new Vector2(0f, nextY);
-        rect.sizeDelta = new Vector2(640f, 66f);
-        nextY -= 78f;
+        rect.anchoredPosition = position;
+        rect.sizeDelta = size;
 
         ColorBlock colors = button.colors;
         colors.normalColor = new Color(0.16f, 0.2f, 0.21f);
@@ -84,7 +104,7 @@ public class ChapterMenu : MonoBehaviour
         colors.pressedColor = new Color(0.55f, 0.46f, 0.3f);
         button.colors = colors;
         button.onClick.AddListener(action);
-        MakeText(button.transform, label, 32, Vector2.zero, new Vector2(620f, 60f));
+        MakeText(button.transform, label, fontSize, Vector2.zero, size - new Vector2(20f, 6f));
         return button;
     }
 

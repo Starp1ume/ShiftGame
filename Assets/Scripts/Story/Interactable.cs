@@ -57,6 +57,9 @@ public class Interactable : MonoBehaviour
         }
     }
 
+    /// <summary>重生后机关复原，可以再用一次。</summary>
+    public void ResetUse() => used = false;
+
     private void StopReading()
     {
         reading = false;
