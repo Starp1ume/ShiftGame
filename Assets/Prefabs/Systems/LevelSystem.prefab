@@ -49,13 +49,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   fallY: -14
   speaker: {fileID: 4570446532623102974}
-  jump: {fileID: 0}
-  land: {fileID: 0}
-  shift: {fileID: 0}
-  blocked: {fileID: 0}
-  death: {fileID: 0}
-  openDoor: {fileID: 0}
-  levelClear: {fileID: 0}
+  jump: {fileID: 8300000, guid: 1127a3e78cbd4406945174dcf8afac09, type: 3}
+  land: {fileID: 8300000, guid: c0e6f021c4db4a639594130c5eafb85e, type: 3}
+  shift: {fileID: 8300000, guid: 8cdf5f0ffbf24a60bdcb1e7a941c2900, type: 3}
+  blocked: {fileID: 8300000, guid: 906d7789a0cd4bbe871c70cf01fb8343, type: 3}
+  death: {fileID: 8300000, guid: c7c673d7d1aa4240adaa4e7ac4eff820, type: 3}
+  openDoor: {fileID: 8300000, guid: 9e5bac3cd98345ef8fe1808c91d975be, type: 3}
+  levelClear: {fileID: 8300000, guid: a3ebc5c1f1db43bb8faaf4ce4e88e19d, type: 3}
 --- !u!82 &7683509246805521856
 AudioSource:
   m_ObjectHideFlags: 0
@@ -67,9 +67,9 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: d5ad527f6dbaf484eb427a673c88484f, type: 3}
+  m_Resource: {fileID: 8300000, guid: 5d12c5b586c34363bcb8743795fee3e0, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.6
+  m_Volume: 0.8
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -198,7 +198,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 0.6
+  m_Volume: 0.8
   m_Pitch: 1
   Loop: 0
   Mute: 0

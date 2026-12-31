@@ -18,6 +18,9 @@ public class GameManager : MonoBehaviour
     private Vector2 spawn;
     private WorldPhase spawnPhase;
     private Checkpoint checkpoint;
+    private float lastDeathTime = -1f;
+
+    public event System.Action<Vector2> OnPlayerDied; // 死亡位置
 
     private void Awake()
     {
@@ -65,6 +68,11 @@ public class GameManager : MonoBehaviour
     // 恢复落点和世界，并清除死亡前的速度。
     public void Respawn()
     {
+        // 同一物理帧可能碰到多个尖刺，只算一次死亡。
+        if (Time.fixedTime == lastDeathTime) return;
+        lastDeathTime = Time.fixedTime;
+        OnPlayerDied?.Invoke(playerBody.position);
+
         playerBody.position = spawn;
         playerBody.linearVelocity = Vector2.zero;
         Phase.SetWorld(spawnPhase);
