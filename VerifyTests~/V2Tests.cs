@@ -135,6 +135,19 @@ public class V2Tests
         File.WriteAllText(Path.Combine(Out, "g_" + w[0] + ".txt"), string.Join(",", seen) + " deaths " + d.deaths + "\n" + d.log); Assert.AreEqual(1, d.deaths, string.Join(",", seen)); Assert.AreEqual("Caught", R.Cause);
     }
 
+    // 双世界音乐：两轨同拍，切换只换音量，同一章的下一关接着放，换章后停下。
+    [UnityTest, Timeout(120000)]
+    public IEnumerator H_Audio()
+    {
+        Pilot.Route = null; yield return Load("V2_1_1"); yield return new WaitForSecondsRealtime(3f); var a = R.Find("WorldAudio"); var warm = (AudioSource[])R.Get(a, "warm"); var cold = (AudioSource[])R.Get(a, "cold");
+        string S() => "warm " + warm[0].volume + "/" + warm[1].volume + " playing " + warm[0].isPlaying + " at " + warm[0].timeSamples + "; cold " + cold[0].volume + "/" + cold[1].volume + " playing " + cold[0].isPlaying + " at " + cold[0].timeSamples; string all = S() + "\n";
+        foreach (var s in warm.Concat(cold)) Assert.IsTrue(s.clip, "missing clip"); Assert.Greater(cold[0].volume, .5f, all); Assert.Less(warm[0].volume, .01f, all); Assert.IsTrue(warm[0].isPlaying && cold[0].isPlaying, all); Assert.AreEqual(warm[0].timeSamples, cold[0].timeSamples, 2048, all);
+        R.Call(R.Find("PhaseManager"), "ForceWorld", Enum.ToObject(Type.GetType("WorldPhase, Assembly-CSharp"), 1)); yield return new WaitForSecondsRealtime(.6f); all += S() + "\n"; Assert.Greater(warm[0].volume, .5f, all); Assert.Less(cold[0].volume, .01f, all);
+        int before = warm[0].timeSamples; yield return Load("V2_1_2"); yield return new WaitForSecondsRealtime(.6f); Assert.AreSame(a, R.Find("WorldAudio")); all += S() + "\n"; Assert.Greater(warm[0].timeSamples, before, all);
+        yield return Load("V2_2_1"); yield return new WaitForSecondsRealtime(2.5f); Assert.IsFalse(a, "chapter 1 music still alive in 2-1"); File.WriteAllText(Path.Combine(Out, "audio.txt"), all);
+        var p = R.Find("PlayerAudio"); foreach (var n in new[] { "toWarm", "toCold", "shiftFail", "interact", "caught", "spiked", "burned", "breath" }) Assert.IsTrue((AudioClip)R.Get(p, n), n);
+    }
+
     [UnityTest, Timeout(180000)]
     public IEnumerator F_Epilogue()
     {
