@@ -19,7 +19,7 @@ public class UVLamp : MonoBehaviour
     [SerializeField] private Sprite off, on;
     [SerializeField] private AudioClip hum;
     [SerializeField] private Material beamMaterial;
-    [SerializeField] private Color beam = new Color(0.56f, 0.42f, 1f, 0.42f);
+    [SerializeField] private Color beam = new Color(0.56f, 0.42f, 1f, 0.32f);
 
     private bool isOn;
     private int ticks = -1;
