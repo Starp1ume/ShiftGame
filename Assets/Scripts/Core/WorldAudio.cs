@@ -38,6 +38,7 @@ public class WorldAudio : MonoBehaviour
         double start = AudioSettings.dspTime + 0.1;
         warm = new[] { Begin(warmMusic, start), Begin(warmAmbience, start) };
         cold = new[] { Begin(coldMusic, start), Begin(coldAmbience, start) };
+        warm[0].ignoreListenerVolume = cold[0].ignoreListenerVolume = true; // 音乐有自己的音量
         blend = Goal();
         SceneManager.sceneLoaded += OnSceneLoaded;
         Apply();
@@ -81,7 +82,7 @@ public class WorldAudio : MonoBehaviour
 
     private void SetVolumes(AudioSource[] pair, float gain)
     {
-        pair[0].volume = musicVolume * gain;
+        pair[0].volume = musicVolume * gain * GameSettings.Music;
         pair[1].volume = ambienceVolume * gain;
     }
 

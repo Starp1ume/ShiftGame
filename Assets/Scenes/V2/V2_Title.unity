@@ -383,9 +383,18 @@ MonoBehaviour:
   selectSound: {fileID: 8300000, guid: 277e19dea178450f830df808f60cfd81, type: 3}
   confirmSound: {fileID: 8300000, guid: 654957707aae45d29243b58dda9f3ebf, type: 3}
   title: "ShiftGame\uFF08\u6682\u5B9A\u540D\uFF09"
-  subtitle: "\u65B0\u7248\u7070\u76D2\uFF1A15 \u5173\u52A0\u5C3E\u58F0\uFF0C\u4EBA\u7269\u548C\u573A\u666F\u662F\u5360\u4F4D\u7D20\u6750\uFF0C\u7B2C 1 \u7AE0\u7684\u97F3\u4E50\u548C\u4E3B\u8981\u97F3\u6548\u5DF2\u6362\u6210\u6B63\u5F0F\u7248\u000AA / D \u79FB\u52A8   \u7A7A\u683C \u8DF3\u8DC3   Shift \u5207\u6362\u4E16\u754C   E \u4E92\u52A8   R \u56DE\u5230\u68C0\u67E5\u70B9   Esc \u6682\u505C"
+  subtitle: 
+  menuScene: 
   firstScene: "V2_1_1"
+  chapters:
+  - "\u7B2C\u4E00\u7AE0  \u68EE\u6797"
+  - "\u7B2C\u4E8C\u7AE0  \u57CE\u5E02"
+  - "\u7B2C\u4E09\u7AE0  \u533B\u9662"
+  - "\u7B2C\u56DB\u7AE0  \u5B66\u6821"
+  - "\u7B2C\u4E94\u7AE0  \u5B9E\u9A8C\u5BA4"
   entries:
+  - label: "1-1 \u9192\u6765"
+    scene: "V2_1_1"
   - label: "1-2 \u7184\u706D\u7684\u8425\u5730"
     scene: "V2_1_2"
   - label: "2-1 \u65AD\u6865"
@@ -418,7 +427,285 @@ MonoBehaviour:
     scene: "V2_Epilogue"
   - label: "\u65E7\u7248 10 \u5173"
     scene: "Title"
-  offerContinue: 1
+  allUnlocked: 1
+  codex:
+  - title: "\u88C2\u53E3"
+    kind: 0
+    hiddenUntil: 
+    disguise: "\u9732\u8425\u7684\u4EBA\uFF0C\u4E5F\u53EF\u80FD\u662F\u8DEF\u4EBA\u3001\u75C5\u4EBA\u6216\u5B66\u751F\u3002"
+    flaw: "\u4E00\u76F4\u5728\u7B11\uFF0C\u5634\u89D2\u6BD4\u6B63\u5E38\u4EBA\u5BBD\u3002"
+    trueForm: "\u5634\u4ECE\u8033\u6839\u88C2\u5230\u80F8\u53E3\uFF0C\u91CC\u9762\u5168\u662F\u6574\u9F50\u7684\u7259\u3002"
+    habit: "\u770B\u89C1\u4F60\u5C31\u76F4\u76F4\u6251\u8FC7\u6765\uFF0C\u4F46\u8DD1\u5F97\u6BD4\u4F60\u6162\u3002"
+    counter: "\u8DF3\u8FC7\u53BB\uFF0C\u6216\u8005\u4E00\u76F4\u8DD1\u3002"
+    extra: 
+    extraScene: 
+    mask:
+      parts:
+      - sprite: {fileID: 3860725658756795095, guid: 7e7aaba5b093e2e721a4559c74eacd11, type: 3}
+        at: {x: 0, y: 0}
+        turn: 0
+      zoom: 200
+    truth:
+      parts:
+      - sprite: {fileID: 5462533725984746176, guid: df412db83cec92839d70532c30d6bee4, type: 3}
+        at: {x: 0, y: 0}
+        turn: 0
+      zoom: 200
+  - title: "\u5782\u4E1D"
+    kind: 1
+    hiddenUntil: 
+    disguise: "\u96E8\u91CC\u6491\u7740\u9ED1\u4F1E\u7684\u4E0A\u73ED\u65CF\u3002"
+    flaw: "\u8896\u53E3\u5728\u6EF4\u6C34\uFF0C\u6EF4\u4E0B\u6765\u7684\u6C34\u662F\u9ED1\u7684\u3002"
+    trueForm: "\u8896\u53E3\u548C\u540E\u80CC\u5782\u4E0B\u5341\u51E0\u6761\u7070\u767D\u7684\u89E6\u624B\uFF0C\u8138\u4E0A\u4ECD\u7136\u4FDD\u6301\u5FAE\u7B11\u3002"
+    habit: "\u4EBA\u7AD9\u7740\u4E0D\u52A8\uFF0C\u89E6\u624B\u8D34\u7740\u5730\u9762\u4F38\u51FA\u5F88\u8FDC\u3002"
+    counter: "\u89E6\u624B\u8D34\u5730\u65F6\u8DF3\u8D77\u6765\uFF0C\u6216\u8005\u6362\u5230\u6709\u5899\u7684\u4E16\u754C\u6321\u4F4F\u5B83\u3002"
+    extra: 
+    extraScene: 
+    mask:
+      parts:
+      - sprite: {fileID: 1556571145651096280, guid: f669380e7092c89fc7b40aee6ff6b385, type: 3}
+        at: {x: 0, y: 0}
+        turn: 0
+      zoom: 200
+    truth:
+      parts:
+      - sprite: {fileID: 2389995823644043064, guid: 072b77ef3a9bf603d5861ac5c409fb16, type: 3}
+        at: {x: -0.1, y: 0}
+        turn: 0
+      - sprite: {fileID: -1532242938414612930, guid: 072b77ef3a9bf603d5861ac5c409fb16, type: 3}
+        at: {x: 0.9, y: 0}
+        turn: 0
+      - sprite: {fileID: 3203695860755933796, guid: 411eb6848994bd139140c0663d8cd2c2, type: 3}
+        at: {x: -1, y: 0}
+        turn: 0
+      zoom: 125
+  - title: "\u6A71\u7A97\u4EBA"
+    kind: 2
+    hiddenUntil: 
+    disguise: "\u5546\u573A\u91CC\u7684\u6A21\u7279\uFF0C\u6216\u8005\u7A7F\u5236\u670D\u7684\u5E97\u5458\u3002"
+    flaw: "\u6BCF\u6B21\u56DE\u5934\uFF0C\u5B83\u7684\u59FF\u52BF\u90FD\u548C\u521A\u624D\u4E0D\u540C\u3002"
+    trueForm: "\u624B\u8098\u548C\u819D\u76D6\u53CD\u7740\u6298\uFF0C\u56DB\u80A2\u7740\u5730\uFF0C\u5934\u8F6C\u5230\u80CC\u540E\u3002"
+    habit: "\u53EA\u5728\u4F60\u80CC\u5BF9\u5B83\u7684\u65F6\u5019\u79FB\u52A8\u3002"
+    counter: "\u76EF\u7740\u5B83\u3002\u5FC5\u987B\u8F6C\u8EAB\u65F6\uFF0C\u8D70\u51E0\u6B65\u5C31\u56DE\u4E00\u6B21\u5934\u3002"
+    extra: 
+    extraScene: 
+    mask:
+      parts:
+      - sprite: {fileID: -3054671426104534183, guid: c0fc8bf89e0e049b378d6b4fdd21b9e4, type: 3}
+        at: {x: 0, y: 0}
+        turn: 0
+      zoom: 200
+    truth:
+      parts:
+      - sprite: {fileID: -3455134936333649379, guid: 028417a1091499db1e32a03c2c6469ea, type: 3}
+        at: {x: 0, y: 0}
+        turn: 0
+      zoom: 170
+  - title: "\u957F\u9888"
+    kind: 3
+    hiddenUntil: 
+    disguise: "\u5929\u53F0\u4E0A\u62BD\u70DF\u7684\u4EBA\uFF0C\u603B\u662F\u80CC\u5BF9\u7740\u4F60\u3002"
+    flaw: "\u8863\u9886\u592A\u9AD8\uFF0C\u70DF\u4E00\u76F4\u6CA1\u6709\u53D8\u77ED\u3002"
+    trueForm: "\u8EAB\u4F53\u4E0D\u52A8\uFF0C\u8116\u5B50\u4E00\u8282\u4E00\u8282\u5F80\u4E0A\u957F\u3002"
+    habit: "\u4ECE\u9AD8\u5904\u5782\u4E0B\u5934\u6765\u54AC\u4EBA\uFF0C\u591F\u4E0D\u5230\u81EA\u5DF1\u811A\u8FB9\u3002"
+    counter: "\u4E0D\u8981\u8D70\u4E0A\u5C42\uFF0C\u8D34\u7740\u5B83\u7684\u811A\u8FB9\u8DD1\u8FC7\u53BB\u3002"
+    extra: 
+    extraScene: 
+    mask:
+      parts:
+      - sprite: {fileID: -8295370284412961971, guid: be425e1898fc0ac449296719926c4316, type: 3}
+        at: {x: 0, y: 0}
+        turn: 0
+      zoom: 200
+    truth:
+      parts:
+      - sprite: {fileID: 7501077862715804363, guid: 7bc149fbe54631937bc855ea72904418, type: 3}
+        at: {x: 0, y: 2}
+        turn: 0
+      - sprite: {fileID: 7501077862715804363, guid: 7bc149fbe54631937bc855ea72904418, type: 3}
+        at: {x: 0, y: 3}
+        turn: 0
+      - sprite: {fileID: 7256948269546855755, guid: d873dddc9039e8f8d9f8825d77e442b8, type: 3}
+        at: {x: 0, y: 0}
+        turn: 0
+      - sprite: {fileID: 4055482158855735389, guid: 7bc149fbe54631937bc855ea72904418, type: 3}
+        at: {x: 0, y: 3.7}
+        turn: 0
+      zoom: 130
+  - title: "\u81A8\u80C0\u8005"
+    kind: 4
+    hiddenUntil: 
+    disguise: "\u4F4E\u5934\u5019\u8BCA\u7684\u7626\u75C5\u4EBA\uFF0C\u75C5\u53F7\u670D\u5927\u4E86\u597D\u51E0\u53F7\u3002"
+    flaw: "\u6905\u5B50\u5DF2\u7ECF\u88AB\u538B\u5F2F\u4E86\u3002"
+    trueForm: "\u8EAB\u4F53\u80C0\u5230\u5C06\u8FD1\u4E24\u4E2A\u4EBA\u9AD8\uFF0C\u5934\u8FD8\u662F\u539F\u6765\u7684\u5927\u5C0F\u3002"
+    habit: "\u8D70\u5F97\u5F88\u6162\uFF0C\u9760\u8FD1\u540E\u4F1A\u7528\u529B\u7838\u5730\u3002"
+    counter: "\u79BB\u8FDC\u4E00\u70B9\u3002\u5B83\u80FD\u7838\u788E\u5F00\u88C2\u7684\u5899\uFF0C\u53EF\u4EE5\u8BA9\u5B83\u66FF\u4F60\u5F00\u8DEF\u3002"
+    extra: 
+    extraScene: 
+    mask:
+      parts:
+      - sprite: {fileID: -3170995546079135281, guid: dec7072d7bf47d40edcad37baa7a1c59, type: 3}
+        at: {x: 0, y: 0}
+        turn: 0
+      zoom: 200
+    truth:
+      parts:
+      - sprite: {fileID: 3527257478912721552, guid: 3663c48ac6e0d1829335aec93e52406e, type: 3}
+        at: {x: 0, y: 0}
+        turn: 0
+      zoom: 110
+  - title: "\u8046\u542C\u8005"
+    kind: 5
+    hiddenUntil: 
+    disguise: "\u4F4E\u5934\u5199\u5B57\u7684\u62A4\u58EB\uFF0C\u6234\u7740\u53E3\u7F69\u3002"
+    flaw: "\u7B14\u5728\u52A8\uFF0C\u7EB8\u4E0A\u6CA1\u6709\u5B57\u3002"
+    trueForm: "\u8138\u4ECE\u4E2D\u95F4\u7FFB\u5F00\uFF0C\u50CF\u4E00\u6735\u82B1\uFF0C\u91CC\u9762\u5168\u662F\u8033\u6735\u3002"
+    habit: "\u770B\u4E0D\u89C1\u4F60\uFF0C\u4F46\u4F1A\u51B2\u5411\u843D\u5730\u548C\u5207\u6362\u4E16\u754C\u7684\u58F0\u97F3\u3002"
+    counter: "\u5728\u5730\u9762\u4E0A\u8D70\u6CA1\u6709\u58F0\u97F3\u3002\u5148\u5728\u522B\u5904\u5F04\u51FA\u58F0\u54CD\uFF0C\u518D\u4ECE\u53E6\u4E00\u8FB9\u8FC7\u53BB\u3002"
+    extra: 
+    extraScene: 
+    mask:
+      parts:
+      - sprite: {fileID: 1617306781469407516, guid: 59524816777ed7b2f8baf6e9d1bc4ca1, type: 3}
+        at: {x: 0, y: 0}
+        turn: 0
+      zoom: 200
+    truth:
+      parts:
+      - sprite: {fileID: -2417078195266222780, guid: ccb5c84edc392c03f3c1028e7634b0be, type: 3}
+        at: {x: 0, y: 0}
+        turn: 0
+      zoom: 200
+  - title: "\u96F6\u53F7"
+    kind: 10
+    hiddenUntil: 
+    disguise: "\u6CA1\u6709\u3002\u5B83\u4E0D\u9700\u8981\u3002"
+    flaw: "\u7A7F\u7740\u7F16\u53F7 00 \u7684\u65E7\u75C5\u53F7\u670D\u3002"
+    trueForm: "\u5F88\u9AD8\uFF0C\u5F88\u7626\uFF0C\u8EAB\u4E0A\u53E0\u7740\u8BB8\u591A\u5F20\u522B\u4EBA\u7684\u8138\u3002"
+    habit: "\u4F1A\u4E00\u76F4\u8FFD\uFF0C\u8FD8\u4F1A\u5B66\u522B\u4EBA\u8BF4\u8BDD\u3002"
+    counter: "\u4E0D\u8981\u505C\u3002\u6362\u5230\u6696\u8272\u4E16\u754C\uFF0C\u5B8C\u6574\u7684\u5899\u80FD\u62E6\u5B83\u4E00\u5C0F\u4F1A\u513F\u3002"
+    extra: "\u5B83\u662F\u7B2C\u4E00\u4E2A\u3002\u5B83\u8FFD\u4E86\u8FD9\u4E48\u4E45\uFF0C\u53EA\u662F\u60F3\u8BA9\u4F60\u56DE\u6765\u3002"
+    extraScene: "V2_5_3"
+    mask:
+      parts: []
+      zoom: 1
+    truth:
+      parts:
+      - sprite: {fileID: 406830777394028378, guid: 27406743c10ee65075d4151266c4f7e0, type: 3}
+        at: {x: 0, y: 0}
+        turn: 0
+      zoom: 140
+  - title: "\u56DE\u58F0"
+    kind: 6
+    hiddenUntil: 
+    disguise: "\u4E00\u4E2A\u5B66\u751F\uFF0C\u7A7F\u5F97\u548C\u4F60\u4E00\u6837\u3002"
+    flaw: "\u4F60\u505A\u8FC7\u7684\u6BCF\u4E2A\u52A8\u4F5C\uFF0C\u5B83\u90FD\u4F1A\u665A\u4E24\u79D2\u518D\u505A\u4E00\u904D\u3002"
+    trueForm: "\u6CA1\u6709\u4E94\u5B98\uFF0C\u53EA\u5269\u4E0B\u4F60\u7684\u8F6E\u5ED3\u3002"
+    habit: "\u6CBF\u7740\u4F60\u8D70\u8FC7\u7684\u8DEF\u7EBF\u8D70\uFF0C\u4E00\u6B65\u4E5F\u4E0D\u4F1A\u9519\u3002"
+    counter: "\u522B\u8D70\u56DE\u5934\u8DEF\u3002\u4F60\u8E29\u8FC7\u7684\u8E0F\u677F\uFF0C\u5B83\u4E5F\u4F1A\u53BB\u8E29\u3002"
+    extra: 
+    extraScene: 
+    mask:
+      parts:
+      - sprite: {fileID: -7848375595100334232, guid: 3ef76b21df3fb72d7481ea41d21fbedd, type: 3}
+        at: {x: 0, y: 0}
+        turn: 0
+      zoom: 200
+    truth:
+      parts:
+      - sprite: {fileID: -2508744657561767806, guid: f741d408b7c380fdbef6667400e4029a, type: 3}
+        at: {x: 0, y: 0}
+        turn: 0
+      zoom: 200
+  - title: "\u5408\u5F71"
+    kind: 7
+    hiddenUntil: 
+    disguise: "\u4E94\u4E2A\u5E76\u80A9\u62CD\u7167\u7684\u5B66\u751F\u3002"
+    flaw: "\u4E94\u4E2A\u4EBA\u540C\u65F6\u547C\u5438\u3002"
+    trueForm: "\u80A9\u8180\u548C\u624B\u81C2\u957F\u5728\u4E00\u8D77\uFF0C\u53D8\u6210\u4E00\u5177\u8EAB\u4F53\uFF0C\u5341\u6761\u817F\u3002"
+    habit: "\u50CF\u4E00\u5835\u5899\u4E00\u6837\u63A8\u8FC7\u6765\u3002"
+    counter: "\u5728\u6696\u8272\u4E16\u754C\u91CC\uFF0C\u4ED6\u4EEC\u8FD8\u662F\u5206\u5F00\u7684\u4E94\u4E2A\u4EBA\uFF0C\u53EF\u4EE5\u4ECE\u4E2D\u95F4\u7A7F\u8FC7\u53BB\u3002"
+    extra: 
+    extraScene: 
+    mask:
+      parts:
+      - sprite: {fileID: -5161550510528591783, guid: cbe86bec7a01e715e14f9e8f29f83b34, type: 3}
+        at: {x: 0, y: 0}
+        turn: 0
+      zoom: 82
+    truth:
+      parts:
+      - sprite: {fileID: 9045793992825952860, guid: 9ec3ea86978e4d373166b34d3a4e51df, type: 3}
+        at: {x: 0, y: 0}
+        turn: 0
+      zoom: 82
+  - title: "\u6500\u9644\u8005"
+    kind: 8
+    hiddenUntil: 
+    disguise: "\u7AD9\u5728\u68AF\u5B50\u4E0A\u4FEE\u706F\u7684\u7535\u5DE5\u3002"
+    flaw: "\u90A3\u76CF\u706F\u6839\u672C\u6CA1\u6709\u63A5\u7535\u7EBF\u3002"
+    trueForm: "\u56DB\u80A2\u62C9\u957F\u4E00\u500D\uFF0C\u5012\u6302\u5728\u5929\u82B1\u677F\u4E0A\u3002"
+    habit: "\u7B49\u4F60\u8D70\u5230\u6B63\u4E0B\u65B9\uFF0C\u518D\u6251\u4E0B\u6765\u3002"
+    counter: "\u5FEB\u5230\u5B83\u4E0B\u9762\u65F6\u505C\u4E00\u6B65\uFF0C\u7B49\u5B83\u6251\u7A7A\u518D\u8FC7\u53BB\u3002"
+    extra: 
+    extraScene: 
+    mask:
+      parts:
+      - sprite: {fileID: -461545008375134272, guid: 7d6ef41228ebcb057271744b200cb534, type: 3}
+        at: {x: 0, y: 0}
+        turn: 0
+      zoom: 200
+    truth:
+      parts:
+      - sprite: {fileID: -8606770811380036758, guid: 3c6b9e799dda1ecab68d79bd57d5fd00, type: 3}
+        at: {x: 0, y: 0.8}
+        turn: 0
+      zoom: 170
+  - title: "\u767D\u5927\u8902"
+    kind: 9
+    hiddenUntil: 
+    disguise: "\u5B9E\u9A8C\u5BA4\u7684\u7814\u7A76\u5458\uFF0C\u4F1A\u7ED9\u4F60\u8BA9\u8DEF\u3002"
+    flaw: "\u6CA1\u6709\u3002\u53EA\u662F\u6362\u4E86\u4E16\u754C\uFF0C\u5B83\u8FD8\u5728\u539F\u6765\u7684\u5730\u65B9\u3002"
+    trueForm: "\u76AE\u80A4\u50CF\u5916\u5957\u4E00\u6837\u655E\u5F00\uFF0C\u91CC\u9762\u8FD8\u7AD9\u7740\u4E00\u4E2A\u4EBA\u3002"
+    habit: "\u5728\u4E24\u4E2A\u4E16\u754C\u91CC\u90FD\u4F1A\u8FFD\u4F60\uFF0C\u4E0D\u4F1A\u505C\u4E0B\u6765\u3002"
+    counter: "\u628A\u5B83\u5F15\u5230\u7D2B\u5916\u706F\u4E0B\u9762\u3002"
+    extra: 
+    extraScene: 
+    mask:
+      parts:
+      - sprite: {fileID: 1719642919627292318, guid: 32b63b1753a39adf3cf2e443978a6ffc, type: 3}
+        at: {x: 0, y: 0}
+        turn: 0
+      zoom: 200
+    truth:
+      parts:
+      - sprite: {fileID: -1920514004795563726, guid: e69de7db72d05c7de50fc35e50ba62ff, type: 3}
+        at: {x: 0, y: 0}
+        turn: 0
+      zoom: 200
+  - title: "7 \u53F7"
+    kind: 0
+    hiddenUntil: "V2_End"
+    disguise: "\u7B2C\u4E09\u4E2D\u5B66\u7684\u8001\u5E08\u3002"
+    flaw: "\u53F3\u624B\u8155\u4E0A\u6709\u4E00\u6761\u8155\u5E26\uFF0C\u5199\u7740 07\u3002"
+    trueForm: "\u8FD8\u6CA1\u6709\u5B8C\u5168\u9732\u51FA\u6765\u3002"
+    habit: "\u80FD\u8D70\u8FDB\u5B83\u4EEC\u7684\u8BB0\u5FC6\uFF0C\u4E5F\u80FD\u8D70\u56DE\u6765\u3002"
+    counter: "\u5929\u4EAE\u4E86\uFF0C\u4E0D\u7528\u518D\u5E94\u5BF9\u4E86\u3002"
+    extra: 
+    extraScene: 
+    mask:
+      parts:
+      - sprite: {fileID: -7848375595100334232, guid: 3ef76b21df3fb72d7481ea41d21fbedd, type: 3}
+        at: {x: 0, y: 0}
+        turn: 0
+      zoom: 200
+    truth:
+      parts:
+      - sprite: {fileID: 8093337157874061300, guid: da0476a303df0997701c79c10a8babd4, type: 3}
+        at: {x: 0, y: 0}
+        turn: 0
+      zoom: 200
+  codexPaper: {fileID: 21300000, guid: 1da5d4e4980061dca1d50530d260794e, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

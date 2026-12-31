@@ -384,41 +384,13 @@ MonoBehaviour:
   confirmSound: {fileID: 8300000, guid: 654957707aae45d29243b58dda9f3ebf, type: 3}
   title: "\u7070\u76D2\u5230\u8FD9\u91CC\u7ED3\u675F"
   subtitle: "\u8C22\u8C22\u4F60\u8D70\u5B8C\u5168\u7A0B\u3002\u8FC7\u573A\u52A8\u753B\u3001\u6B63\u5F0F\u7F8E\u672F\u548C\u540E\u9762\u51E0\u7AE0\u7684\u97F3\u4E50\u8FD8\u6CA1\u6709\u63A5\u5165\u3002"
-  firstScene: "V2_1_1"
-  entries:
-  - label: "1-2 \u7184\u706D\u7684\u8425\u5730"
-    scene: "V2_1_2"
-  - label: "2-1 \u65AD\u6865"
-    scene: "V2_2_1"
-  - label: "2-2 \u6A71\u7A97"
-    scene: "V2_2_2"
-  - label: "2-3 \u5929\u53F0"
-    scene: "V2_2_3"
-  - label: "3-1 \u6025\u8BCA\u5927\u5385"
-    scene: "V2_3_1"
-  - label: "3-2 \u4F4F\u9662\u90E8"
-    scene: "V2_3_2"
-  - label: "3-3 \u624B\u672F\u533A"
-    scene: "V2_3_3"
-  - label: "4-1 \u7A7A\u6559\u5BA4"
-    scene: "V2_4_1"
-  - label: "4-2 \u5B9E\u9A8C\u697C"
-    scene: "V2_4_2"
-  - label: "4-3 \u9632\u7A7A\u6D1E"
-    scene: "V2_4_3"
-  - label: "5-1 \u6D88\u6BD2\u901A\u9053"
-    scene: "V2_5_1"
-  - label: "5-2 \u6837\u672C\u5E93"
-    scene: "V2_5_2"
-  - label: "5-3 \u914D\u7535\u5C42"
-    scene: "V2_5_3"
-  - label: "5-4 \u65E5\u6838\u7AD6\u4E95"
-    scene: "V2_5_4"
-  - label: "\u5C3E\u58F0 \u65E5\u51FA"
-    scene: "V2_Epilogue"
-  - label: "\u56DE\u5230\u6807\u9898"
-    scene: "V2_Title"
-  offerContinue: 0
+  menuScene: "V2_Title"
+  firstScene: 
+  chapters: []
+  entries: []
+  allUnlocked: 1
+  codex: []
+  codexPaper: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

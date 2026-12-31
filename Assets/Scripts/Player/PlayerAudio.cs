@@ -4,7 +4,7 @@ using UnityEngine;
 public enum GroundSurface { Dirt, Concrete, Tile, Wood, Metal }
 
 /// <summary>
-/// 新版主角的声音：按地面材质的脚步、跳跃落地、切换世界、死亡和随感染变化的呼吸。
+/// 新版主角的声音：按地面材质的脚步、跳跃落地、切换世界、死亡，和被伪人追时的一小段喘息。
 /// </summary>
 [RequireComponent(typeof(PlayerController))]
 public class PlayerAudio : MonoBehaviour
@@ -23,10 +23,13 @@ public class PlayerAudio : MonoBehaviour
     [SerializeField] private float hardLandHeight = 3f;
     [SerializeField] private LayerMask groundLayer;
 
+    private const float ThreatDistance = 9f, BreathVolume = 0.16f;
+    private const float BreathTime = 5f, CalmTime = 8f; // 每次受惊最多喘这么久；安全这么久以后才会再喘
+
     private PlayerController player;
     private GameManager manager;
     private AudioSource speaker, breathing;
-    private float walked, effort;
+    private float walked, scared, calm;
     private int lastStep = -1, lastJump = -1, lastSoft = -1, lastHard = -1;
 
     private void Awake()
@@ -34,7 +37,6 @@ public class PlayerAudio : MonoBehaviour
         player = GetComponent<PlayerController>();
         speaker = Sound.Add(gameObject, null, false, 0.8f);
         breathing = Sound.Add(gameObject, breath, true, 0f);
-        if (breath) breathing.Play();
     }
 
     private void Start()
@@ -70,10 +72,16 @@ public class PlayerAudio : MonoBehaviour
 
     private void Update()
     {
-        // 跑动和靠近伪人时喘得更重，站一会儿慢慢平复
-        bool tense = player.MoveInput != 0f || !player.IsOnGround;
-        effort = Mathf.MoveTowards(effort, tense ? 1f : 0f, Time.deltaTime / (tense ? 8f : 4f));
-        breathing.volume = manager.IsDead ? 0f : Mathf.Lerp(0.12f, 0.45f, effort);
+        // 平时没有呼吸声。伪人现形追过来时轻轻喘一阵，追得再久也不一直喘。
+        bool threat = !manager.IsDead && Mimic.AnyThreat(player.Body.position, ThreatDistance);
+        calm = threat ? 0f : calm + Time.deltaTime;
+        if (threat) scared += Time.deltaTime;
+        else if (calm >= CalmTime) scared = 0f;
+
+        bool audible = threat && scared < BreathTime;
+        breathing.volume = manager.IsDead ? 0f : Mathf.MoveTowards(breathing.volume, audible ? BreathVolume : 0f, BreathVolume * Time.deltaTime / (audible ? 0.6f : 1.5f));
+        if (breathing.volume <= 0f) breathing.Stop();
+        else if (breath && !breathing.isPlaying) breathing.Play();
     }
 
     public void PlayInteract() => Play(interact, 0.8f);

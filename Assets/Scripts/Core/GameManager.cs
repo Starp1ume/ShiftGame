@@ -22,6 +22,7 @@ public class GameManager : MonoBehaviour
     // 重开和切关会重新加载场景，记下进度让音乐接着放。
     private static float musicTime;
     private AudioSource music;
+    private float musicVolume;
 
     private Rigidbody2D playerBody;
     private Vector2 spawn;
@@ -38,7 +39,13 @@ public class GameManager : MonoBehaviour
     {
         Current = this;
         music = GetComponent<AudioSource>();
-        if (music && music.clip && musicTime < music.clip.length) music.time = musicTime;
+        if (music)
+        {
+            if (music.clip && musicTime < music.clip.length) music.time = musicTime;
+            musicVolume = music.volume;
+            music.ignoreListenerVolume = true;
+            music.volume = musicVolume * GameSettings.Music;
+        }
         Player = FindAnyObjectByType<PlayerController>();
         playerBody = Player.GetComponent<Rigidbody2D>();
         Phase = FindAnyObjectByType<PhaseManager>();
@@ -68,7 +75,9 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
-        if (music && music.isPlaying) musicTime = music.time;
+        if (!music || !music.isPlaying) return;
+        musicTime = music.time;
+        music.volume = musicVolume * GameSettings.Music;
     }
 
     private void FixedUpdate()

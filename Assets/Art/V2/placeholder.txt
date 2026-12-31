@@ -297,3 +297,4 @@ ad5428851f96ee113327eefd7be6b1bf9b6f0905  Mechanisms/Spikes_School.png
 47a6ed713203f733889af10d2a697ea3f5b37e3a  Mechanisms/UVLamp_Rotating.png
 b379030536bc64423a375ddb250290d2d7c91762  Mechanisms/UVLamp_Wall.png
 0ea4798db8a77adbc785ab427adafb074ce64036  UI/Clue_Paper.png
+75d4ea6c6f3c80df25c2bef81dbc488d42987cbf  UI/Codex_Page.png

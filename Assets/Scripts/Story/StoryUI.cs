@@ -13,13 +13,13 @@ public class StoryUI : MonoBehaviour
     [SerializeField] private AudioSource voice;
     [SerializeField] private AudioClip pageSound;
 
-    private Text subtitle, prompt, hint, clueText;
+    private Text subtitle, prompt, hint, note, clueText;
     private Image promptBack;
     private GameObject cluePanel;
     private Image fade;
     private RectTransform canvasRect;
     private Transform promptTarget;
-    private float subtitleLeft, hintLeft;
+    private float subtitleLeft, hintLeft, noteLeft;
     private Color fadeGoal = Color.clear;
     private float fadeSpeed = 4f;
     private GameManager manager;
@@ -58,6 +58,8 @@ public class StoryUI : MonoBehaviour
         subtitleLeft = seconds;
         if (!clip || !voice) return;
         voice.clip = clip;
+        voice.volume = GameSettings.Voice;
+        voice.ignoreListenerVolume = true; // 配音有自己的音量
         voice.Play();
     }
 
@@ -65,6 +67,13 @@ public class StoryUI : MonoBehaviour
     {
         hint.text = text;
         hintLeft = seconds;
+    }
+
+    /// <summary>右上角的小提示，不打断操作提示。</summary>
+    public void ShowNote(string text, float seconds)
+    {
+        note.text = text;
+        noteLeft = seconds;
     }
 
     public void ShowPrompt(string text, Transform target)
@@ -83,7 +92,7 @@ public class StoryUI : MonoBehaviour
     {
         clueText.text = text;
         cluePanel.SetActive(true);
-        if (pageSound) voice.PlayOneShot(pageSound);
+        if (manager) manager.PlayClip(pageSound);
     }
 
     public void HideClue() => cluePanel.SetActive(false);
@@ -126,6 +135,8 @@ public class StoryUI : MonoBehaviour
         hintLeft -= Time.deltaTime;
         subtitle.enabled = subtitleLeft > 0f;
         hint.enabled = hintLeft > 0f;
+        noteLeft -= Time.unscaledDeltaTime;
+        note.enabled = noteLeft > 0f;
     }
 
     private void LateUpdate()
@@ -153,6 +164,7 @@ public class StoryUI : MonoBehaviour
 
         subtitle = MakeText("Subtitle", canvasRect, 40, new Vector2(0.5f, 0f), new Vector2(0f, 110f), new Vector2(1500f, 120f));
         hint = MakeText("Hint", canvasRect, 38, new Vector2(0.5f, 1f), new Vector2(0f, -170f), new Vector2(1500f, 120f));
+        note = MakeText("Note", canvasRect, 28, new Vector2(1f, 1f), new Vector2(-190f, -60f), new Vector2(320f, 50f));
         promptBack = MakeImage("PromptBack", canvasRect, new Color(0.05f, 0.05f, 0.06f, 0.72f)); // 浅色背景上也看得清
         prompt = MakeText("Prompt", canvasRect, 32, Vector2.zero, Vector2.zero, new Vector2(500f, 60f));
 

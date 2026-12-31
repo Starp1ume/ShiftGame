@@ -40,6 +40,16 @@ public class Mimic : MonoBehaviour, IMimicTerrain
         return false;
     }
 
+    /// <summary>主角附近有没有已经现形、会抓人的伪人。</summary>
+    public static bool AnyThreat(Vector2 point, float distance)
+    {
+        foreach (Mimic mimic in All)
+        {
+            if (mimic.spec.kind != MimicKind.Follower && mimic.memory.Exposed && Vector2.Distance(point, new Vector2(mimic.memory.x, mimic.memory.y)) <= distance) return true;
+        }
+        return false;
+    }
+
     /// <summary>有没有伪人的脚踩在给定范围里。</summary>
     public static bool AnyStanding(Func<Vector2, bool> area)
     {
@@ -100,9 +110,11 @@ public class Mimic : MonoBehaviour, IMimicTerrain
         }
 
         MimicState before = memory.state;
+        bool exposed = memory.Exposed;
         MimicBrain.Step(ref memory, active, home.x + patrolLeft, home.x + patrolRight, senses, Time.fixedDeltaTime, this);
 
         if (memory.state != before) PlayStateSound(memory.state);
+        if (memory.Exposed && !exposed) Record();
         if (MimicBrain.Slams(memory, active)) WeakWall.Shake(memory.x - active.strikeRange, memory.x + active.strikeRange);
         if (MimicBrain.Catches(memory, active, player.x, player.y)) manager.Kill(DeathCause.Caught);
     }
@@ -110,6 +122,13 @@ public class Mimic : MonoBehaviour, IMimicTerrain
     public bool InsideGround(Vector2 point) => Physics2D.OverlapPoint(point, groundLayer);
 
     public void PlayTell() => Sound(tell);
+
+    // 第一次看到它现形，图鉴就多一页。
+    private void Record()
+    {
+        MimicKind kind = spec.kind == MimicKind.ZeroClimb ? MimicKind.Zero : spec.kind;
+        if (kind != MimicKind.Follower && SaveData.Meet(kind) && StoryUI.Current) StoryUI.Current.ShowNote("图鉴已更新", 3f);
+    }
 
     private void PlayStateSound(MimicState state)
     {
