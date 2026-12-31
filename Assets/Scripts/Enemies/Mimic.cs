@@ -132,9 +132,9 @@ public class Mimic : MonoBehaviour, IMimicTerrain
         if (clip && speaker) speaker.PlayOneShot(clip);
     }
 
-    bool IMimicTerrain.FindGround(float x, float feetY, out float groundY)
+    bool IMimicTerrain.FindGround(float x, float feetY, float above, out float groundY)
     {
-        RaycastHit2D hit = Physics2D.Raycast(new Vector2(x, feetY + 1.2f), Vector2.down, 2.4f, groundLayer);
+        RaycastHit2D hit = Physics2D.Raycast(new Vector2(x, feetY + above), Vector2.down, above + 1.2f, groundLayer);
         groundY = hit.point.y;
         return hit && hit.distance > 0f; // 起点在墙里时距离为 0
     }

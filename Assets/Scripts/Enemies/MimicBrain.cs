@@ -73,8 +73,8 @@ public struct MimicMemory
 /// <summary>伪人对地形的两种询问，游戏里用物理射线，求解器里用格子。</summary>
 public interface IMimicTerrain
 {
-    /// <summary>在 x 处找落脚点，高度差不超过 1.2 格；没有就返回 false。</summary>
-    bool FindGround(float x, float feetY, out float groundY);
+    /// <summary>从脚底上方 above 处往下找落脚点，最低到脚底下 1.2 格；起点在墙里或没有地面就返回 false。</summary>
+    bool FindGround(float x, float feetY, float above, out float groundY);
 
     /// <summary>从 (x, y) 向 direction 方向，碰到墙之前最多能走多远。</summary>
     float FreeDistance(float x, float y, int direction, float max);
@@ -109,7 +109,12 @@ public static class MimicBrain
                 }
                 else if (s.walkSpeed > 0f && maxX > minX)
                 {
-                    if (!Walk(ref m, s.walkSpeed * dt, minX, maxX, terrain)) m.facing = -m.facing;
+                    if (!Walk(ref m, s.walkSpeed * dt, minX, maxX, terrain))
+                    {
+                        // 两边都走不动时原地站着，不来回转身。
+                        m.facing = -m.facing;
+                        if (!Walk(ref m, s.walkSpeed * dt, minX, maxX, terrain)) m.facing = -m.facing;
+                    }
                 }
                 break;
 
@@ -206,7 +211,9 @@ public static class MimicBrain
     private static bool Walk(ref MimicMemory m, float step, float minX, float maxX, IMimicTerrain terrain)
     {
         float x = m.x + step * m.facing;
-        if (x < minX || x > maxX || !terrain.FindGround(x, m.y, out float ground)) return false;
+        if (x < minX || x > maxX) return false;
+        // 先按能上一级台阶找；切换世界后头顶可能多出一块矮平台，这时从低处找，继续从下面走过去。
+        if (!terrain.FindGround(x, m.y, 1.2f, out float ground) && !terrain.FindGround(x, m.y, 0.5f, out ground)) return false;
         m.x = x;
         m.y = ground;
         return true;

@@ -137,8 +137,17 @@ public class PlayerAnimatorV2 : MonoBehaviour
     }
 
     private void OnJumped() => Begin("JumpStart", false);
-    private void OnShift(WorldPhase phase) => Begin("Shift", false);
-    private void OnShiftFail() => Begin("ShiftFail", false);
+    // 这两个是站姿，只在地面站定时播放；跑动、空中和坠落时靠画面闪色和声音提示。
+    private void OnShift(WorldPhase phase)
+    {
+        if (player.IsOnGround && player.PlungeSpeed <= 0f) Begin("Shift", true);
+    }
+
+    private void OnShiftFail()
+    {
+        if (player.IsOnGround && player.PlungeSpeed <= 0f) Begin("ShiftFail", true);
+    }
+
     private void OnLanded(float height) => Begin(height > hardLandHeight ? "LandHard" : "LandSoft", true);
 
     private void OnDied(Vector2 position)

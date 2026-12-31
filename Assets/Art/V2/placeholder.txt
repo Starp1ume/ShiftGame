@@ -2,7 +2,7 @@
 e1ea882f78202f2152d4b7cf6fc775a36a4a0a70  Ch1_Forest/Cold/Front.png
 f94868e449b081a127321a1222a760d3277821aa  Ch1_Forest/Cold/Mid.png
 db2ac38b07d7209b7feb40c688b380a908b2d970  Ch1_Forest/Cold/Near.png
-ae00039292e8160a3a05f531469f022812efda24  Ch1_Forest/Cold/Props.png
+721866f3b68b3f24d6594817d69fa4cd1fd5fe42  Ch1_Forest/Cold/Props.png
 c20832d96d8fab059d7516aba0cc3f4ff4e6ceeb  Ch1_Forest/Cold/Sky.png
 b4bebb71193276b473963caac8c98b94c9199bd9  Ch1_Forest/Cold/Tileset.png
 9fa77aef7df0cb2c1f3c0ef0521b570122115e09  Ch1_Forest/Cold/Tileset_Plank.png
@@ -11,7 +11,7 @@ a67bdec8ece55dfe05a427b156abc09a0c921012  Ch1_Forest/Warm/Far.png
 401ef51443fe73877384c8636cb010be0be248e1  Ch1_Forest/Warm/Front.png
 32f06cb34cc11d8ebcd14883d729d6c82dfae04e  Ch1_Forest/Warm/Mid.png
 047014d4d40e4503b845b0e9c073deb0d5cb529f  Ch1_Forest/Warm/Near.png
-267b91bf60381cdd8a48813598124fd5bba0fdf6  Ch1_Forest/Warm/Props.png
+1b2a980d7a0d70db079dfccc4081a3588f4ba0d5  Ch1_Forest/Warm/Props.png
 252128d865a53b0b110c6cf808c4500634b9bbff  Ch1_Forest/Warm/Sky.png
 d55c77b2d9b8843667828967922932234c40b151  Ch1_Forest/Warm/Tileset.png
 62484b092d87ea61b6453f4bd231093c83a47de3  Ch1_Forest/Warm/Tileset_Plank.png
@@ -34,7 +34,7 @@ b1e6bdd65fb938dd48bee8cea7bd20865a333c12  Ch2_City/Warm/Front.png
 f6330afaa74797f73af777f84c75a3ab61b7ff83  Ch2_City/Warm/Tileset_Concrete.png
 fe2159bf5893aeb40f919870370df0dd60b0435a  Ch5_Lab/Cold/Tileset.png
 1199e31fc1ff2f1ca12ee3ac2decee09bd34ceea  Ch5_Lab/Warm/Tileset.png
-729803db0c22732e00d1ba38190c8ab57cfd4565  Ch5_Shaft/Arm.png
+3b919b3c8dcea2183f8b70d43843913ca5b74597  Ch5_Shaft/Arm.png
 a18553e487653c9e5a7d081023561e064a70284b  Ch5_Shaft/Back_Cold.png
 816393181fed00affc7e8aee5add0cad1fbdf439  Ch5_Shaft/Back_Warm.png
 69db1ece8834a56ea68a80dbfc6d7e69bbbbbf87  Ch5_Shaft/Halo.png
@@ -99,10 +99,10 @@ e614031d2a41f2ad3876881dbea40ad2c530a083  Characters/Tendril/Reveal_A.png
 ec2534d7277a72df79610f405bb1c9ab935827e3  Characters/Tendril/Reveal_B.png
 6e845749c368196b313a1a951c3c75cb685a5fac  Characters/Tendril/Tell_A.png
 22de8cb5e115f4191ac6c84cbeecac9459c0e358  Characters/Tendril/Tell_B.png
-29adc73ea81727ae0992f5dfe84a8a3e9565b43b  Greybox/ExitGlow.png
+960360be88ebcadaa90080729504062f034ed7e4  Greybox/ExitGlow.png
 fe400d8cd56edd98d35e805f2d58dd533f8345dc  Greybox/White.png
 cd92e923f9dfdb19971d4cab777ee28a40345e6a  Mechanisms/Checkpoint_Ch1.png
 1148726ea9d4fb8a7dc519256ffab7d2e6953e77  Mechanisms/Checkpoint_Ch2.png
 cd92e923f9dfdb19971d4cab777ee28a40345e6a  Mechanisms/Checkpoint_Ch5.png
 b3378be0f02822975add25861b807b1ab5119a85  Mechanisms/Spikes_City.png
-58ff1b2b8dd218b81b9028c87fba8ec24ac14b09  UI/Clue_Paper.png
+0ea4798db8a77adbc785ab427adafb074ce64036  UI/Clue_Paper.png

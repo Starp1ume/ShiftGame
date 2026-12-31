@@ -69,7 +69,7 @@ public class WorldTiles : MonoBehaviour
         for (int i = 0; i < tiles.Length; i++)
         {
             tileAssets[i] = ScriptableObject.CreateInstance<Tile>();
-            tileAssets[i].sprite = tiles[i];
+            tileAssets[i].sprite = WithoutBleeding(tiles[i]);
             tileAssets[i].colliderType = Tile.ColliderType.None;
         }
 
@@ -83,6 +83,16 @@ public class WorldTiles : MonoBehaviour
             next++;
         }
         map.SetTiles(positions, chosen);
+    }
+
+    // 线性过滤的瓦片图会采到相邻切片的颜色，接缝处出现细线。四边各收 1 像素，显示大小不变。
+    private static Sprite WithoutBleeding(Sprite source)
+    {
+        if (!source || source.texture.filterMode == FilterMode.Point) return source;
+        Rect r = source.rect;
+        float unitsWide = r.width / source.pixelsPerUnit;
+        return Sprite.Create(source.texture, new Rect(r.x + 1f, r.y + 1f, r.width - 2f, r.height - 2f),
+            new Vector2(0.5f, 0.5f), (r.width - 2f) / unitsWide, 0, SpriteMeshType.FullRect);
     }
 
     private bool Has(int x, int y) => cells.Contains(new Vector2Int(x, y));

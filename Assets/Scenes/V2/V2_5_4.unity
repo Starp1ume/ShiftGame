@@ -849,7 +849,7 @@ Transform:
   m_GameObject: {fileID: 100079}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 9, y: -99, z: 0}
+  m_LocalPosition: {x: 2.5, y: -99, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3665,7 +3665,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 4, y: 214}
+  m_Size: {x: 3, y: 214}
   m_EdgeRadius: 0
 --- !u!114 &100082
 MonoBehaviour:
@@ -3681,7 +3681,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StoryTrigger
   lines:
   - text: "\u9694\u677F\u53EA\u5728\u4E00\u4E2A\u4E16\u754C\u91CC\u5B58\u5728\u3002Shift \u5207\u6362\uFF0CA / D \u79FB\u52A8"
-    seconds: 7
+    seconds: 4
     voice: {fileID: 0}
   asHint: 1
   world: 0

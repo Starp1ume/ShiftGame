@@ -33,7 +33,10 @@ public class TentacleView : MonoBehaviour
             if (!pieces[i].enabled) continue;
             pieces[i].sprite = i == 0 ? tip : segments[i % segments.Length];
             pieces[i].flipX = m.facing < 0;
-            pieces[i].transform.position = new Vector3(m.x + m.facing * (front - 0.5f), m.y, 0f);
+            // 最后一节压短到身体为止，不从背后露出来。
+            float length = Mathf.Min(1f, front);
+            pieces[i].transform.localScale = new Vector3(length, 1f, 1f);
+            pieces[i].transform.position = new Vector3(m.x + m.facing * (front - 0.5f * length), m.y, 0f);
         }
     }
 }
