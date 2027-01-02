@@ -96,7 +96,7 @@ public class WorldTiles : MonoBehaviour
     }
 
     private static readonly int[] Fill = { 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 22, 23 };
-    private static readonly float[] DepthShade = { 1f, 0.8f, 0.5f, 0.3f };
+    private static readonly float[] DepthShade = { 1f, 0.85f, 0.65f, 0.5f };
 
     /// <summary>
     /// 地面按 0 1 2 3 3 2 1 0 来回镜像铺，接缝两边总是同一列像素；下面的土层越深越暗。

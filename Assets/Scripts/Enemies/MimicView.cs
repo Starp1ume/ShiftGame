@@ -11,7 +11,8 @@ public class MimicView : MonoBehaviour
     [SerializeField] private float tellInterval = 4f; // 每隔几秒露一次破绽
 
     private const int PoseCount = 8, BodyOrder = 4, HiddenOrder = -1;
-    private float tellLeft, shownY, lastX, stateTime, still;
+    private const float HangLift = -0.5f; // 顶板下面只有 0.9 格，往下放一点才看得到脸
+    private float tellLeft, shownY, lastX, stateTime, still, lift;
     private MimicState lastState;
     private int pose;
 
@@ -24,7 +25,7 @@ public class MimicView : MonoBehaviour
         shownY = owner.Memory.y;
         lastX = owner.Memory.x;
         lastState = owner.Memory.state;
-        stateTime = still = 0f;
+        stateTime = still = lift = 0f;
         body.Renderer.color = Color.white;
         body.Renderer.enabled = Kind != MimicKind.Zero && Kind != MimicKind.ZeroClimb;
     }
@@ -40,11 +41,15 @@ public class MimicView : MonoBehaviour
         shownY = follows ? m.y : Mathf.MoveTowards(shownY, m.y, (Kind == MimicKind.Zero ? 12f : 6f) * Time.deltaTime);
         float moved = Mathf.Abs(m.x - lastX);
         still = moved > 0.001f ? 0f : still + Time.deltaTime;
-        transform.position = new Vector3(m.x, shownY, transform.position.z);
+        // 攀附者吊着的时候手脚伸进顶板里：画面往下放一截，伸进顶板的部分画到后面去。
+        bool hanging = Kind == MimicKind.Climber && (m.state == MimicState.Return || m.state == MimicState.Hunt || m.state == MimicState.Windup);
+        float raised = hanging ? Mathf.Clamp01((m.y - m.aimY) / owner.Spec.strikeRange) : 0f;
+        lift = Mathf.MoveTowards(lift, raised * HangLift, 8f * Time.deltaTime);
+        transform.position = new Vector3(m.x, shownY + lift, transform.position.z);
         body.Renderer.flipX = m.facing < 0;
 
         // 伪装时它站的地方在另一个世界可能是墙，画到墙后面去。
-        bool behindWall = m.state == MimicState.Disguised && owner.InsideGround(new Vector2(m.x, m.y + 0.9f));
+        bool behindWall = raised > 0.3f || (m.state == MimicState.Disguised && owner.InsideGround(new Vector2(m.x, m.y + 0.9f)));
         body.Renderer.sortingOrder = behindWall ? HiddenOrder : BodyOrder;
 
         switch (Kind)

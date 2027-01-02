@@ -590,16 +590,10 @@ MonoBehaviour:
       zoom: 200
     truth:
       parts:
-      - sprite: {fileID: 2389995823644043064, guid: 072b77ef3a9bf603d5861ac5c409fb16, type: 3}
-        at: {x: -0.1, y: 0}
+      - sprite: {fileID: -7927297996427589584, guid: 563abbeef6f6bf5e350832d88049cc76, type: 3}
+        at: {x: -0.3, y: 0}
         turn: 0
-      - sprite: {fileID: -1532242938414612930, guid: 072b77ef3a9bf603d5861ac5c409fb16, type: 3}
-        at: {x: 0.9, y: 0}
-        turn: 0
-      - sprite: {fileID: 3203695860755933796, guid: 411eb6848994bd139140c0663d8cd2c2, type: 3}
-        at: {x: -1, y: 0}
-        turn: 0
-      zoom: 125
+      zoom: 150
   - title: "\u6A71\u7A97\u4EBA"
     kind: 2
     hiddenUntil: 
@@ -641,16 +635,16 @@ MonoBehaviour:
     truth:
       parts:
       - sprite: {fileID: 7501077862715804363, guid: 7bc149fbe54631937bc855ea72904418, type: 3}
-        at: {x: 0, y: 1.88}
+        at: {x: 0.1, y: 1.78}
         turn: 0
       - sprite: {fileID: 7501077862715804363, guid: 7bc149fbe54631937bc855ea72904418, type: 3}
-        at: {x: 0, y: 2.88}
+        at: {x: 0.1, y: 2.78}
         turn: 0
       - sprite: {fileID: 7256948269546855755, guid: d873dddc9039e8f8d9f8825d77e442b8, type: 3}
         at: {x: 0, y: 0}
         turn: 0
       - sprite: {fileID: 4055482158855735389, guid: 7bc149fbe54631937bc855ea72904418, type: 3}
-        at: {x: 0, y: 3.58}
+        at: {x: 0.1, y: 3.28}
         turn: 0
       zoom: 130
   - title: "\u81A8\u80C0\u8005"

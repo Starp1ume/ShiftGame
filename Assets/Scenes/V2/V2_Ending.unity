@@ -531,8 +531,8 @@ MonoBehaviour:
       loop: 0
       full: 0
       depth: 0.8
-      from: {x: -3, y: -3.6}
-      to: {x: -3, y: -3.6}
+      from: {x: -3, y: -4.05}
+      to: {x: -3, y: -4.05}
       scaleFrom: 2
       scaleTo: 2
       colorFrom: {r: 1, g: 1, b: 1, a: 1}
@@ -561,8 +561,8 @@ MonoBehaviour:
       loop: 1
       full: 0
       depth: 0.8
-      from: {x: -3, y: -3.6}
-      to: {x: 1.5, y: -3.6}
+      from: {x: -3, y: -4.05}
+      to: {x: 1.5, y: -4.05}
       scaleFrom: 2
       scaleTo: 2
       colorFrom: {r: 1, g: 1, b: 1, a: 1}
@@ -589,8 +589,8 @@ MonoBehaviour:
       loop: 0
       full: 0
       depth: 0.8
-      from: {x: 1.5, y: -3.6}
-      to: {x: 1.5, y: -3.6}
+      from: {x: 1.5, y: -4.05}
+      to: {x: 1.5, y: -4.05}
       scaleFrom: 2
       scaleTo: 2
       colorFrom: {r: 1, g: 1, b: 1, a: 1}
@@ -1570,10 +1570,10 @@ MonoBehaviour:
       loop: 1
       full: 0
       depth: 0.8
-      from: {x: -1.5, y: -3.8}
-      to: {x: -1.5, y: -3.8}
-      scaleFrom: 1.8
-      scaleTo: 1.8
+      from: {x: -1.5, y: -4.7}
+      to: {x: -1.5, y: -4.7}
+      scaleFrom: 1.9
+      scaleTo: 1.9
       colorFrom: {r: 1, g: 1, b: 1, a: 1}
       colorTo: {r: 1, g: 1, b: 1, a: 1}
       begin: 0
@@ -1604,10 +1604,10 @@ MonoBehaviour:
       loop: 0
       full: 0
       depth: 0.8
-      from: {x: -1.5, y: -3.8}
-      to: {x: -1.5, y: -3.8}
-      scaleFrom: 1.8
-      scaleTo: 1.8
+      from: {x: -1.5, y: -4.7}
+      to: {x: -1.5, y: -4.7}
+      scaleFrom: 1.9
+      scaleTo: 1.9
       colorFrom: {r: 1, g: 1, b: 1, a: 1}
       colorTo: {r: 1, g: 1, b: 1, a: 1}
       begin: 0.5
@@ -1634,10 +1634,10 @@ MonoBehaviour:
       loop: 1
       full: 0
       depth: 0.8
-      from: {x: 6, y: -3.8}
-      to: {x: 6, y: -3.8}
-      scaleFrom: 2
-      scaleTo: 2
+      from: {x: 6, y: -4.7}
+      to: {x: 6, y: -4.7}
+      scaleFrom: 2.1
+      scaleTo: 2.1
       colorFrom: {r: 1, g: 1, b: 1, a: 1}
       colorTo: {r: 1, g: 1, b: 1, a: 1}
       begin: 0
@@ -1668,10 +1668,10 @@ MonoBehaviour:
       loop: 0
       full: 0
       depth: 0.8
-      from: {x: 6, y: -3.8}
-      to: {x: 6, y: -3.8}
-      scaleFrom: 2
-      scaleTo: 2
+      from: {x: 6, y: -4.7}
+      to: {x: 6, y: -4.7}
+      scaleFrom: 2.1
+      scaleTo: 2.1
       colorFrom: {r: 1, g: 1, b: 1, a: 1}
       colorTo: {r: 1, g: 1, b: 1, a: 1}
       begin: 0.8
@@ -2012,28 +2012,28 @@ MonoBehaviour:
       flip: 0
       showFrom: 0.5
       showTo: 0
-    - name: "Idle"
+    - name: "Move"
       frames:
-      - {fileID: -461545008375134272, guid: 7d6ef41228ebcb057271744b200cb534, type: 3}
-      - {fileID: -6887424394716491761, guid: 7d6ef41228ebcb057271744b200cb534, type: 3}
-      - {fileID: -4879181855697218090, guid: 7d6ef41228ebcb057271744b200cb534, type: 3}
-      - {fileID: 8963200661567864202, guid: 7d6ef41228ebcb057271744b200cb534, type: 3}
-      - {fileID: 7064115577932775458, guid: 7d6ef41228ebcb057271744b200cb534, type: 3}
-      - {fileID: -5135652547002400764, guid: 7d6ef41228ebcb057271744b200cb534, type: 3}
-      - {fileID: 7489077397075827472, guid: 7d6ef41228ebcb057271744b200cb534, type: 3}
-      - {fileID: 3053244506292873991, guid: 7d6ef41228ebcb057271744b200cb534, type: 3}
-      - {fileID: -660686498764935264, guid: 7d6ef41228ebcb057271744b200cb534, type: 3}
-      - {fileID: -3362714584841332483, guid: 7d6ef41228ebcb057271744b200cb534, type: 3}
-      - {fileID: 3687797426229067239, guid: 7d6ef41228ebcb057271744b200cb534, type: 3}
-      - {fileID: 123310783058290616, guid: 7d6ef41228ebcb057271744b200cb534, type: 3}
+      - {fileID: -8606770811380036758, guid: 3c6b9e799dda1ecab68d79bd57d5fd00, type: 3}
+      - {fileID: -5461502875151312515, guid: 3c6b9e799dda1ecab68d79bd57d5fd00, type: 3}
+      - {fileID: 8280232881564948103, guid: 3c6b9e799dda1ecab68d79bd57d5fd00, type: 3}
+      - {fileID: -6423296902078610070, guid: 3c6b9e799dda1ecab68d79bd57d5fd00, type: 3}
+      - {fileID: -5274841109274616963, guid: 3c6b9e799dda1ecab68d79bd57d5fd00, type: 3}
+      - {fileID: 7928788133416656227, guid: 3c6b9e799dda1ecab68d79bd57d5fd00, type: 3}
+      - {fileID: -3266344900115241051, guid: 3c6b9e799dda1ecab68d79bd57d5fd00, type: 3}
+      - {fileID: 487187297991514506, guid: 3c6b9e799dda1ecab68d79bd57d5fd00, type: 3}
+      - {fileID: -6100820520988202817, guid: 3c6b9e799dda1ecab68d79bd57d5fd00, type: 3}
+      - {fileID: -7366651264835895888, guid: 3c6b9e799dda1ecab68d79bd57d5fd00, type: 3}
+      - {fileID: -215002647181672190, guid: 3c6b9e799dda1ecab68d79bd57d5fd00, type: 3}
+      - {fileID: -175928559862728340, guid: 3c6b9e799dda1ecab68d79bd57d5fd00, type: 3}
       fps: 10
       loop: 1
       full: 0
       depth: 0.8
-      from: {x: 4, y: -3.8}
-      to: {x: 4, y: -3.8}
-      scaleFrom: 1.5
-      scaleTo: 1.5
+      from: {x: 3.2, y: 1.5}
+      to: {x: 3.2, y: 1.5}
+      scaleFrom: 1.6
+      scaleTo: 1.6
       colorFrom: {r: 1, g: 1, b: 1, a: 1}
       colorTo: {r: 1, g: 1, b: 1, a: 1}
       begin: 0
@@ -2064,10 +2064,10 @@ MonoBehaviour:
       loop: 0
       full: 0
       depth: 0.8
-      from: {x: 4, y: -3.8}
-      to: {x: 4, y: -3.8}
-      scaleFrom: 1.5
-      scaleTo: 1.5
+      from: {x: 3.2, y: 1.5}
+      to: {x: 3.2, y: 1.5}
+      scaleFrom: 1.6
+      scaleTo: 1.6
       colorFrom: {r: 1, g: 1, b: 1, a: 1}
       colorTo: {r: 1, g: 1, b: 1, a: 1}
       begin: 0.8
