@@ -626,7 +626,7 @@ MonoBehaviour:
       fps: 0
       loop: 0
       full: 1
-      depth: 0.5
+      depth: 0
       from: {x: 0, y: 0}
       to: {x: 0, y: 0}
       scaleFrom: 1
@@ -681,7 +681,7 @@ MonoBehaviour:
       fps: 0
       loop: 0
       full: 1
-      depth: 0.5
+      depth: 0
       from: {x: 0, y: 0}
       to: {x: 0, y: 0}
       scaleFrom: 1
@@ -774,7 +774,7 @@ MonoBehaviour:
       fps: 0
       loop: 0
       full: 1
-      depth: 0.5
+      depth: 0
       from: {x: 0, y: 0}
       to: {x: 0, y: 0}
       scaleFrom: 1
@@ -909,7 +909,7 @@ MonoBehaviour:
       fps: 0
       loop: 0
       full: 1
-      depth: 0.5
+      depth: 0
       from: {x: 0, y: 0}
       to: {x: 0, y: 0}
       scaleFrom: 1
@@ -1488,7 +1488,7 @@ MonoBehaviour:
       fps: 0
       loop: 0
       full: 1
-      depth: 0.5
+      depth: 0
       from: {x: 0, y: 0}
       to: {x: 0, y: 0}
       scaleFrom: 1
@@ -1686,7 +1686,7 @@ MonoBehaviour:
       fps: 0
       loop: 0
       full: 1
-      depth: 0.5
+      depth: 0
       from: {x: 0, y: 0}
       to: {x: 0, y: 0}
       scaleFrom: 1
@@ -1884,7 +1884,7 @@ MonoBehaviour:
       fps: 0
       loop: 0
       full: 1
-      depth: 0.5
+      depth: 0
       from: {x: 0, y: 0}
       to: {x: 0, y: 0}
       scaleFrom: 1
@@ -2082,7 +2082,7 @@ MonoBehaviour:
       fps: 0
       loop: 0
       full: 1
-      depth: 0.5
+      depth: 0
       from: {x: 0, y: 0}
       to: {x: 0, y: 0}
       scaleFrom: 1
@@ -2222,7 +2222,7 @@ MonoBehaviour:
       fps: 0
       loop: 0
       full: 1
-      depth: 0.5
+      depth: 0
       from: {x: 0, y: 0}
       to: {x: 0, y: 0}
       scaleFrom: 1
@@ -2311,7 +2311,7 @@ MonoBehaviour:
       fps: 0
       loop: 0
       full: 1
-      depth: 0.5
+      depth: 0
       from: {x: 0, y: 0}
       to: {x: 0, y: 0}
       scaleFrom: 1
@@ -2400,7 +2400,7 @@ MonoBehaviour:
       fps: 0
       loop: 0
       full: 1
-      depth: 0.5
+      depth: 0
       from: {x: 0, y: 0}
       to: {x: 0, y: 0}
       scaleFrom: 1

@@ -2742,6 +2742,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9d3cf725bdc4855959befd8c65e3d3d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraBackdrop
+  factor: 0.05
 --- !u!212 &100024
 SpriteRenderer:
   serializedVersion: 3
@@ -2887,7 +2888,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55c1dee4ae6661fcee4374f31f629968, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  factor: 0.2
+  factor: 0.22
 --- !u!212 &100032
 SpriteRenderer:
   serializedVersion: 3
@@ -3075,6 +3076,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   surface: 1
+  strips: 1
 --- !u!212 &100043
 SpriteRenderer:
   serializedVersion: 3
@@ -3434,6 +3436,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   surface: 1
+  strips: 1
 --- !u!212 &100058
 SpriteRenderer:
   serializedVersion: 3
@@ -4354,6 +4357,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9d3cf725bdc4855959befd8c65e3d3d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraBackdrop
+  factor: 0.05
 --- !u!212 &100096
 SpriteRenderer:
   serializedVersion: 3
@@ -4499,7 +4503,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55c1dee4ae6661fcee4374f31f629968, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  factor: 0.2
+  factor: 0.22
 --- !u!212 &100104
 SpriteRenderer:
   serializedVersion: 3
@@ -4687,6 +4691,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   surface: 1
+  strips: 1
 --- !u!212 &100115
 SpriteRenderer:
   serializedVersion: 3
@@ -5046,6 +5051,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   surface: 1
+  strips: 1
 --- !u!212 &100130
 SpriteRenderer:
   serializedVersion: 3
@@ -6660,7 +6666,7 @@ SpriteRenderer:
   m_SortingOrder: -2
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 7fa80e513bf7a38072457b500a53dbe8, type: 3}
-  m_Color: {r: 0.16, g: 0.18, b: 0.21, a: 0.72}
+  m_Color: {r: 0.1, g: 0.12, b: 0.15, a: 0.5}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 2

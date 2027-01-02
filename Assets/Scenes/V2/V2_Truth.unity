@@ -526,7 +526,7 @@ MonoBehaviour:
       fps: 0
       loop: 0
       full: 1
-      depth: 0.5
+      depth: 0
       from: {x: 0, y: 0}
       to: {x: 0, y: 0}
       scaleFrom: 1
@@ -567,25 +567,6 @@ MonoBehaviour:
       loop: 0
       full: 1
       depth: 0.35
-      from: {x: 0, y: 0}
-      to: {x: 0, y: 0}
-      scaleFrom: 1
-      scaleTo: 1
-      colorFrom: {r: 1, g: 1, b: 1, a: 1}
-      colorTo: {r: 1, g: 1, b: 1, a: 1}
-      begin: 0
-      end: 0
-      repeats: 1
-      flip: 0
-      showFrom: 0
-      showTo: 0
-    - name: "Mid"
-      frames:
-      - {fileID: 21300000, guid: 1a61fcf6fb54aaf08e9ef104a4e6f1f5, type: 3}
-      fps: 0
-      loop: 0
-      full: 1
-      depth: 1
       from: {x: 0, y: 0}
       to: {x: 0, y: 0}
       scaleFrom: 1
@@ -678,7 +659,7 @@ MonoBehaviour:
       fps: 0
       loop: 0
       full: 1
-      depth: 0.5
+      depth: 0
       from: {x: 0, y: 0}
       to: {x: 0, y: 0}
       scaleFrom: 1
@@ -832,7 +813,7 @@ MonoBehaviour:
       fps: 0
       loop: 0
       full: 1
-      depth: 0.5
+      depth: 0
       from: {x: 0, y: 0}
       to: {x: 0, y: 0}
       scaleFrom: 1
@@ -887,7 +868,7 @@ MonoBehaviour:
       fps: 0
       loop: 0
       full: 1
-      depth: 0.5
+      depth: 0
       from: {x: 0, y: 0}
       to: {x: 0, y: 0}
       scaleFrom: 1
@@ -1235,7 +1216,7 @@ MonoBehaviour:
       fps: 0
       loop: 0
       full: 1
-      depth: 0.5
+      depth: 0
       from: {x: 0, y: 0}
       to: {x: 0, y: 0}
       scaleFrom: 1

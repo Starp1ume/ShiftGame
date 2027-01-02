@@ -2525,6 +2525,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9d3cf725bdc4855959befd8c65e3d3d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraBackdrop
+  factor: 0.05
 --- !u!212 &100024
 SpriteRenderer:
   serializedVersion: 3
@@ -2597,7 +2598,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55c1dee4ae6661fcee4374f31f629968, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  factor: 0.05
+  factor: 0.1
 --- !u!212 &100028
 SpriteRenderer:
   serializedVersion: 3
@@ -2670,7 +2671,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55c1dee4ae6661fcee4374f31f629968, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  factor: 0.2
+  factor: 0.22
 --- !u!212 &100032
 SpriteRenderer:
   serializedVersion: 3
@@ -2858,6 +2859,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   surface: 1
+  strips: 1
 --- !u!212 &100043
 SpriteRenderer:
   serializedVersion: 3
@@ -3323,6 +3325,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   surface: 1
+  strips: 1
 --- !u!212 &100062
 SpriteRenderer:
   serializedVersion: 3
@@ -4243,6 +4246,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9d3cf725bdc4855959befd8c65e3d3d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraBackdrop
+  factor: 0.05
 --- !u!212 &100100
 SpriteRenderer:
   serializedVersion: 3
@@ -4315,7 +4319,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55c1dee4ae6661fcee4374f31f629968, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  factor: 0.05
+  factor: 0.1
 --- !u!212 &100104
 SpriteRenderer:
   serializedVersion: 3
@@ -4388,7 +4392,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55c1dee4ae6661fcee4374f31f629968, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  factor: 0.2
+  factor: 0.22
 --- !u!212 &100108
 SpriteRenderer:
   serializedVersion: 3
@@ -4576,6 +4580,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   surface: 1
+  strips: 1
 --- !u!212 &100119
 SpriteRenderer:
   serializedVersion: 3
@@ -5041,6 +5046,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   surface: 1
+  strips: 1
 --- !u!212 &100138
 SpriteRenderer:
   serializedVersion: 3

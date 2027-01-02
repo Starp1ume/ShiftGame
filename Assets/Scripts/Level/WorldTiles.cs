@@ -12,6 +12,7 @@ public class WorldTiles : MonoBehaviour
     [SerializeField] private Sprite[] tiles;
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private GroundSurface surface; // 新版主角的脚步声用
+    [SerializeField] private bool strips; // 新版地块：0–3 号是连着画的一条地面，其余是土层
 
     public GroundSurface Surface => surface;
 
@@ -68,6 +69,12 @@ public class WorldTiles : MonoBehaviour
         mapRenderer.sortingLayerID = sample.sortingLayerID;
         mapRenderer.sortingOrder = sample.sortingOrder;
 
+        if (strips)
+        {
+            BuildStrips(map);
+            return;
+        }
+
         var tileAssets = new Tile[tiles.Length];
         for (int i = 0; i < tiles.Length; i++)
         {
@@ -86,6 +93,52 @@ public class WorldTiles : MonoBehaviour
             next++;
         }
         map.SetTiles(positions, chosen);
+    }
+
+    private static readonly int[] Fill = { 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 22, 23 };
+    private static readonly float[] DepthShade = { 1f, 0.8f, 0.5f, 0.3f };
+
+    /// <summary>
+    /// 地面按 0 1 2 3 3 2 1 0 来回镜像铺，接缝两边总是同一列像素；下面的土层越深越暗。
+    /// </summary>
+    private void BuildStrips(Tilemap map)
+    {
+        var sprites = new Sprite[tiles.Length];
+        for (int i = 0; i < tiles.Length; i++) sprites[i] = WithoutBleeding(tiles[i]);
+
+        var made = new Dictionary<(int index, bool flip, int depth), Tile>();
+        foreach (Vector2Int cell in cells)
+        {
+            int depth = 0;
+            while (depth < DepthShade.Length - 1 && Has(cell.x, cell.y + depth + 1)) depth++;
+
+            int index;
+            bool flip;
+            if (depth == 0)
+            {
+                int step = (cell.x + cell.y * 3) & 7;
+                flip = step > 3;
+                index = flip ? 7 - step : step;
+            }
+            else
+            {
+                int variant = ((cell.x * 73856093) ^ (cell.y * 19349663)) & 0x7fffffff;
+                flip = (variant / Fill.Length & 1) == 1;
+                index = Fill[variant % Fill.Length];
+            }
+
+            if (!made.TryGetValue((index, flip, depth), out Tile tile))
+            {
+                float shade = DepthShade[depth];
+                tile = ScriptableObject.CreateInstance<Tile>();
+                tile.sprite = sprites[index];
+                tile.color = new Color(shade, shade, shade, 1f);
+                tile.transform = Matrix4x4.Scale(new Vector3(flip ? -1f : 1f, 1f, 1f));
+                tile.colliderType = Tile.ColliderType.None;
+                made.Add((index, flip, depth), tile);
+            }
+            map.SetTile((Vector3Int)cell, tile);
+        }
     }
 
     // 线性过滤的瓦片图会采到相邻切片的颜色，接缝处出现细线。四边各收 1 像素，显示大小不变。

@@ -339,7 +339,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 142.5, y: -335.5, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.4, y: 0.4, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 100017}
@@ -1045,7 +1045,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 142.5, y: -335.5, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.4, y: 0.4, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 100096}
@@ -4850,7 +4850,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 2
-  m_Size: {x: 10, y: 697}
+  m_Size: {x: 32, y: 1742.5}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -4928,6 +4928,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9d3cf725bdc4855959befd8c65e3d3d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraBackdrop
+  factor: 0.05
 --- !u!212 &100027
 SpriteRenderer:
   serializedVersion: 3
@@ -5073,7 +5074,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55c1dee4ae6661fcee4374f31f629968, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  factor: 0.2
+  factor: 0.22
 --- !u!212 &100035
 SpriteRenderer:
   serializedVersion: 3
@@ -5188,6 +5189,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   surface: 4
+  strips: 1
 --- !u!212 &100042
 SpriteRenderer:
   serializedVersion: 3
@@ -6077,6 +6079,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   surface: 4
+  strips: 1
 --- !u!212 &100077
 SpriteRenderer:
   serializedVersion: 3
@@ -6661,7 +6664,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 2
-  m_Size: {x: 10, y: 697}
+  m_Size: {x: 32, y: 1742.5}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -6739,6 +6742,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9d3cf725bdc4855959befd8c65e3d3d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraBackdrop
+  factor: 0.05
 --- !u!212 &100106
 SpriteRenderer:
   serializedVersion: 3
@@ -6884,7 +6888,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55c1dee4ae6661fcee4374f31f629968, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
-  factor: 0.2
+  factor: 0.22
 --- !u!212 &100114
 SpriteRenderer:
   serializedVersion: 3
@@ -6999,6 +7003,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   surface: 4
+  strips: 1
 --- !u!212 &100121
 SpriteRenderer:
   serializedVersion: 3
@@ -7888,6 +7893,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   surface: 4
+  strips: 1
 --- !u!212 &100156
 SpriteRenderer:
   serializedVersion: 3
