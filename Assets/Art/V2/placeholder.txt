@@ -1,5 +1,7 @@
 b9fda0695ca6c42186d3c477c45ef24acc6b4412  Ch2_City/Rooms/Ch2_Boutique_Cold.png
 fa489aaa73880817b2c6366984f07890cb6db34d  Ch2_City/Rooms/Ch2_Boutique_Warm.png
+f11bafb89dc02e35c5e037289b45e0d66408a94b  Ch2_City/Rooms/Ch2_Facade_Cold.png
+565bef6ecb0c5052aad2eb4f0e627ec5894c38ec  Ch2_City/Rooms/Ch2_Facade_Warm.png
 b836595fd8e4f15e4d2745e24759e44c9d8bb1bd  Ch2_City/Rooms/Ch2_MallHall_Cold.png
 8e446d34cef8c8eadb24633e4d2ad3dc7b8681e2  Ch2_City/Rooms/Ch2_MallHall_Warm.png
 f8278a8282cd8d009b7a77101fa707e72b3ac2cb  Ch4_School/Rooms/Ch4_Bunker_Cold.png

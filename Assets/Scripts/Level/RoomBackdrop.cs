@@ -24,18 +24,21 @@ public class RoomBackdrop : MonoBehaviour
     {
         Rect r = picture.rect;
         float scale = pictureHeight / (r.height * (1f - floor)); // 图里一个像素等于几格
-        float used = r.width * (right - left);
-        float skip = start * used;
+        // 取整到像素：小数误差会让裁剪框超出贴图一点点，Unity 会直接报错。
+        float edge = Mathf.Ceil(r.width * left), bottom = Mathf.Ceil(r.height * floor);
+        float used = Mathf.Floor(r.width * right) - edge;
+        float skip = Mathf.Floor(start * used);
+        float tall = Mathf.Min(Mathf.Floor(size.y / scale), r.height - bottom);
         bool flip = false;
         for (float x = 0f; x < size.x - 0.01f;)
         {
-            float width = Mathf.Min(used - skip, (size.x - x) / scale);
+            float width = Mathf.Min(used - skip, Mathf.Ceil((size.x - x) / scale));
             float from = flip ? used - skip - width : skip;
             var piece = new GameObject("Wall", typeof(SpriteRenderer)).GetComponent<SpriteRenderer>();
             piece.transform.SetParent(transform, false);
             piece.transform.localPosition = new Vector3(x, 0f, 0f);
             piece.transform.localScale = new Vector3(scale, scale, 1f);
-            piece.sprite = Sprite.Create(picture.texture, new Rect(r.x + r.width * left + from, r.y + r.height * floor, width, size.y / scale),
+            piece.sprite = Sprite.Create(picture.texture, new Rect(r.x + edge + from, r.y + bottom, width, tall),
                 new Vector2(flip ? 1f : 0f, 0f), 1f, 0, SpriteMeshType.FullRect);
             piece.flipX = flip;
             piece.color = tint;

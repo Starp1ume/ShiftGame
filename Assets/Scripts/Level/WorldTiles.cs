@@ -13,7 +13,7 @@ public class WorldTiles : MonoBehaviour
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private GroundSurface surface; // 新版主角的脚步声用
     [SerializeField] private bool strips; // 新版地块：0–3 号是连着画的一条地面，其余是土层
-    [SerializeField] private bool loose; // 放在地上的石头、木头：自己一整圈都有表皮，脚下的地面也照常有表皮
+    [SerializeField] private bool loose; // 立在地面上的墙、石头、木头：脚下的地面照常有表皮
 
     public GroundSurface Surface => surface;
 
@@ -141,7 +141,7 @@ public class WorldTiles : MonoBehaviour
     }
 
     private static readonly int[] Fill = { 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 22, 23 };
-    private static readonly float[] DepthShade = { 1f, 0.85f, 0.65f, 0.5f };
+    private static readonly float[] DepthShade = { 1f, 0.9f, 0.78f, 0.66f };
 
     /// <summary>
     /// 地面按 0 1 2 3 3 2 1 0 来回镜像铺，接缝两边总是同一列像素；下面的土层越深越暗。
@@ -155,7 +155,7 @@ public class WorldTiles : MonoBehaviour
         foreach (Vector2Int cell in cells)
         {
             int depth = 0;
-            while (depth < DepthShade.Length - 1 && Filled(cell.x, cell.y + depth + 1)) depth++;
+            while (depth < DepthShade.Length - 1 && Filled(cell.x, cell.y + depth + 1, true)) depth++;
             bool top = depth == 0;
             // 柱子、墙这种窄的地方离侧面近，不压得太暗。
             for (int side = 1; side < depth; side++)
@@ -202,11 +202,11 @@ public class WorldTiles : MonoBehaviour
             new Vector2(0.5f, 0.5f), (r.width - 2f) / unitsWide, 0, SpriteMeshType.FullRect);
     }
 
-    private bool Filled(int x, int y)
+    private bool Filled(int x, int y, bool above = false)
     {
         foreach (WorldTiles other in neighbours)
         {
-            if (other.strips && (other == this || !loose && !other.loose) && other.Has(x, y)) return true;
+            if (other.strips && (loose || !other.loose || !above) && other.Has(x, y)) return true;
         }
         return false;
     }
