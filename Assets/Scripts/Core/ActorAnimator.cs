@@ -14,6 +14,7 @@ public class ActorAnimator : MonoBehaviour
         public Sprite[] frames;
         public float fps;
         public bool loop;
+        public float stride; // 走路和跑步：一个循环前进几格，帧数跟着实际走过的距离走，脚不打滑；0 表示按 fps 播放
     }
 
     [SerializeField] private Clip[] clips;
@@ -23,6 +24,7 @@ public class ActorAnimator : MonoBehaviour
     private int current = -1;
     private float time;
     private bool scrubbing;
+    private Vector2 lastPosition;
 
     public SpriteRenderer Renderer => spriteRenderer ? spriteRenderer : spriteRenderer = GetComponent<SpriteRenderer>();
     public string Current => current < 0 ? "" : clips[current].name;
@@ -64,8 +66,16 @@ public class ActorAnimator : MonoBehaviour
 
     private void Update()
     {
+        Vector2 position = transform.position;
+        float moved = (position - lastPosition).magnitude;
+        lastPosition = position;
         if (current < 0 || scrubbing) return;
-        time += Time.deltaTime;
+
+        Clip clip = clips[current];
+        float step = Time.deltaTime;
+        // 被墙挡住时也慢慢动，不会定在半步上；传送时不跳帧。
+        if (clip.stride > 0f) step = Mathf.Clamp(moved / clip.stride * clip.frames.Length / clip.fps, step * 0.3f, step * 2.5f);
+        time += step;
         Show();
     }
 

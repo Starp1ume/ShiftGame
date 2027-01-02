@@ -8,7 +8,7 @@ public class NeckView : MonoBehaviour
     [SerializeField] private SpriteRenderer neck; // 平铺模式，图块竖直向上
     [SerializeField] private SpriteRenderer head;
 
-    private const float RestLength = 0.8f, MoveSpeed = 6f, BiteSpeed = 40f;
+    private const float RestLength = 0.8f, MoveSpeed = 6f, BiteSpeed = 40f, CollarOffset = 0.1f;
     private Vector2 shown; // 头相对颈根的位置
 
     private void LateUpdate()
@@ -30,7 +30,7 @@ public class NeckView : MonoBehaviour
         else if (m.state == MimicState.Windup) target = (Vector2.up - aim * 0.6f).normalized * RestLength;
         shown = Vector2.MoveTowards(shown, target, (biting ? BiteSpeed : MoveSpeed) * Time.deltaTime);
 
-        Vector2 from = new Vector2(m.x, m.y + MimicBrain.NeckBase);
+        Vector2 from = new Vector2(owner.Shown.x + CollarOffset * m.facing, owner.Shown.y + MimicBrain.NeckBase - 0.1f); // 从领口里伸出来
         float length = Mathf.Max(0.05f, shown.magnitude);
         Vector2 direction = shown / length;
         neck.size = new Vector2(neck.size.x, length);

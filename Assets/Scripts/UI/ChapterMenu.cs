@@ -19,9 +19,6 @@ public class ChapterMenu : MonoBehaviour
     [SerializeField] private Font font;
     [SerializeField] private AudioClip selectSound, confirmSound;
     [SerializeField] private string title = "ShiftGame";
-    [SerializeField, TextArea] private string subtitle;
-    [SerializeField] private string menuScene; // 只有结束画面填：按下后回到哪里
-    [Header("主菜单")]
     [SerializeField] private string firstScene;
     [SerializeField] private string[] chapters;
     [SerializeField] private Entry[] entries;
@@ -36,8 +33,7 @@ public class ChapterMenu : MonoBehaviour
     private void Start()
     {
         ui = new MenuUi(gameObject, font, selectSound, confirmSound, 0);
-        if (menuScene != "") BuildEnd();
-        else BuildMain();
+        BuildMain();
     }
 
     private void Update()
@@ -48,19 +44,10 @@ public class ChapterMenu : MonoBehaviour
         else Back();
     }
 
-    private void BuildEnd()
-    {
-        SaveData.Visit(SceneManager.GetActiveScene().name); // 图鉴的最后一页在通关后出现
-        RectTransform page = MakeTitle(200f);
-        ui.Text(page, subtitle, 32, new Vector2(0f, 60f), new Vector2(1500f, 120f)).color = MenuUi.Dim;
-        Button back = ui.Button(page, "回到主菜单", new Vector2(0f, -120f), new Vector2(520f, 70f), 36, () => SceneManager.LoadScene(menuScene));
-        page.gameObject.SetActive(true);
-        ui.Select(back.gameObject);
-    }
-
     private void BuildMain()
     {
-        RectTransform page = MakeTitle(300f);
+        RectTransform page = ui.Page("主页");
+        ui.Text(page, title, 96, new Vector2(0f, 300f), new Vector2(1600f, 140f));
         main = page.gameObject;
         settings = SettingsPage.Build(ui, Back, out firstSetting).gameObject;
         GameObject confirm = BuildConfirm(out GameObject cancel);
@@ -94,13 +81,6 @@ public class ChapterMenu : MonoBehaviour
         current = main;
         main.SetActive(true);
         ui.Select((canContinue ? resume : start).gameObject);
-    }
-
-    private RectTransform MakeTitle(float y)
-    {
-        RectTransform page = ui.Page("主页");
-        ui.Text(page, title, 96, new Vector2(0f, y), new Vector2(1600f, 140f));
-        return page;
     }
 
     private GameObject BuildConfirm(out GameObject cancel)

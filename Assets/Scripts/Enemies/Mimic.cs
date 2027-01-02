@@ -84,11 +84,17 @@ public class Mimic : MonoBehaviour, IMimicTerrain
     {
         active = SaveData.Assist ? spec.WithAssist() : spec;
         memory = new MimicMemory { x = home.x, y = home.y, facing = faceLeft ? -1 : 1 };
+        before = home;
         if (TryGetComponent(out MimicView view)) view.Snap();
     }
 
+    /// <summary>画面上的位置：在前后两个物理帧之间取中间值，走路不会一顿一顿。</summary>
+    public Vector2 Shown => Vector2.Lerp(before, new Vector2(memory.x, memory.y), (Time.time - Time.fixedTime) / Time.fixedDeltaTime);
+    private Vector2 before;
+
     private void FixedUpdate()
     {
+        before = new Vector2(memory.x, memory.y);
         if (manager.IsDead) return;
 
         Vector2 player = manager.Player.Body.position; // 主角轴心在脚底中点
@@ -109,11 +115,11 @@ public class Mimic : MonoBehaviour, IMimicTerrain
             senses.trailFeet = trail.y;
         }
 
-        MimicState before = memory.state;
+        MimicState last = memory.state;
         bool exposed = memory.Exposed;
         MimicBrain.Step(ref memory, active, home.x + patrolLeft, home.x + patrolRight, senses, Time.fixedDeltaTime, this);
 
-        if (memory.state != before) PlayStateSound(memory.state);
+        if (memory.state != last) PlayStateSound(memory.state);
         if (memory.Exposed && !exposed) Record();
         if (MimicBrain.Slams(memory, active)) WeakWall.Shake(memory.x - active.strikeRange, memory.x + active.strikeRange);
         if (MimicBrain.Catches(memory, active, player.x, player.y)) manager.Kill(DeathCause.Caught);

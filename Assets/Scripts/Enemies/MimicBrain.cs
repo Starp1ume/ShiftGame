@@ -35,7 +35,8 @@ public struct MimicSpec
     public float halfWidth, height; // 碰到就会被抓的身体范围
 
     // 所有伪人共用的规则
-    public const float RevealWarm = 1.5f, WarmDwell = 1f;
+    public const float RevealWarm = 1.5f, WarmDwell = 0.35f;
+    public const float NoticeStart = 1.5f, NoticeSpeed = 1f, NoticeMax = 4.5f, NoticeSight = 9f; // 暖色世界里待在它附近越久，它认出主角的距离越远
     public const float StillTime = 0.2f;     // 变形前先静止，这段时间碰到也不会死
     public const float LoseTime = 3f, Sight = 8f;
     public const float WarmDisguiseTime = 2f, DisguiseTime = 0.5f;
@@ -63,6 +64,7 @@ public struct MimicMemory
     public float reach;        // 扑咬已经前进的距离，触手或脖子的长度；零号穿墙的剩余距离
     public float aimX, aimY;   // 长颈的方向，聆听者和跟随者的目标，攀附者的地面高度
     public float burn;         // 被紫外灯照到的时间
+    public float notice;       // 主角在暖色世界里连续待在附近的时间，切到冷色就清零
     public bool wasWarm, started;
 
     public bool Exposed => state != MimicState.Disguised && state != MimicState.Disguise && state != MimicState.Burned;
@@ -101,6 +103,11 @@ public static class MimicBrain
     /// <summary>离出生点太远时先不动；零号一旦追起来就不停。</summary>
     public static bool Asleep(in MimicSpec s, float homeX, float playerX) => Math.Abs(homeX - playerX) > WakeDistance && s.kind != MimicKind.Zero && s.kind != MimicKind.ZeroClimb;
 
+    /// <summary>暖色世界的现形距离。</summary>
+    public static float WarmReach(in MimicMemory m) => Math.Min(MimicSpec.NoticeMax, MimicSpec.RevealWarm + Math.Max(0f, m.notice - MimicSpec.NoticeStart) * MimicSpec.NoticeSpeed);
+    /// <summary>它已经停下来盯着主角，再待下去就会现形。</summary>
+    public static bool Alert(in MimicMemory m) => m.state == MimicState.Disguised && m.notice >= MimicSpec.NoticeStart;
+
     private const float RevealHeight = 3.2f, StrikeHeight = 1.2f, SightHeight = 3.5f;
 
     public static void Step(ref MimicMemory m, in MimicSpec s, float minX, float maxX, in MimicSenses p, float dt, IMimicTerrain terrain)
@@ -115,6 +122,7 @@ public static class MimicBrain
 
         bool turnedWarm = p.warm && !m.wasWarm;
         m.wasWarm = p.warm;
+        if (!p.warm || turnedWarm) m.notice = 0f;
 
         switch (s.kind)
         {
@@ -140,8 +148,9 @@ public static class MimicBrain
         switch (m.state)
         {
             case MimicState.Disguised:
+                if (p.warm && s.revealCold > 0f && s.kind != MimicKind.Listener && distance <= MimicSpec.NoticeSight && height <= SightHeight) m.notice += dt;
                 bool near = s.kind != MimicKind.Listener && s.revealCold > 0f && (s.kind != MimicKind.Echo || m.started)
-                    && distance - (s.kind == MimicKind.GroupPhoto ? s.halfWidth : 0f) <= (p.warm ? MimicSpec.RevealWarm : s.revealCold)
+                    && distance - (s.kind == MimicKind.GroupPhoto ? s.halfWidth : 0f) <= (p.warm ? WarmReach(m) : s.revealCold)
                     && height <= (s.kind == MimicKind.LongNeck ? s.strikeRange + NeckBase : RevealHeight);
                 m.dwell = near ? m.dwell + dt : 0f;
                 if (near && (!p.warm || m.dwell >= MimicSpec.WarmDwell))
@@ -150,6 +159,7 @@ public static class MimicBrain
                     Face(ref m, dx);
                     Enter(ref m, MimicState.Reveal, 0f);
                 }
+                else if (Alert(m) && s.kind != MimicKind.Echo) Face(ref m, dx);
                 else if (s.walkSpeed > 0f && maxX > minX && s.kind != MimicKind.Echo && s.kind != MimicKind.Listener && s.kind != MimicKind.Climber)
                 {
                     if (!Walk(ref m, s.walkSpeed * dt, minX, maxX, terrain))

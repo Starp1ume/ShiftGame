@@ -14,7 +14,7 @@ public class StoryUI : MonoBehaviour
     [SerializeField] private AudioClip pageSound;
 
     private Text subtitle, prompt, hint, note, clueText;
-    private Image promptBack;
+    private Image promptBack, subtitleBack, noteBack;
     private GameObject cluePanel;
     private Image fade;
     private RectTransform canvasRect;
@@ -58,6 +58,7 @@ public class StoryUI : MonoBehaviour
     public void Say(string line, float seconds, AudioClip clip = null)
     {
         subtitle.text = line;
+        subtitleBack.rectTransform.sizeDelta = new Vector2(Mathf.Min(subtitle.preferredWidth, 1500f) + 60f, 68f);
         subtitleLeft = seconds;
         if (!clip || !voice) return;
         voice.clip = clip;
@@ -76,6 +77,7 @@ public class StoryUI : MonoBehaviour
     public void ShowNote(string text, float seconds)
     {
         note.text = text;
+        noteBack.rectTransform.sizeDelta = new Vector2(note.preferredWidth + 40f, 48f);
         noteLeft = seconds;
     }
 
@@ -136,10 +138,10 @@ public class StoryUI : MonoBehaviour
 
         subtitleLeft -= Time.deltaTime;
         hintLeft -= Time.deltaTime;
-        subtitle.enabled = subtitleLeft > 0f;
+        subtitle.enabled = subtitleBack.enabled = subtitleLeft > 0f;
         hint.enabled = hintLeft > 0f;
         noteLeft -= Time.unscaledDeltaTime;
-        note.enabled = noteLeft > 0f;
+        note.enabled = noteBack.enabled = noteLeft > 0f;
     }
 
     private void LateUpdate()
@@ -165,8 +167,14 @@ public class StoryUI : MonoBehaviour
         fade = MakeImage("Fade", canvasRect, Color.black);
         Stretch(fade.rectTransform);
 
+        subtitleBack = MakeImage("SubtitleBack", canvasRect, new Color(0.05f, 0.05f, 0.06f, 0.6f)); // 浅色画面上也看得清
+        subtitleBack.rectTransform.anchorMin = subtitleBack.rectTransform.anchorMax = new Vector2(0.5f, 0f);
+        subtitleBack.rectTransform.anchoredPosition = new Vector2(0f, 110f);
         subtitle = MakeText("Subtitle", canvasRect, 40, new Vector2(0.5f, 0f), new Vector2(0f, 110f), new Vector2(1500f, 120f));
         hint = MakeText("Hint", canvasRect, 38, new Vector2(0.5f, 1f), new Vector2(0f, -170f), new Vector2(1500f, 120f));
+        noteBack = MakeImage("NoteBack", canvasRect, new Color(0.05f, 0.05f, 0.06f, 0.6f));
+        noteBack.rectTransform.anchorMin = noteBack.rectTransform.anchorMax = Vector2.one;
+        noteBack.rectTransform.anchoredPosition = new Vector2(-190f, -60f);
         note = MakeText("Note", canvasRect, 28, new Vector2(1f, 1f), new Vector2(-190f, -60f), new Vector2(320f, 50f));
         promptBack = MakeImage("PromptBack", canvasRect, new Color(0.05f, 0.05f, 0.06f, 0.72f)); // 浅色背景上也看得清
         prompt = MakeText("Prompt", canvasRect, 32, Vector2.zero, Vector2.zero, new Vector2(500f, 60f));

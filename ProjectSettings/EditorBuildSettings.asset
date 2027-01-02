@@ -57,8 +57,17 @@ EditorBuildSettings:
     path: Assets/Scenes/V2/V2_Epilogue.unity
     guid: 17db78543a9e1eb64091b16fe99ea025
   - enabled: 1
-    path: Assets/Scenes/V2/V2_End.unity
-    guid: 4c51db4e16563c4d3c5cb418e949ce25
+    path: Assets/Scenes/V2/V2_Opening.unity
+    guid: 6a237f4a30f9698ac4c69b823360ecd5
+  - enabled: 1
+    path: Assets/Scenes/V2/V2_Truth.unity
+    guid: 77f7c1f038ffd25dd5a7714fbef2b4a1
+  - enabled: 1
+    path: Assets/Scenes/V2/V2_Ending.unity
+    guid: c866c5e6a8f32eb9a131ffbcca786f1d
+  - enabled: 1
+    path: Assets/Scenes/V2/V2_Final.unity
+    guid: 4d0a6e7d98a50f46e57f301160ca9c07
   - enabled: 1
     path: Assets/Scenes/UI/Title.unity
     guid: 645f1cf266de1f94e92f5bac4ea40a91

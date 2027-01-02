@@ -25,7 +25,8 @@ public class StoryTrigger : MonoBehaviour
 
     private void OnTriggerStay2D(Collider2D other)
     {
-        if (next >= 0 || !other.TryGetComponent<PlayerController>(out _)) return;
+        if (next >= 0 || !other.TryGetComponent(out PlayerController player)) return;
+        if (asHint && player.ControlLocked) return; // 剧情动作结束、能操作了再提示
         WorldPhase phase = GameManager.Current.Phase.CurrentPhase;
         if (world == World.WarmOnly && phase != WorldPhase.Warm || world == World.ColdOnly && phase != WorldPhase.Cold) return;
         next = 0;

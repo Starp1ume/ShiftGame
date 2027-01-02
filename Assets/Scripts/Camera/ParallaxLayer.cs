@@ -9,6 +9,7 @@ using UnityEngine;
 public class ParallaxLayer : MonoBehaviour
 {
     [SerializeField] private float factor = 0.5f; // 0 不动，1 和玩法层一起移动
+    [SerializeField] private float minScale = 1f; // 镜头近的关卡把背景也缩小，人和房子的比例才对
 
     private Camera cam;
     private SpriteRenderer view;
@@ -27,7 +28,7 @@ public class ParallaxLayer : MonoBehaviour
     {
         if (!cam) return;
         float height = cam.orthographicSize * 2f;
-        float scale = Mathf.Max(1f, height / tile.y);
+        float scale = Mathf.Max(minScale, height / tile.y);
         float step = tile.x * scale;
         int copies = Mathf.CeilToInt(height * cam.aspect / step) + 2;
 

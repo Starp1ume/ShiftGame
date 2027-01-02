@@ -256,6 +256,7 @@ MonoBehaviour:
     - {fileID: -1229274681596719503, guid: be425e1898fc0ac449296719926c4316, type: 3}
     fps: 10
     loop: 1
+    stride: 0
   - name: "Tell"
     frames:
     - {fileID: -8884753739284680325, guid: f572a7010e1f9a7f6fedc5cc00c1f01f, type: 3}
@@ -270,6 +271,7 @@ MonoBehaviour:
     - {fileID: 3542341651063108016, guid: f572a7010e1f9a7f6fedc5cc00c1f01f, type: 3}
     fps: 24
     loop: 0
+    stride: 0
   - name: "Reveal"
     frames:
     - {fileID: 4766576250020451979, guid: fbc8c1d45672e0ac2002f38bb1c721a9, type: 3}
@@ -288,6 +290,7 @@ MonoBehaviour:
     - {fileID: -6292017713122134008, guid: fbc8c1d45672e0ac2002f38bb1c721a9, type: 3}
     fps: 24
     loop: 0
+    stride: 0
   - name: "Move"
     frames:
     - {fileID: 7256948269546855755, guid: d873dddc9039e8f8d9f8825d77e442b8, type: 3}
@@ -304,6 +307,7 @@ MonoBehaviour:
     - {fileID: -8131524271432307060, guid: d873dddc9039e8f8d9f8825d77e442b8, type: 3}
     fps: 24
     loop: 1
+    stride: 0
   - name: "Attack"
     frames:
     - {fileID: -2400590281203859931, guid: d50b1e964005aaa3c4405633aa02ece2, type: 3}
@@ -318,6 +322,7 @@ MonoBehaviour:
     - {fileID: 6972961151944492442, guid: d50b1e964005aaa3c4405633aa02ece2, type: 3}
     fps: 24
     loop: 0
+    stride: 0
   - name: "Disguise"
     frames:
     - {fileID: 274129196619291192, guid: 82eb68a97fc89729340f79ea20eede17, type: 3}
@@ -334,6 +339,7 @@ MonoBehaviour:
     - {fileID: 87862074395945216, guid: 82eb68a97fc89729340f79ea20eede17, type: 3}
     fps: 24
     loop: 0
+    stride: 0
   - name: "Burn"
     frames:
     - {fileID: -631500051433492703, guid: 3979f836d4ed4510d7f462ae31a9bbd0, type: 3}
@@ -354,6 +360,7 @@ MonoBehaviour:
     - {fileID: 7237384161545738067, guid: 3979f836d4ed4510d7f462ae31a9bbd0, type: 3}
     fps: 18
     loop: 0
+    stride: 0
   playOnStart: "Idle"
 --- !u!82 &504438064776536375
 AudioSource:
@@ -551,7 +558,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 4
+  m_SortingOrder: 3
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7501077862715804363, guid: 7bc149fbe54631937bc855ea72904418, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

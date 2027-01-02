@@ -157,6 +157,7 @@ MonoBehaviour:
     - {fileID: -4723917009368383493, guid: c0fc8bf89e0e049b378d6b4fdd21b9e4, type: 3}
     fps: 10
     loop: 1
+    stride: 0
   - name: "Tell"
     frames:
     - {fileID: 3876208702021775632, guid: b38cdba0e1ed50b37e8e86a53da73315, type: 3}
@@ -171,6 +172,7 @@ MonoBehaviour:
     - {fileID: -8040181528272728955, guid: b38cdba0e1ed50b37e8e86a53da73315, type: 3}
     fps: 24
     loop: 0
+    stride: 0
   - name: "Reveal"
     frames:
     - {fileID: 5705506556305474411, guid: 55b08886806e5671c3b474c54224d262, type: 3}
@@ -187,6 +189,7 @@ MonoBehaviour:
     - {fileID: 3431458471811135348, guid: 55b08886806e5671c3b474c54224d262, type: 3}
     fps: 24
     loop: 0
+    stride: 0
   - name: "Attack"
     frames:
     - {fileID: -9062688152467677351, guid: dbecd51f315b9aec988c911f3de5fdf9, type: 3}
@@ -201,6 +204,7 @@ MonoBehaviour:
     - {fileID: 9221521645234006374, guid: dbecd51f315b9aec988c911f3de5fdf9, type: 3}
     fps: 24
     loop: 0
+    stride: 0
   - name: "Poses"
     frames:
     - {fileID: 609133277350976686, guid: 028417a1091499db1e32a03c2c6469ea, type: 3}
@@ -213,6 +217,7 @@ MonoBehaviour:
     - {fileID: -2036743712179136537, guid: 028417a1091499db1e32a03c2c6469ea, type: 3}
     fps: 24
     loop: 0
+    stride: 0
   - name: "Burn"
     frames:
     - {fileID: -5484540737626406851, guid: 7534c9538b655e4e4ab41fe7e53dccdb, type: 3}
@@ -233,6 +238,7 @@ MonoBehaviour:
     - {fileID: -4381518886642718901, guid: 7534c9538b655e4e4ab41fe7e53dccdb, type: 3}
     fps: 18
     loop: 0
+    stride: 0
   playOnStart: "Idle"
 --- !u!82 &632726522448259476
 AudioSource:
