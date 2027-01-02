@@ -3391,7 +3391,7 @@ MonoBehaviour:
   size: {x: 29, y: 6}
   pictureHeight: 6
   start: 0
-  order: -16
+  order: -15
 --- !u!114 &100025
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3413,7 +3413,7 @@ MonoBehaviour:
   size: {x: 28, y: 5}
   pictureHeight: 5
   start: 0.24
-  order: -16
+  order: -15
 --- !u!114 &100028
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3435,7 +3435,7 @@ MonoBehaviour:
   size: {x: 40, y: 5}
   pictureHeight: 5
   start: 0.62
-  order: -16
+  order: -15
 --- !u!114 &100031
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3457,7 +3457,7 @@ MonoBehaviour:
   size: {x: 27, y: 6}
   pictureHeight: 6
   start: 0.24
-  order: -16
+  order: -15
 --- !u!212 &100034
 SpriteRenderer:
   serializedVersion: 3
@@ -3505,7 +3505,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -14
+  m_SortingOrder: -13
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 43aeb2e60208daee6fc3a59d1155f63a, type: 3}
   m_Color: {r: 0.68, g: 0.6, b: 0.44, a: 1}
@@ -3565,7 +3565,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -14
+  m_SortingOrder: -13
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 43aeb2e60208daee6fc3a59d1155f63a, type: 3}
   m_Color: {r: 0.68, g: 0.6, b: 0.44, a: 1}
@@ -3625,7 +3625,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -14
+  m_SortingOrder: -13
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 43aeb2e60208daee6fc3a59d1155f63a, type: 3}
   m_Color: {r: 0.68, g: 0.6, b: 0.44, a: 1}
@@ -5547,7 +5547,7 @@ MonoBehaviour:
   size: {x: 29, y: 6}
   pictureHeight: 6
   start: 0
-  order: -16
+  order: -15
 --- !u!114 &100124
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5569,7 +5569,7 @@ MonoBehaviour:
   size: {x: 28, y: 5}
   pictureHeight: 5
   start: 0.24
-  order: -16
+  order: -15
 --- !u!114 &100127
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5591,7 +5591,7 @@ MonoBehaviour:
   size: {x: 40, y: 5}
   pictureHeight: 5
   start: 0.62
-  order: -16
+  order: -15
 --- !u!114 &100130
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5613,7 +5613,7 @@ MonoBehaviour:
   size: {x: 27, y: 6}
   pictureHeight: 6
   start: 0.24
-  order: -16
+  order: -15
 --- !u!212 &100133
 SpriteRenderer:
   serializedVersion: 3
@@ -5661,7 +5661,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -14
+  m_SortingOrder: -13
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 43aeb2e60208daee6fc3a59d1155f63a, type: 3}
   m_Color: {r: 0.18, g: 0.34, b: 0.31, a: 1}
@@ -5721,7 +5721,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -14
+  m_SortingOrder: -13
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 43aeb2e60208daee6fc3a59d1155f63a, type: 3}
   m_Color: {r: 0.18, g: 0.34, b: 0.31, a: 1}
@@ -5781,7 +5781,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -14
+  m_SortingOrder: -13
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 43aeb2e60208daee6fc3a59d1155f63a, type: 3}
   m_Color: {r: 0.18, g: 0.34, b: 0.31, a: 1}
