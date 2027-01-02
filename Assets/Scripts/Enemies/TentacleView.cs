@@ -36,7 +36,7 @@ public class TentacleView : MonoBehaviour
             // 最后一节压短到身体为止，不从背后露出来。
             float length = Mathf.Min(1f, front);
             pieces[i].transform.localScale = new Vector3(length, 1f, 1f);
-            pieces[i].transform.position = new Vector3(m.x + m.facing * (front - 0.5f * length), m.y, 0f);
+            pieces[i].transform.position = new Vector3(owner.Shown.x + m.facing * (front - 0.5f * length), owner.Shown.y, 0f);
         }
     }
 }

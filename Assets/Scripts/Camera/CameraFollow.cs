@@ -5,12 +5,16 @@ public class CameraFollow : MonoBehaviour
     [SerializeField] private Transform target;
     [SerializeField] private float smoothTime = 0.15f;
     [SerializeField] private Vector2 offset = new Vector2(0f, 1f);
+    [SerializeField] private float lookAhead; // 镜头往主角面朝的方向多让出几格
+    [SerializeField] private float lookDown;  // 下落时往下多看几格
     [Header("Level bounds")]
     [SerializeField] private bool useBounds;
     [SerializeField] private Vector2 boundsMin;
     [SerializeField] private Vector2 boundsMax;
     private Camera cam;
     private Vector3 currentVelocity;
+    private Rigidbody2D targetBody;
+    private Vector2 look;
 
     /* 定格画面和竖井用的临时视野 */
     private float defaultSize;
@@ -23,6 +27,7 @@ public class CameraFollow : MonoBehaviour
     {
         cam = GetComponent<Camera>();
         defaultSize = targetSize = cam.orthographicSize;
+        if (target) targetBody = target.GetComponentInParent<Rigidbody2D>();
         if (target == null)
         {
             Debug.LogError("摄像机未绑定玩家！", this);
@@ -53,10 +58,26 @@ public class CameraFollow : MonoBehaviour
         cam.orthographicSize = Mathf.Lerp(cam.orthographicSize, targetSize, blend);
         extraOffset = Vector2.Lerp(extraOffset, targetExtraOffset, blend);
 
+        UpdateLook();
         Vector3 goal = GetTargetPosition();
         Vector3 next = Vector3.SmoothDamp(transform.position, goal, ref currentVelocity, smoothTime);
         if (lockVertical) next.y = goal.y;
         transform.position = next;
+    }
+
+    // 慢慢偏过去，左右来回小步走时镜头不跟着晃。
+    private void UpdateLook()
+    {
+        if (!targetBody || lockVertical)
+        {
+            look = Vector2.zero;
+            return;
+        }
+        Vector2 speed = targetBody.linearVelocity;
+        float wantX = Mathf.Abs(speed.x) > 1f ? Mathf.Sign(speed.x) * lookAhead : look.x;
+        float wantY = speed.y < -9f ? -lookDown : 0f;
+        look.x = Mathf.MoveTowards(look.x, wantX, lookAhead * 1.6f * Time.deltaTime);
+        look.y = Mathf.Lerp(look.y, wantY, 1f - Mathf.Exp(-4f * Time.deltaTime));
     }
 
     /// <summary>平滑改变画面高度的一半，并附加偏移。</summary>
@@ -81,13 +102,14 @@ public class CameraFollow : MonoBehaviour
         cam.orthographicSize = targetSize;
         extraOffset = targetExtraOffset;
         currentVelocity = Vector3.zero;
+        look = Vector2.zero;
         transform.position = GetTargetPosition();
     }
 
     private Vector3 GetTargetPosition()
     {
-        float x = fixedX ?? target.position.x + offset.x + extraOffset.x;
-        float y = target.position.y + offset.y + extraOffset.y;
+        float x = fixedX ?? target.position.x + offset.x + extraOffset.x + look.x;
+        float y = target.position.y + offset.y + extraOffset.y + look.y;
 
         if (useBounds)
         {

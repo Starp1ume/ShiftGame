@@ -30,7 +30,7 @@ public class NeckView : MonoBehaviour
         else if (m.state == MimicState.Windup) target = (Vector2.up - aim * 0.6f).normalized * RestLength;
         shown = Vector2.MoveTowards(shown, target, (biting ? BiteSpeed : MoveSpeed) * Time.deltaTime);
 
-        Vector2 from = new Vector2(m.x + CollarOffset * m.facing, m.y + MimicBrain.NeckBase - 0.1f); // 从领口里伸出来
+        Vector2 from = new Vector2(owner.Shown.x + CollarOffset * m.facing, owner.Shown.y + MimicBrain.NeckBase - 0.1f); // 从领口里伸出来
         float length = Mathf.Max(0.05f, shown.magnitude);
         Vector2 direction = shown / length;
         neck.size = new Vector2(neck.size.x, length);

@@ -6,7 +6,7 @@ using UnityEngine;
 public class CameraZone : MonoBehaviour
 {
     [SerializeField] private CameraFollow follow;
-    [SerializeField] private float size = 6.5f; // 画面高度的一半，平时是 5
+    [SerializeField] private float size = 6.5f; // 画面高度的一半，新版平时是 3.75
     [SerializeField] private Vector2 offset;
 
     private void OnTriggerEnter2D(Collider2D other)

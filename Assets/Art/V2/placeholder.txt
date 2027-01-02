@@ -1,1 +1,9 @@
+b9fda0695ca6c42186d3c477c45ef24acc6b4412  Ch2_City/Rooms/Ch2_Boutique_Cold.png
+fa489aaa73880817b2c6366984f07890cb6db34d  Ch2_City/Rooms/Ch2_Boutique_Warm.png
+b836595fd8e4f15e4d2745e24759e44c9d8bb1bd  Ch2_City/Rooms/Ch2_MallHall_Cold.png
+8e446d34cef8c8eadb24633e4d2ad3dc7b8681e2  Ch2_City/Rooms/Ch2_MallHall_Warm.png
+f8278a8282cd8d009b7a77101fa707e72b3ac2cb  Ch4_School/Rooms/Ch4_Bunker_Cold.png
+7894abd789be55878d3cf84d7d42c4361701d93c  Ch4_School/Rooms/Ch4_Bunker_Warm.png
+6de5f80264545d6cbd0db6e2479547932efba52f  Ch5_Lab/Rooms/Ch5_Shaftway_Cold.png
+648aeed8519a87ef1a4534198c7edc96bb25817d  Ch5_Lab/Rooms/Ch5_Shaftway_Warm.png
 fe400d8cd56edd98d35e805f2d58dd533f8345dc  Greybox/White.png
