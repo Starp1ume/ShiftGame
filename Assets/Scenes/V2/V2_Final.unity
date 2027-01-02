@@ -482,25 +482,6 @@ MonoBehaviour:
       flip: 0
       showFrom: 0
       showTo: 0
-    - name: "Light"
-      frames:
-      - {fileID: 21300000, guid: d8fa7ab04a91554f34da64ede5b01c3b, type: 3}
-      fps: 0
-      loop: 0
-      full: 1
-      depth: 0.35
-      from: {x: 0, y: 0}
-      to: {x: 0, y: 0}
-      scaleFrom: 1
-      scaleTo: 1
-      colorFrom: {r: 1, g: 1, b: 1, a: 1}
-      colorTo: {r: 1, g: 1, b: 1, a: 0}
-      begin: 0
-      end: 7
-      repeats: 1
-      flip: 0
-      showFrom: 0
-      showTo: 0
     - name: "Walk_Human"
       frames:
       - {fileID: 1871841309100420812, guid: 29a530653e8b98a25ebedb2d4c573497, type: 3}
@@ -519,8 +500,8 @@ MonoBehaviour:
       loop: 1
       full: 0
       depth: 0.8
-      from: {x: -6, y: -3.3}
-      to: {x: -1.2, y: -4.12}
+      from: {x: -6, y: -3.45}
+      to: {x: -1.2, y: -4.25}
       scaleFrom: 1.4
       scaleTo: 1.4
       colorFrom: {r: 1, g: 1, b: 1, a: 1}
@@ -549,8 +530,8 @@ MonoBehaviour:
       loop: 1
       full: 0
       depth: 0.8
-      from: {x: -1.2, y: -4.12}
-      to: {x: -1.2, y: -4.12}
+      from: {x: -1.2, y: -4.25}
+      to: {x: -1.2, y: -4.25}
       scaleFrom: 1.4
       scaleTo: 1.4
       colorFrom: {r: 1, g: 1, b: 1, a: 1}
@@ -576,6 +557,25 @@ MonoBehaviour:
       colorTo: {r: 1, g: 1, b: 1, a: 1}
       begin: 0
       end: 0
+      repeats: 1
+      flip: 0
+      showFrom: 0
+      showTo: 0
+    - name: "Light"
+      frames:
+      - {fileID: 21300000, guid: d8fa7ab04a91554f34da64ede5b01c3b, type: 3}
+      fps: 0
+      loop: 0
+      full: 1
+      depth: 0.35
+      from: {x: 0, y: 0}
+      to: {x: 0, y: 0}
+      scaleFrom: 1
+      scaleTo: 1
+      colorFrom: {r: 1, g: 1, b: 1, a: 1}
+      colorTo: {r: 1, g: 1, b: 1, a: 0}
+      begin: 0
+      end: 7
       repeats: 1
       flip: 0
       showFrom: 0

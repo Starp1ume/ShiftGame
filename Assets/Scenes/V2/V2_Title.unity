@@ -591,7 +591,7 @@ MonoBehaviour:
     truth:
       parts:
       - sprite: {fileID: -7927297996427589584, guid: 563abbeef6f6bf5e350832d88049cc76, type: 3}
-        at: {x: -0.3, y: 0}
+        at: {x: 0.05, y: 0}
         turn: 0
       zoom: 150
   - title: "\u6A71\u7A97\u4EBA"
